@@ -1,0 +1,1434 @@
+{
+ "indexed": {
+  "date-parts": [
+   [
+    2026,
+    11,
+    25
+   ]
+  ],
+  "date-time": "2026-11-25T19:09:45Z",
+  "timestamp": 1795633785837,
+  "version": "4.11.3"
+ },
+ "reference-count": 209,
+ "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+ "issue": "3",
+ "license": [
+  {
+   "start": {
+    "date-parts": [
+     [
+      2021,
+      1,
+      1
+     ]
+    ],
+    "date-time": "2021-01-01T00:00:00Z",
+    "timestamp": 1609459200000
+   },
+   "content-version": "vor",
+   "delay-in-days": 0,
+   "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  {
+   "start": {
+    "date-parts": [
+     [
+      2021,
+      1,
+      1
+     ]
+    ],
+    "date-time": "2021-01-01T00:00:00Z",
+    "timestamp": 1609459200000
+   },
+   "content-version": "am",
+   "delay-in-days": 0,
+   "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  }
+ ],
+ "funder": [
+  {
+   "name": "CSIRO Data61, Australia"
+  },
+  {
+   "DOI": "10.13039/100000001",
+   "name": "U.S. National Science Foundation",
+   "doi-asserted-by": "publisher",
+   "award": [
+    "CCF-1908308"
+   ],
+   "award-info": [
+    {
+     "award-number": [
+      "CCF-1908308"
+     ]
+    }
+   ],
+   "id": [
+    {
+     "id": "10.13039/100000001",
+     "id-type": "DOI",
+     "asserted-by": "publisher"
+    }
+   ]
+  },
+  {
+   "DOI": "10.13039/501100001809",
+   "name": "National Natural Science Foundation of China",
+   "doi-asserted-by": "publisher",
+   "award": [
+    "61872184"
+   ],
+   "award-info": [
+    {
+     "award-number": [
+      "61872184"
+     ]
+    }
+   ],
+   "id": [
+    {
+     "id": "10.13039/501100001809",
+     "id-type": "DOI",
+     "asserted-by": "publisher"
+    }
+   ]
+  }
+ ],
+ "content-domain": {
+  "domain": [],
+  "crossmark-restriction": false
+ },
+ "short-container-title": [
+  "IEEE Commun. Surv. Tutorials"
+ ],
+ "published-print": {
+  "date-parts": [
+   [
+    2021
+   ]
+  ]
+ },
+ "DOI": "10.1109/comst.2021.3075439",
+ "type": "journal-article",
+ "created": {
+  "date-parts": [
+   [
+    2021,
+    4,
+    26
+   ]
+  ],
+  "date-time": "2021-04-26T17:18:33Z",
+  "timestamp": 1619457513000
+ },
+ "page": "1622-1658",
+ "source": "Crossref",
+ "is-referenced-by-count": 1681,
+ "title": [
+  "Federated Learning for Internet of Things: A Comprehensive Survey"
+ ],
+ "prefix": "10.1109",
+ "volume": "23",
+ "author": [
+  {
+   "ORCID": "https://orcid.org/0000-0002-8092-6756",
+   "authenticated-orcid": false,
+   "given": "Dinh C.",
+   "family": "Nguyen",
+   "sequence": "first",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-3690-0321",
+   "authenticated-orcid": false,
+   "given": "Ming",
+   "family": "Ding",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0001-8014-7798",
+   "authenticated-orcid": false,
+   "given": "Pubudu N.",
+   "family": "Pathirana",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0001-6894-7987",
+   "authenticated-orcid": false,
+   "given": "Aruna",
+   "family": "Seneviratne",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-6239-2922",
+   "authenticated-orcid": false,
+   "given": "Jun",
+   "family": "Li",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-2062-131X",
+   "authenticated-orcid": false,
+   "given": "H.",
+   "family": "Vincent Poor",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "member": "263",
+ "reference": [
+  {
+   "key": "ref170",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2020.3007817"
+  },
+  {
+   "key": "ref172",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2019.2956615"
+  },
+  {
+   "key": "ref171",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2020.3009103"
+  },
+  {
+   "key": "ref174",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2021.3050172"
+  },
+  {
+   "key": "ref173",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2994596"
+  },
+  {
+   "key": "ref176",
+   "author": "li",
+   "year": "2020",
+   "journal-title": "Fair resource allocation in federated learning"
+  },
+  {
+   "key": "ref175",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICDCS.2019.00099"
+  },
+  {
+   "key": "ref178",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/WF-IoT48130.2020.9221089"
+  },
+  {
+   "key": "ref177",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TWC.2020.3037554"
+  },
+  {
+   "key": "ref168",
+   "first-page": "2143",
+   "article-title": "Compound-TCP performance for industry 4.0 WiFi: A cognitive federated learning approach",
+   "volume": "17",
+   "author": "pokhrel",
+   "year": "2021",
+   "journal-title": "IEEE Trans Ind Informat"
+  },
+  {
+   "key": "ref169",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2020.2974555"
+  },
+  {
+   "key": "ref39",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2018.2844341"
+  },
+  {
+   "key": "ref38",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/LCOMM.2019.2921755"
+  },
+  {
+   "key": "ref33",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/BigData47090.2019.9006280"
+  },
+  {
+   "key": "ref32",
+   "author": "liu",
+   "year": "2020",
+   "journal-title": "Secure federated transfer learning"
+  },
+  {
+   "key": "ref31",
+   "author": "feng",
+   "year": "2020",
+   "journal-title": "Multi-participant multi-class vertical federated learning"
+  },
+  {
+   "key": "ref30",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICASSP.2019.8683546"
+  },
+  {
+   "key": "ref37",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2020.3020092"
+  },
+  {
+   "key": "ref36",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2964162"
+  },
+  {
+   "key": "ref35",
+   "author": "luo",
+   "year": "2019",
+   "journal-title": "Real-world image datasets for federated learning"
+  },
+  {
+   "key": "ref34",
+   "first-page": "2021",
+   "article-title": "FedPAQ: A communication-efficient federated learning method with periodic averaging and quantization",
+   "author": "reisizadeh",
+   "year": "2020",
+   "journal-title": "Proc Int Conf Artif Intell Stat"
+  },
+  {
+   "key": "ref181",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2020.3036166"
+  },
+  {
+   "key": "ref180",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/SPW.2019.00041"
+  },
+  {
+   "key": "ref185",
+   "first-page": "2938",
+   "article-title": "How to backdoor federated learning",
+   "author": "bagdasaryan",
+   "year": "2020",
+   "journal-title": "Proc Int Conf Artif Intell Stat"
+  },
+  {
+   "key": "ref184",
+   "author": "lyu",
+   "year": "2020",
+   "journal-title": "Threats to federated learning A survey"
+  },
+  {
+   "key": "ref183",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3404397.3404410"
+  },
+  {
+   "key": "ref182",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/PerComWorkshops48775.2020.9156259"
+  },
+  {
+   "key": "ref189",
+   "author": "bonawitz",
+   "year": "2016",
+   "journal-title": "Practical secure aggregation for federated learning on user-held data"
+  },
+  {
+   "key": "ref188",
+   "article-title": "Anonymous and privacy-preserving federated learning with industrial big data",
+   "author": "zhao",
+   "year": "2021",
+   "journal-title": "IEEE Trans Ind Informat"
+  },
+  {
+   "key": "ref187",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2991416"
+  },
+  {
+   "key": "ref186",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MNET.001.1900506"
+  },
+  {
+   "key": "ref28",
+   "author": "kone?n\u00fd",
+   "year": "2016",
+   "journal-title": "Federated optimization distributed machine learning for on-device intelligence"
+  },
+  {
+   "key": "ref27",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TCOMM.2020.2990686"
+  },
+  {
+   "key": "ref179",
+   "author": "imteaj",
+   "year": "2021",
+   "journal-title": "FedAR Activity and resource-aware federated learning model for distributed mobile robots"
+  },
+  {
+   "key": "ref29",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TWC.2020.3024629"
+  },
+  {
+   "key": "ref20",
+   "author": "liu",
+   "year": "2020",
+   "journal-title": "Federated learning for 6G communications Challenges methods and future directions"
+  },
+  {
+   "key": "ref22",
+   "author": "xu",
+   "year": "2019",
+   "journal-title": "Federated Learning for Healthcare Informatics"
+  },
+  {
+   "key": "ref21",
+   "author": "briggs",
+   "year": "2020",
+   "journal-title": "A review of privacy preserving federated learning for private IoT analytics"
+  },
+  {
+   "key": "ref24",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2020.2981430"
+  },
+  {
+   "key": "ref23",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/OJCS.2020.2992630"
+  },
+  {
+   "key": "ref26",
+   "author": "lim",
+   "year": "2020",
+   "journal-title": "Towards federated learning in UAV-enabled Internet of Vehicles A multi-dimensional contract-matching approach"
+  },
+  {
+   "key": "ref25",
+   "first-page": "1273",
+   "article-title": "Communication-efficient learning of deep networks from decentralized data",
+   "author": "mcmahan",
+   "year": "2017",
+   "journal-title": "Proc Artif Intell Stat"
+  },
+  {
+   "key": "ref50",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jnca.2020.102693"
+  },
+  {
+   "key": "ref51",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2019.2937876"
+  },
+  {
+   "key": "ref154",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JPROC.2018.2812212"
+  },
+  {
+   "key": "ref153",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/PerComWorkshops48775.2020.9156127"
+  },
+  {
+   "key": "ref156",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICC40277.2020.9148937"
+  },
+  {
+   "key": "ref155",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ISC246665.2019.9071685"
+  },
+  {
+   "key": "ref150",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2017.2736886"
+  },
+  {
+   "key": "ref152",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1609/aaai.v34i08.7021"
+  },
+  {
+   "key": "ref151",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/WECONF48837.2020.9131518"
+  },
+  {
+   "key": "ref146",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.3021006"
+  },
+  {
+   "key": "ref147",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2962873"
+  },
+  {
+   "key": "ref148",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JCN.2020.000015"
+  },
+  {
+   "key": "ref149",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2018.2872440"
+  },
+  {
+   "key": "ref59",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2919736"
+  },
+  {
+   "key": "ref58",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2966778"
+  },
+  {
+   "key": "ref57",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2019.2944889"
+  },
+  {
+   "key": "ref56",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2984332"
+  },
+  {
+   "key": "ref55",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2995162"
+  },
+  {
+   "key": "ref54",
+   "article-title": "A hierarchical blockchain-enabled federated learning algorithm for knowledge sharing in Internet of Vehicles",
+   "author": "chai",
+   "year": "2020",
+   "journal-title": "IEEE Trans Intell Transp Syst"
+  },
+  {
+   "key": "ref53",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2019.2942179"
+  },
+  {
+   "key": "ref52",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TVT.2020.2973651"
+  },
+  {
+   "key": "ref40",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2020.3024783"
+  },
+  {
+   "key": "ref167",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2019.2945367"
+  },
+  {
+   "key": "ref166",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jii.2017.04.005"
+  },
+  {
+   "key": "ref165",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ROBIO49542.2019.8961798"
+  },
+  {
+   "key": "ref164",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICAIIC48513.2020.9065233"
+  },
+  {
+   "key": "ref163",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICRA.2019.8793690"
+  },
+  {
+   "key": "ref162",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/LRA.2019.2931179"
+  },
+  {
+   "key": "ref161",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/LRA.2020.2976321"
+  },
+  {
+   "key": "ref160",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/SmartWorld.2018.00106"
+  },
+  {
+   "key": "ref4",
+   "year": "2020",
+   "journal-title": "Cisco Global Cloud Index Forecast and Methodology 2016&#x2013;2021 White Paper"
+  },
+  {
+   "key": "ref3",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2019.2924243"
+  },
+  {
+   "key": "ref6",
+   "author": "kone?n\u00fd",
+   "year": "2017",
+   "journal-title": "Federated learning Strategies for improving communication efficiency"
+  },
+  {
+   "key": "ref5",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2015.2388550"
+  },
+  {
+   "key": "ref8",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3072611"
+  },
+  {
+   "key": "ref159",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/978-3-030-51999-5_4"
+  },
+  {
+   "key": "ref7",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.2501/IJMR-2017-050"
+  },
+  {
+   "key": "ref49",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2019.2942190"
+  },
+  {
+   "key": "ref157",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1177/1550147720919698"
+  },
+  {
+   "key": "ref9",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/978-3-030-11723-8_9"
+  },
+  {
+   "key": "ref158",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2017.2756872"
+  },
+  {
+   "key": "ref46",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JSEN.2020.2998116"
+  },
+  {
+   "key": "ref45",
+   "article-title": "FDA3: Federated defense against adversarial attacks for cloud-based IIoT applications",
+   "author": "song",
+   "year": "2020",
+   "journal-title": "IEEE Trans Ind Informat"
+  },
+  {
+   "key": "ref48",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/IWCMC48107.2020.9148475"
+  },
+  {
+   "key": "ref47",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/s41746-020-00323-1"
+  },
+  {
+   "key": "ref42",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2017.2721538"
+  },
+  {
+   "key": "ref41",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICASSP.2019.8683670"
+  },
+  {
+   "key": "ref44",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICCWorkshops49005.2020.9145450"
+  },
+  {
+   "key": "ref43",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/GLOCOMW.2018.8644435"
+  },
+  {
+   "key": "ref73",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICC40277.2020.9148697"
+  },
+  {
+   "key": "ref72",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/WCNC45663.2020.9120586"
+  },
+  {
+   "key": "ref71",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2917555"
+  },
+  {
+   "key": "ref70",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.3014370"
+  },
+  {
+   "key": "ref76",
+   "author": "fraboni",
+   "year": "2020",
+   "journal-title": "Free-rider attacks on model aggregation in federated learning"
+  },
+  {
+   "key": "ref77",
+   "author": "li",
+   "year": "2020",
+   "journal-title": "Learning to detect malicious clients for robust federated learning"
+  },
+  {
+   "key": "ref74",
+   "author": "wang",
+   "year": "2020",
+   "journal-title": "Attack of the tails Yes you really can backdoor federated learning"
+  },
+  {
+   "key": "ref75",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2919695"
+  },
+  {
+   "key": "ref78",
+   "author": "li",
+   "year": "2019",
+   "journal-title": "Abnormal client behavior detection in federated learning"
+  },
+  {
+   "key": "ref79",
+   "author": "wang",
+   "year": "2019",
+   "journal-title": "Eavesdrop the Composition Proportion of Training Labels in Federated Learning"
+  },
+  {
+   "key": "ref60",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/INFCOMW.2018.8406837"
+  },
+  {
+   "key": "ref62",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/OJCS.2020.2996184"
+  },
+  {
+   "key": "ref61",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICC40277.2020.9148625"
+  },
+  {
+   "key": "ref63",
+   "first-page": "1",
+   "article-title": "Learning cooperation schemes for mobile edge computing empowered Internet of Vehicles",
+   "author": "cao",
+   "year": "2020",
+   "journal-title": "Proc IEEE Wireless Commun Netw Conf (WCNC)"
+  },
+  {
+   "key": "ref64",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/INFOCOM41043.2020.9155372"
+  },
+  {
+   "key": "ref65",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2017.2685434"
+  },
+  {
+   "key": "ref66",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/GLOCOM.2018.8647616"
+  },
+  {
+   "key": "ref67",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MNET.2019.1800286"
+  },
+  {
+   "key": "ref68",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2986803"
+  },
+  {
+   "key": "ref69",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TETC.2020.2986238"
+  },
+  {
+   "key": "ref197",
+   "author": "xu",
+   "year": "2019",
+   "journal-title": "ELFISH Resource-aware federated learning on heterogeneous edge devices"
+  },
+  {
+   "key": "ref198",
+   "first-page": "2322",
+   "article-title": "DeepRebirth: Accelerating deep neural network execution on mobile devices",
+   "author": "li",
+   "year": "2017",
+   "journal-title": "Proc AAAI"
+  },
+  {
+   "key": "ref199",
+   "first-page": "1",
+   "article-title": "Resource management and fairness for federated learning over wireless edge networks",
+   "author": "balakrishnan",
+   "year": "2020",
+   "journal-title": "Proc IEEE 21st Int Workshop Signal Process Adv Wireless Commun (SPAWC)"
+  },
+  {
+   "key": "ref193",
+   "first-page": "8253",
+   "article-title": "FetchSGD: Communication-efficient federated learning with sketching",
+   "author": "rothchild",
+   "year": "2020",
+   "journal-title": "Proc Int Conf Mach Learn"
+  },
+  {
+   "key": "ref194",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TPDS.2020.2975189"
+  },
+  {
+   "key": "ref195",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TC.2020.2973631"
+  },
+  {
+   "key": "ref196",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MC.2018.2381119"
+  },
+  {
+   "key": "ref95",
+   "author": "wang",
+   "year": "2020",
+   "journal-title": "Cloud-based federated boosting for mobile crowdsensing"
+  },
+  {
+   "key": "ref94",
+   "author": "liu",
+   "year": "2020",
+   "journal-title": "Boosting Privately Privacy-Preserving Federated Extreme Boosting for Mobile Crowdsensing"
+  },
+  {
+   "key": "ref190",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3286490.3286559"
+  },
+  {
+   "key": "ref93",
+   "author": "bonawitz",
+   "year": "2019",
+   "journal-title": "Towards Federated Learning at Scale System Design"
+  },
+  {
+   "key": "ref191",
+   "author": "li",
+   "year": "2018",
+   "journal-title": "Federated optimization for heterogeneous networks"
+  },
+  {
+   "key": "ref92",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MNET.2018.1700442"
+  },
+  {
+   "key": "ref192",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TNNLS.2019.2944481"
+  },
+  {
+   "key": "ref91",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/OJSP.2020.3036276"
+  },
+  {
+   "key": "ref90",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MSN48538.2019.00033"
+  },
+  {
+   "key": "ref98",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2991725"
+  },
+  {
+   "key": "ref99",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/CSCI49370.2019.00218"
+  },
+  {
+   "key": "ref96",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TWC.2020.2971981"
+  },
+  {
+   "key": "ref97",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2985694"
+  },
+  {
+   "key": "ref82",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICDCS.2019.00080"
+  },
+  {
+   "key": "ref81",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jpdc.2013.09.005"
+  },
+  {
+   "key": "ref84",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/BigData47090.2019.9005507"
+  },
+  {
+   "key": "ref83",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/WCNC45663.2020.9120761"
+  },
+  {
+   "key": "ref80",
+   "author": "rodriguez-barroso",
+   "year": "2020",
+   "journal-title": "Dynamic federated learning model for identifying adversarial clients"
+  },
+  {
+   "key": "ref89",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/IPIN.2014.7275492"
+  },
+  {
+   "key": "ref85",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.3745/JIPS.2010.6.4.481"
+  },
+  {
+   "key": "ref86",
+   "author": "galvez",
+   "year": "2020",
+   "journal-title": "Less is more A privacy-respecting Android malware classifier using federated learning"
+  },
+  {
+   "key": "ref87",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2017.2695525"
+  },
+  {
+   "key": "ref88",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/IWCMC48107.2020.9148111"
+  },
+  {
+   "key": "ref200",
+   "author": "dhar",
+   "year": "2019",
+   "journal-title": "On-device machine learning An algorithms and learning theory perspective"
+  },
+  {
+   "key": "ref101",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MNET.011.1900317"
+  },
+  {
+   "key": "ref100",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TNSE.2020.3014385"
+  },
+  {
+   "key": "ref209",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MCOM.001.1900338"
+  },
+  {
+   "key": "ref203",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/IPSN.2016.7460664"
+  },
+  {
+   "key": "ref204",
+   "first-page": "33",
+   "article-title": "TinyTL: Reduce memory, not parameters for efficient on-device learning",
+   "author": "cai",
+   "year": "2020",
+   "journal-title": "Proc Adv Neural Inf Process Syst"
+  },
+  {
+   "key": "ref201",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICMLA.2017.00-19"
+  },
+  {
+   "key": "ref202",
+   "author": "kairouz",
+   "year": "2019",
+   "journal-title": "Advances and Open Problems in Federated Learning"
+  },
+  {
+   "key": "ref207",
+   "first-page": "4",
+   "article-title": "Multi access edge computing overview of ETSI&#x2013;IEEE future networks",
+   "volume": "1",
+   "author": "giust",
+   "year": "2017",
+   "journal-title": "IEEE 5G Tech Focus"
+  },
+  {
+   "key": "ref208",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jnca.2019.05.005"
+  },
+  {
+   "key": "ref205",
+   "author": "itahara",
+   "year": "2020",
+   "journal-title": "Distillation-based semi-supervised federated learning for communication-efficient collaborative training with non-IID private data"
+  },
+  {
+   "key": "ref206",
+   "author": "shi",
+   "year": "2021",
+   "journal-title": "Towards energy efficient federated learning over 5G+ mobile devices"
+  },
+  {
+   "key": "ref127",
+   "author": "kumar",
+   "year": "2020",
+   "journal-title": "Blockchain-Federated-Learning and Deep Learning Models for COVID-19 detection using CT Imaging"
+  },
+  {
+   "key": "ref126",
+   "author": "nguyen",
+   "year": "2020",
+   "journal-title": "Blockchain and AI-based Solutions to Combat Coronavirus (COVID-19)-like Epidemics A Survey"
+  },
+  {
+   "key": "ref125",
+   "author": "roy",
+   "year": "2019",
+   "journal-title": "BrainTorrent A Peer-to-Peer Environment for Decentralized Federated Learning"
+  },
+  {
+   "key": "ref124",
+   "author": "passerat-palmbach",
+   "year": "2019",
+   "journal-title": "A blockchain-orchestrated federated learning architecture for healthcare consortia"
+  },
+  {
+   "key": "ref129",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MVT.2018.2811185"
+  },
+  {
+   "key": "ref128",
+   "author": "liu",
+   "year": "2020",
+   "journal-title": "Experiments of federated learning for COVID-19 chest x-ray images"
+  },
+  {
+   "key": "ref130",
+   "author": "elbir",
+   "year": "2020",
+   "journal-title": "Federated learning for vehicular networks"
+  },
+  {
+   "key": "ref133",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/GLOCOM.2018.8647927"
+  },
+  {
+   "key": "ref134",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2019.2962715"
+  },
+  {
+   "key": "ref131",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MITS.2018.2876576"
+  },
+  {
+   "key": "ref132",
+   "author": "liang",
+   "year": "2019",
+   "journal-title": "Federated Transfer Reinforcement Learning for Autonomous Driving"
+  },
+  {
+   "key": "ref136",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/SMARTCOMP.2019.00095"
+  },
+  {
+   "key": "ref135",
+   "first-page": "8050",
+   "article-title": "Privacy-preserved task offloading in mobile blockchain with deep reinforcement learning",
+   "volume": "68",
+   "author": "nguyen",
+   "year": "2019",
+   "journal-title": "IEEE Trans Netw Service Manag"
+  },
+  {
+   "key": "ref138",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2019.2906228"
+  },
+  {
+   "key": "ref137",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TITS.2020.3015210"
+  },
+  {
+   "key": "ref139",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TWC.2019.2891629"
+  },
+  {
+   "key": "ref140",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TCOMM.2020.3017281"
+  },
+  {
+   "key": "ref141",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICC40277.2020.9148776"
+  },
+  {
+   "key": "ref142",
+   "author": "xiao",
+   "year": "2020",
+   "journal-title": "Fully decentralized federated learning based beamforming design for UAV communications"
+  },
+  {
+   "key": "ref143",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/LWC.2020.3009951"
+  },
+  {
+   "key": "ref2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MCOM.2018.1700298"
+  },
+  {
+   "key": "ref144",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICCWorkshops49005.2020.9145090"
+  },
+  {
+   "key": "ref1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2017.2683200"
+  },
+  {
+   "key": "ref145",
+   "author": "qu",
+   "year": "2020",
+   "journal-title": "Empowering the edge intelligence by air-ground integrated federated learning in 6G networks"
+  },
+  {
+   "key": "ref109",
+   "first-page": "1",
+   "article-title": "Privacy-aware and resource-saving collaborative learning for healthcare in cloud computing",
+   "author": "hao",
+   "year": "2020",
+   "journal-title": "Proc Int Conf Commun (ICC)"
+  },
+  {
+   "key": "ref108",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jhsa.2017.03.023"
+  },
+  {
+   "key": "ref107",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2018.2878254"
+  },
+  {
+   "key": "ref106",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JBHI.2017.2767063"
+  },
+  {
+   "key": "ref105",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2977383"
+  },
+  {
+   "key": "ref104",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3368926.3369705"
+  },
+  {
+   "key": "ref103",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.3017377"
+  },
+  {
+   "key": "ref102",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.3037194"
+  },
+  {
+   "key": "ref111",
+   "author": "lu",
+   "year": "2019",
+   "journal-title": "Learn electronic health records by fully decentralized federated learning"
+  },
+  {
+   "key": "ref112",
+   "author": "choudhury",
+   "year": "2020",
+   "journal-title": "Differential privacy-enabled federated learning for sensitive health data"
+  },
+  {
+   "key": "ref110",
+   "author": "liu",
+   "year": "2018",
+   "journal-title": "Fadl Federated-autonomous deep learning for distributed electronic health record"
+  },
+  {
+   "key": "ref10",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.2991401"
+  },
+  {
+   "key": "ref11",
+   "author": "li",
+   "year": "2020",
+   "journal-title": "A survey on federated learning systems vision hype and reality for data privacy and protection"
+  },
+  {
+   "key": "ref12",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3298981"
+  },
+  {
+   "key": "ref13",
+   "author": "park",
+   "year": "2020",
+   "journal-title": "Communication-efficient and distributed learning over wireless networks Principles and applications"
+  },
+  {
+   "key": "ref14",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2020.3013541"
+  },
+  {
+   "key": "ref15",
+   "author": "lo",
+   "year": "2020",
+   "journal-title": "A systematic literature review on federated machine learning From a software engineering perspective"
+  },
+  {
+   "key": "ref16",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MCE.2019.2959108"
+  },
+  {
+   "key": "ref118",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/OJCS.2020.2993259"
+  },
+  {
+   "key": "ref17",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2020.2986024"
+  },
+  {
+   "key": "ref117",
+   "author": "yuan",
+   "year": "2020",
+   "journal-title": "A federated learning framework for healthcare IoT devices"
+  },
+  {
+   "key": "ref18",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MWC.001.1900370"
+  },
+  {
+   "key": "ref19",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MCOM.001.1900461"
+  },
+  {
+   "key": "ref119",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MIS.2020.2988604"
+  },
+  {
+   "key": "ref114",
+   "first-page": "313",
+   "article-title": "Predicting adverse drug reactions on distributed health data using federated learning",
+   "author": "choudhury",
+   "year": "2020",
+   "journal-title": "Proc AMIA Annu Symp"
+  },
+  {
+   "key": "ref113",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.ijmedinf.2018.01.007"
+  },
+  {
+   "key": "ref116",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/s42256-020-0186-1"
+  },
+  {
+   "key": "ref115",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICC40277.2020.9149385"
+  },
+  {
+   "key": "ref120",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/PAAP.2015.48"
+  },
+  {
+   "key": "ref121",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/IPSN48710.2020.00-45"
+  },
+  {
+   "key": "ref122",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3386392.3399560"
+  },
+  {
+   "key": "ref123",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3058953"
+  }
+ ],
+ "container-title": [
+  "IEEE Communications Surveys &amp; Tutorials"
+ ],
+ "original-title": [],
+ "link": [
+  {
+   "URL": "https://ieeexplore.ieee.org/ielam/9739/9520094/9415623-aam.pdf",
+   "content-type": "application/pdf",
+   "content-version": "am",
+   "intended-application": "syndication"
+  },
+  {
+   "URL": "http://xplorestaging.ieee.org/ielx7/9739/9520094/09415623.pdf?arnumber=9415623",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "similarity-checking"
+  }
+ ],
+ "deposited": {
+  "date-parts": [
+   [
+    2022,
+    4,
+    8
+   ]
+  ],
+  "date-time": "2022-04-08T14:51:48Z",
+  "timestamp": 1649429508000
+ },
+ "score": 1,
+ "resource": {
+  "primary": {
+   "URL": "https://ieeexplore.ieee.org/document/9415623/"
+  }
+ },
+ "subtitle": [],
+ "short-title": [],
+ "issued": {
+  "date-parts": [
+   [
+    2021
+   ]
+  ]
+ },
+ "references-count": 209,
+ "journal-issue": {
+  "issue": "3"
+ },
+ "URL": "https://doi.org/10.1109/comst.2021.3075439",
+ "relation": {},
+ "ISSN": [
+  "1553-877X",
+  "2373-745X"
+ ],
+ "issn-type": [
+  {
+   "value": "1553-877X",
+   "type": "electronic"
+  },
+  {
+   "value": "2373-745X",
+   "type": "electronic"
+  }
+ ],
+ "subject": [],
+ "published": {
+  "date-parts": [
+   [
+    2021
+   ]
+  ]
+ }
+}

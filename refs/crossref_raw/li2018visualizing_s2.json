@@ -1,0 +1,50 @@
+{
+ "paperId": "6baca6351dc55baac44f0416e74a7e0ba2bfd03e",
+ "externalIds": {
+  "MAG": "2890400812",
+  "DBLP": "journals/corr/abs-1712-09913",
+  "ArXiv": "1712.09913",
+  "DOI": "10.48550/arXiv.1712.09913",
+  "CorpusId": 3693334
+ },
+ "publicationVenue": {
+  "id": "d9720b90-d60b-48bc-9df8-87a30b9a60dd",
+  "name": "Neural Information Processing Systems",
+  "type": "conference",
+  "alternate_names": [
+   "Neural Inf Process Syst",
+   "NeurIPS",
+   "NIPS"
+  ],
+  "url": "http://neurips.cc/"
+ },
+ "title": "Visualizing the Loss Landscape of Neural Nets",
+ "venue": "Neural Information Processing Systems",
+ "year": 2017,
+ "journal": {
+  "name": "ArXiv",
+  "volume": "abs/1712.09913"
+ },
+ "authors": [
+  {
+   "authorId": "2152297881",
+   "name": "Hao Li"
+  },
+  {
+   "authorId": "144897102",
+   "name": "Zheng Xu"
+  },
+  {
+   "authorId": "2189083",
+   "name": "Gavin Taylor"
+  },
+  {
+   "authorId": "50405924",
+   "name": "Christoph Studer"
+  },
+  {
+   "authorId": "1962083",
+   "name": "T. Goldstein"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# build artifacts
+build.log
+logs/
+*.aux
+*.bbl
+*.blg
+*.out
+*.spl
+*.toc
+__pycache__/
+*.pyc
+
+# paper version backups (the current manuscript.tex / title_page.tex are tracked;
+# old versions are kept only in the local working copy and in git history)
+paper/manuscript_v*.pdf
+paper/manuscript_v*.tex
+paper/title_page_v*.pdf
+paper/title_page_v*.tex
+paper/manuscript.pdf
+paper/title_page.pdf
+
+# downloaded datasets (fetched automatically by torchvision into ./data)
+data/

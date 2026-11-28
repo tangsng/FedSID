@@ -1,0 +1,157 @@
+{
+ "stich2019local": {
+  "arxiv": "1805.09767",
+  "arxiv_title": "Local SGD Converges Fast and Communicates Little",
+  "s2": {
+   "paperId": "7cfa76a82be96c74b2eff514265b7fd271a179cd",
+   "externalIds": {
+    "MAG": "2963179579",
+    "DBLP": "conf/iclr/Stich19",
+    "ArXiv": "1805.09767",
+    "DOI": "10.48550/arXiv.1805.09767",
+    "CorpusId": 43964415
+   },
+   "title": "Local SGD Converges Fast and Communicates Little",
+   "venue": "International Conference on Learning Representations",
+   "year": 2018,
+   "authors": [
+    {
+     "authorId": "2127057",
+     "name": "Sebastian U. Stich"
+    }
+   ]
+  }
+ },
+ "qu2022generalized": {
+  "arxiv": "2206.02618",
+  "arxiv_title": "Generalized Federated Learning via Sharpness Aware Minimization",
+  "s2": {
+   "paperId": "1c032413f8c26ff693aca0d941ceba48a4711b6e",
+   "externalIds": {
+    "DBLP": "journals/corr/abs-2206-02618",
+    "ArXiv": "2206.02618",
+    "DOI": "10.48550/arXiv.2206.02618",
+    "CorpusId": 249395531
+   },
+   "title": "Generalized Federated Learning via Sharpness Aware Minimization",
+   "venue": "International Conference on Machine Learning",
+   "year": 2022,
+   "authors": [
+    {
+     "authorId": "48500635",
+     "name": "Zhe Qu"
+    },
+    {
+     "authorId": "2155444806",
+     "name": "Xingyu Li"
+    },
+    {
+     "authorId": "2114202651",
+     "name": "Rui Duan"
+    },
+    {
+     "authorId": "2108923846",
+     "name": "Yaojiang Liu"
+    },
+    {
+     "authorId": "2065094541",
+     "name": "Bo Tang"
+    },
+    {
+     "authorId": "2140095415",
+     "name": "Zhuo Lu"
+    }
+   ]
+  }
+ },
+ "mulay2024federated": {
+  "arxiv": null,
+  "arxiv_title": null,
+  "s2": null
+ },
+ "zhang2022federated": {
+  "arxiv": "2209.00189",
+  "arxiv_title": "Federated Learning with Label Distribution Skew via Logits Calibration",
+  "s2": {
+   "paperId": "9020c586946e32eb1714bb655d19cc8840baad4e",
+   "externalIds": {
+    "DBLP": "journals/corr/abs-2209-00189",
+    "ArXiv": "2209.00189",
+    "DOI": "10.48550/arXiv.2209.00189",
+    "CorpusId": 250360893
+   },
+   "title": "Federated Learning with Label Distribution Skew via Logits Calibration",
+   "venue": "International Conference on Machine Learning",
+   "year": 2022,
+   "authors": [
+    {
+     "authorId": "51250527",
+     "name": "J Zhang"
+    },
+    {
+     "authorId": "2301500628",
+     "name": "Zhi-Qi Li"
+    },
+    {
+     "authorId": "71788673",
+     "name": "Bo Li"
+    },
+    {
+     "authorId": "2143509839",
+     "name": "Jianghe Xu"
+    },
+    {
+     "authorId": "2117212193",
+     "name": "Shuang Wu"
+    },
+    {
+     "authorId": "7406856",
+     "name": "Shou-Hong Ding"
+    },
+    {
+     "authorId": "2146290239",
+     "name": "Chao Wu"
+    }
+   ]
+  }
+ },
+ "li2020convergence": {
+  "arxiv": "1907.02189",
+  "arxiv_title": "On the Convergence of FedAvg on Non-IID Data",
+  "s2": {
+   "paperId": "c802ceb7a9ff904220c48ee44ae9b671be6d6379",
+   "externalIds": {
+    "MAG": "2955213239",
+    "DBLP": "journals/corr/abs-1907-02189",
+    "ArXiv": "1907.02189",
+    "DOI": "10.48550/arXiv.1907.02189",
+    "CorpusId": 195798643
+   },
+   "title": "On the Convergence of FedAvg on Non-IID Data",
+   "venue": "International Conference on Learning Representations",
+   "year": 2019,
+   "authors": [
+    {
+     "authorId": "2144441175",
+     "name": "Xiang Li"
+    },
+    {
+     "authorId": "2112769495",
+     "name": "Kaixuan Huang"
+    },
+    {
+     "authorId": "2120825632",
+     "name": "Wenhao Yang"
+    },
+    {
+     "authorId": "145940973",
+     "name": "Shu-Sen Wang"
+    },
+    {
+     "authorId": "47294286",
+     "name": "Zhi-Hua Zhang"
+    }
+   ]
+  }
+ }
+}

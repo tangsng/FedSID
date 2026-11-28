@@ -1,0 +1,532 @@
+{
+ "stich2019local": [
+  {
+   "paperId": "7cfa76a82be96c74b2eff514265b7fd271a179cd",
+   "externalIds": {
+    "MAG": "2963179579",
+    "DBLP": "conf/iclr/Stich19",
+    "ArXiv": "1805.09767",
+    "DOI": "10.48550/arXiv.1805.09767",
+    "CorpusId": 43964415
+   },
+   "title": "Local SGD Converges Fast and Communicates Little",
+   "venue": "International Conference on Learning Representations",
+   "year": 2018,
+   "authors": [
+    {
+     "authorId": "2127057",
+     "name": "Sebastian U. Stich"
+    }
+   ]
+  },
+  {
+   "paperId": "467b095eb577a9269427361a73fc66ac79a79765",
+   "externalIds": {
+    "ArXiv": "2605.20866",
+    "DBLP": "journals/corr/abs-2605-20866",
+    "DOI": "10.48550/arXiv.2605.20866",
+    "CorpusId": 288655225
+   },
+   "title": "LOSCAR-SGD: Local SGD with Communication-Computation Overlap and Delay-Corrected Sparse Model Averaging",
+   "venue": "arXiv.org",
+   "year": 2026,
+   "authors": [
+    {
+     "authorId": "2383301985",
+     "name": "Yassine Maziane"
+    },
+    {
+     "authorId": "2434940372",
+     "name": "Ammar Mahran"
+    },
+    {
+     "authorId": "2324784338",
+     "name": "A. Maranjyan"
+    },
+    {
+     "authorId": "2367740452",
+     "name": "Peter Richt\u00e1rik"
+    }
+   ]
+  },
+  {
+   "paperId": "30a178be7c6a33ae98acff5c48c0f69367390d9d",
+   "externalIds": {
+    "MAG": "3006843277",
+    "ArXiv": "2002.12507",
+    "DBLP": "conf/spawc/XingSB20",
+    "DOI": "10.48550/arXiv.2002.12507",
+    "CorpusId": 211572961
+   },
+   "title": "Decentralized Federated Learning via SGD over Wireless D2D Networks",
+   "venue": "International Workshop on Signal Processing Advances in Wireless Communications",
+   "year": 2020,
+   "authors": [
+    {
+     "authorId": "143681594",
+     "name": "Hong Xing"
+    },
+    {
+     "authorId": "1705869",
+     "name": "O. Simeone"
+    },
+    {
+     "authorId": "2745067",
+     "name": "Su-Zhi Bi"
+    }
+   ]
+  },
+  {
+   "paperId": "639695a5cec7f872bc6648d4a269d7477ff66567",
+   "externalIds": {
+    "MAG": "3034578623",
+    "DBLP": "journals/corr/abs-2006-07405",
+    "ArXiv": "2006.07405",
+    "DOI": "10.48550/arXiv.2006.07405",
+    "CorpusId": 219686799
+   },
+   "title": "O(1) Communication for Distributed SGD through Two-Level Gradient Averaging",
+   "venue": "IEEE International Conference on Cluster Computing",
+   "year": 2020,
+   "authors": [
+    {
+     "authorId": "2738951",
+     "name": "Subhadeep Bhattacharya"
+    },
+    {
+     "authorId": "1709886",
+     "name": "Wei-Kuan Yu"
+    },
+    {
+     "authorId": "144164925",
+     "name": "Fahim Chowdhury"
+    },
+    {
+     "authorId": "3270933",
+     "name": "K. Mohror"
+    }
+   ]
+  }
+ ],
+ "qu2022generalized": [
+  {
+   "paperId": "7cfa76a82be96c74b2eff514265b7fd271a179cd",
+   "externalIds": {
+    "MAG": "2963179579",
+    "DBLP": "conf/iclr/Stich19",
+    "ArXiv": "1805.09767",
+    "DOI": "10.48550/arXiv.1805.09767",
+    "CorpusId": 43964415
+   },
+   "title": "Local SGD Converges Fast and Communicates Little",
+   "venue": "International Conference on Learning Representations",
+   "year": 2018,
+   "authors": [
+    {
+     "authorId": "2127057",
+     "name": "Sebastian U. Stich"
+    }
+   ]
+  },
+  {
+   "paperId": "467b095eb577a9269427361a73fc66ac79a79765",
+   "externalIds": {
+    "ArXiv": "2605.20866",
+    "DBLP": "journals/corr/abs-2605-20866",
+    "DOI": "10.48550/arXiv.2605.20866",
+    "CorpusId": 288655225
+   },
+   "title": "LOSCAR-SGD: Local SGD with Communication-Computation Overlap and Delay-Corrected Sparse Model Averaging",
+   "venue": "arXiv.org",
+   "year": 2026,
+   "authors": [
+    {
+     "authorId": "2383301985",
+     "name": "Yassine Maziane"
+    },
+    {
+     "authorId": "2434940372",
+     "name": "Ammar Mahran"
+    },
+    {
+     "authorId": "2324784338",
+     "name": "A. Maranjyan"
+    },
+    {
+     "authorId": "2367740452",
+     "name": "Peter Richt\u00e1rik"
+    }
+   ]
+  },
+  {
+   "paperId": "30a178be7c6a33ae98acff5c48c0f69367390d9d",
+   "externalIds": {
+    "MAG": "3006843277",
+    "ArXiv": "2002.12507",
+    "DBLP": "conf/spawc/XingSB20",
+    "DOI": "10.48550/arXiv.2002.12507",
+    "CorpusId": 211572961
+   },
+   "title": "Decentralized Federated Learning via SGD over Wireless D2D Networks",
+   "venue": "International Workshop on Signal Processing Advances in Wireless Communications",
+   "year": 2020,
+   "authors": [
+    {
+     "authorId": "143681594",
+     "name": "Hong Xing"
+    },
+    {
+     "authorId": "1705869",
+     "name": "O. Simeone"
+    },
+    {
+     "authorId": "2745067",
+     "name": "Su-Zhi Bi"
+    }
+   ]
+  },
+  {
+   "paperId": "639695a5cec7f872bc6648d4a269d7477ff66567",
+   "externalIds": {
+    "MAG": "3034578623",
+    "DBLP": "journals/corr/abs-2006-07405",
+    "ArXiv": "2006.07405",
+    "DOI": "10.48550/arXiv.2006.07405",
+    "CorpusId": 219686799
+   },
+   "title": "O(1) Communication for Distributed SGD through Two-Level Gradient Averaging",
+   "venue": "IEEE International Conference on Cluster Computing",
+   "year": 2020,
+   "authors": [
+    {
+     "authorId": "2738951",
+     "name": "Subhadeep Bhattacharya"
+    },
+    {
+     "authorId": "1709886",
+     "name": "Wei-Kuan Yu"
+    },
+    {
+     "authorId": "144164925",
+     "name": "Fahim Chowdhury"
+    },
+    {
+     "authorId": "3270933",
+     "name": "K. Mohror"
+    }
+   ]
+  }
+ ],
+ "mulay2024federated": [
+  {
+   "paperId": "ab1c048fb88d022a2e5541cf18fcdf22c8e3db04",
+   "externalIds": {
+    "DBLP": "journals/tai/EjiguKH26",
+    "DOI": "10.1109/TAI.2025.3609745",
+    "CorpusId": 281479888
+   },
+   "title": "Mitigating Label Noise in Federated Learning With Regularized Features and Robust Loss",
+   "venue": "IEEE Transactions on Artificial Intelligence",
+   "year": 2026,
+   "authors": [
+    {
+     "authorId": "1962374757",
+     "name": "Girum Fitihamlak Ejigu"
+    },
+    {
+     "authorId": "49350829",
+     "name": "Kitae Kim"
+    },
+    {
+     "authorId": "2242216955",
+     "name": "Choong Seon Hong"
+    }
+   ]
+  },
+  {
+   "paperId": "a5a80cb54f9f49441c65c4812fa6fe2a7df0deb7",
+   "externalIds": {
+    "DBLP": "journals/corr/abs-2504-16612",
+    "ArXiv": "2504.16612",
+    "DOI": "10.48550/arXiv.2504.16612",
+    "CorpusId": 277999782
+   },
+   "title": "Federated EndoViT: Pretraining Vision Transformers via Federated Learning on Endoscopic Image Collections",
+   "venue": "arXiv.org",
+   "year": 2025,
+   "authors": [
+    {
+     "authorId": "2331623777",
+     "name": "Max Kirchner"
+    },
+    {
+     "authorId": "2186406764",
+     "name": "Alexander C. Jenke"
+    },
+    {
+     "authorId": "2462340",
+     "name": "Sebastian Bodenstedt"
+    },
+    {
+     "authorId": "11568984",
+     "name": "F. Kolbinger"
+    },
+    {
+     "authorId": "2123060192",
+     "name": "O. Saldanha"
+    },
+    {
+     "authorId": "3955759",
+     "name": "Jakob Nikolas Kather"
+    },
+    {
+     "authorId": "2249951409",
+     "name": "Martin Wagner"
+    },
+    {
+     "authorId": "47515221",
+     "name": "S. Speidel"
+    }
+   ]
+  },
+  {
+   "paperId": "e55eb90a4db7d3df4e6c43c0b7fdb5a5b8edaa62",
+   "externalIds": {
+    "DOI": "10.1109/ICACI69731.2026.11677807",
+    "CorpusId": 291897887
+   },
+   "title": "Enhancing Generalization in Federated Learning via Adaptive Gradient Transformation",
+   "venue": "International Conference on Advanced Computational Intelligence",
+   "year": 2026,
+   "authors": [
+    {
+     "authorId": "2261071966",
+     "name": "Hua Cheng"
+    }
+   ]
+  },
+  {
+   "paperId": "6d09aa17bd38f5e3629b7dc77f4cf5e374a328f4",
+   "externalIds": {
+    "DOI": "10.1109/ICCS71313.2026.11739899",
+    "CorpusId": 295380714
+   },
+   "title": "Shared-History-Guided Adaptation of Clipping Thresholds and SAM Radii for Differentially Private Federated Learning",
+   "venue": "International Conference on Conceptual Structures",
+   "year": 2026,
+   "authors": [
+    {
+     "authorId": "2524992407",
+     "name": "Rui-Yu Liu"
+    },
+    {
+     "authorId": "2271930455",
+     "name": "Xin Gao"
+    },
+    {
+     "authorId": "2271097762",
+     "name": "Nong Si"
+    },
+    {
+     "authorId": "2399747346",
+     "name": "Yan-Yan Zhang"
+    }
+   ]
+  }
+ ],
+ "zhang2022federated": [
+  {
+   "paperId": "9020c586946e32eb1714bb655d19cc8840baad4e",
+   "externalIds": {
+    "DBLP": "journals/corr/abs-2209-00189",
+    "ArXiv": "2209.00189",
+    "DOI": "10.48550/arXiv.2209.00189",
+    "CorpusId": 250360893
+   },
+   "title": "Federated Learning with Label Distribution Skew via Logits Calibration",
+   "venue": "International Conference on Machine Learning",
+   "year": 2022,
+   "authors": [
+    {
+     "authorId": "51250527",
+     "name": "J Zhang"
+    },
+    {
+     "authorId": "2301500628",
+     "name": "Zhi-Qi Li"
+    },
+    {
+     "authorId": "71788673",
+     "name": "Bo Li"
+    },
+    {
+     "authorId": "2143509839",
+     "name": "Jianghe Xu"
+    },
+    {
+     "authorId": "2117212193",
+     "name": "Shuang Wu"
+    },
+    {
+     "authorId": "7406856",
+     "name": "Shou-Hong Ding"
+    },
+    {
+     "authorId": "2146290239",
+     "name": "Chao Wu"
+    }
+   ]
+  },
+  {
+   "paperId": "e4bd49d773eae549d4902fa176e6ccc3c8e766fd",
+   "externalIds": {
+    "DBLP": "journals/tnn/ZhangQX25",
+    "DOI": "10.1109/TNNLS.2025.3568458",
+    "CorpusId": 278786363,
+    "PubMed": "40397637"
+   },
+   "title": "Knowledge-Guided Label Distribution Calibration for Federated Affective Computing",
+   "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+   "year": 2025,
+   "authors": [
+    {
+     "authorId": "2187438389",
+     "name": "Zixin Zhang"
+    },
+    {
+     "authorId": "2056307187",
+     "name": "Fan Qi"
+    },
+    {
+     "authorId": "2319198588",
+     "name": "Chang-Sheng Xu"
+    }
+   ]
+  },
+  {
+   "paperId": "2cd7b4815bfed1be2f37551b0a04815a68d1b942",
+   "externalIds": {
+    "DOI": "10.1145/3838457.3838503",
+    "CorpusId": 292016749
+   },
+   "title": "EPAT: Empty-class and Prior-Aware Teacher Aggregation for Heterogeneous Federated Distillation",
+   "venue": "Proceedings of the 2026 6th International Conference on Internet of Things and Machine Learning",
+   "year": 2026,
+   "authors": [
+    {
+     "authorId": "2499948015",
+     "name": "De-Hua Zhang"
+    }
+   ]
+  }
+ ],
+ "li2020convergence": [
+  {
+   "paperId": "c802ceb7a9ff904220c48ee44ae9b671be6d6379",
+   "externalIds": {
+    "MAG": "2955213239",
+    "DBLP": "journals/corr/abs-1907-02189",
+    "ArXiv": "1907.02189",
+    "DOI": "10.48550/arXiv.1907.02189",
+    "CorpusId": 195798643
+   },
+   "title": "On the Convergence of FedAvg on Non-IID Data",
+   "venue": "International Conference on Learning Representations",
+   "year": 2019,
+   "authors": [
+    {
+     "authorId": "2144441175",
+     "name": "Xiang Li"
+    },
+    {
+     "authorId": "2112769495",
+     "name": "Kaixuan Huang"
+    },
+    {
+     "authorId": "2120825632",
+     "name": "Wenhao Yang"
+    },
+    {
+     "authorId": "145940973",
+     "name": "Shu-Sen Wang"
+    },
+    {
+     "authorId": "47294286",
+     "name": "Zhi-Hua Zhang"
+    }
+   ]
+  },
+  {
+   "paperId": "5a669c36f31d14814029599cf2203c464370fcf6",
+   "externalIds": {
+    "DOI": "10.1145/3800000.3800115",
+    "CorpusId": 288338516
+   },
+   "title": "A Blockchain-based Federated Learning Framework with Knowledge Graphs for Smart Supply Chain Finance: Integrating Risk Pricing, Governance, and Secure Computation",
+   "venue": "Proceedings of the 2025 6th International Conference on Big Data Economy and Information Management",
+   "year": 2025,
+   "authors": [
+    {
+     "authorId": "2432478673",
+     "name": "Wen-Tian Zhai"
+    },
+    {
+     "authorId": "2435796147",
+     "name": "Shidan Fu"
+    },
+    {
+     "authorId": "32238737",
+     "name": "Zebin Lu"
+    },
+    {
+     "authorId": "2309701829",
+     "name": "Yue Chang"
+    }
+   ]
+  },
+  {
+   "paperId": "d4544261bd18796d8463c588f5fb0e48da18dc89",
+   "externalIds": {
+    "DOI": "10.1109/AIST68591.2025.11441542",
+    "CorpusId": 286781612
+   },
+   "title": "Performance Analysis of FedAvg and FedAdam for Privacy-Preserving Federated Image Forensics on IID and Non-IID Data Distributions",
+   "venue": "International Joint Conference on the Analysis of Images, Social Networks and Texts",
+   "year": 2025,
+   "authors": [
+    {
+     "authorId": "2425516160",
+     "name": "Lashika Bhartiya"
+    },
+    {
+     "authorId": "2064616809",
+     "name": "Charu Gupta"
+    },
+    {
+     "authorId": "153915853",
+     "name": "R. Singh"
+    }
+   ]
+  },
+  {
+   "paperId": "e24eb80cecdbca7efdf347e49ff8430ae5808bcd",
+   "externalIds": {
+    "DOI": "10.1145/3773365.3773624",
+    "CorpusId": 283935824
+   },
+   "title": "Privacy-Preserving Sentiment Analysis in Cross-Jurisdictional Legal Data: A Federated Learning Approach Based on Differential Privacy",
+   "venue": "Proceedings of the 2025 8th International Conference on Computer Information Science and Artificial Intelligence",
+   "year": 2025,
+   "authors": [
+    {
+     "authorId": "2275580683",
+     "name": "Huanyan Xu"
+    },
+    {
+     "authorId": "2142991789",
+     "name": "Yonghong Yang"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2442 @@
+FGS-FL: Enhancing federated learning with differential privacy via flat gradient stream
+https://doi.org/10.1016/j.eswa.2025.128273
+
+ABSTRACT
+Abstract Federated Learning (FL) enables decentralized model training across multiple clients while preserving data privacy. Recent research has shown that membership inference attacks and attribute inference attacks attempt to compromise sensitive information, thereby undermining the privacy guarantees of FL. To mitigate these risks, FL with Differential Privacy (DP) has emerged as a robust solution. Through operations like gradient clipping and noise addition, DP ensures that attackers cannot infer helpful information about private training data. However, while these operations enhance privacy, they can lead to the sharp gradient phenomenon and accumulation noise issue, which degrade model performance and hinder convergence. In this paper, we propose a novel framework named Flat Gradient Stream Federated Learning (FGS-FL), which enhances performance while maintaining strong privacy protection. FGS-FL introduces a Flat Gradient Optimization (FGO) mechanism to guide model parameters towards flatter regions, effectively mitigating sharp gradients and improving model generalization. Additionally, FGS-FL employs a Gradient Stream Release (GSR) strategy to release aggregated gradients incrementally, controlling the noise accumulation levels and ensuring stable model convergence. Experimental results on diverse real-world datasets, including common and industry datasets, demonstrate that FGS-FL significantly outperforms existing baseline methods in both accuracy and training stability. Furthermore, FGS-FL provides a robust solution for privacy-preserving FL, making it well-suited for applications such as medical imaging and financial data analysis that demand stringent data protection.
+
+HIGHLIGHTS
+
+
+H2 | 1. Introduction
+H2 | 2. Related work
+H2 | 3. Preliminary
+H3 | 3.1. Federated learning
+H3 | 3.2. Attack model
+H3 | 3.3. Differential privacy
+H3 | 3.4. Differential privacy stream release
+H2 | 4. Proposed scheme
+H3 | 4.1. Flat gradient optimization
+H3 | 4.2. Gradient stream release
+H2 | 5. Theoretical analysis
+H3 | 5.1. Privacy guarantees analysis
+H4 | 5.1.1. Sensitivity analysis
+H4 | 5.1.2. Privacy guarantees
+H3 | 5.2. GSR analysis
+H4 | 5.2.1. Noise accumulation in traditional DP
+H4 | 5.2.2. Noise accumulation in GSR
+H2 | 6. Experiments
+H3 | 6.1. Datasets
+H4 | 6.1.1. Common datasets
+H4 | 6.1.2. Industry datasets
+H3 | 6.2. Experimental setup
+H4 | 6.2.1. Setup for common datasets
+H4 | 6.2.2. Setup for industry datasets
+H3 | 6.3. Baselines
+H3 | 6.4. Experimental results
+H4 | 6.4.1. Results on common datasets
+H4 | 6.4.2. Results on industry datasets
+H3 | 6.5. Ablation study
+H4 | 6.5.1. Impact of local epochs 𝑅
+H4 | 6.5.2. Impact of perturbation radius 𝜌
+H4 | 6.5.3. Impact of learning rate 𝜂
+H4 | 6.5.4. Impact of FGO and GSR
+H2 | 7. Discussion
+H3 | 7.1. Discussion of additional datasets
+H3 | 7.2. Discussion of FGO
+H3 | 7.3. Discussion of limitations and future work
+H2 | 8. Conclusion
+
+1. Introduction
+Federated Learning (FL) (Konečnỳ, McMahan, Ramage, & Richtárik, 2016), is a decentralized machine learning paradigm enabling privacy protection that has garnered significant attention in recent years. FL ensures data privacy by sharing model parameters among multiple clients instead of raw data, contrasting with centralized machine learning. However, several studies (He, Xu, Zhang, Xu, Yan, 2024, Hu, Salcic, Sun, Dobbie, Yu, Zhang, 2022, Zhu, Li, Gu, Han, Yao, Fan, & Yang) have demonstrated that FL remains vulnerable to malicious attacks, such as membership inference attacks (Zari, Xu, & Neglia, 2021) and attribute inference attacks (Rigaki & Garcia, 2023). These attacks compromise client privacy by analyzing shared model parameters to determine whether a particular data point belongs to a specific member or infer whether the target dataset contains sensitive attributes, thereby limiting FL’s real-world deployment.
+To address these privacy concerns, FL with Differential Privacy (DP) has been proposed (Malekmohammadi, Yu, & Cao, Wei, Li, Ding, Ma, Yang, Farokhi, Jin, Quek, Poor, 2020, Yang, Huang, Ye, 2023b). DP is a mathematical mechanism that offers strong privacy guarantees, ensuring that attackers accessing model parameters cannot infer sensitive personal information. Implementation of FL with DP typically involves two operations: gradient clipping and noise addition. In each model update round, gradient clipping limits the magnitude of client updates to prevent potential model instability from large gradients. Meanwhile, adding noise obscures individual data points through random perturbations, effectively enhancing the data’s privacy. These operations help maintain the integrity of the learning process while ensuring that privacy concerns are addressed, thus facilitating the deployment of FL in privacy-sensitive scenarios.
+However, while DP significantly enhancing privacy protection, it also introduces some drawbacks. Through in-depth investigation, we identify two key challenges. (i) Sharp gradient phenomenon: As training progresses, the model’s loss landscape becomes increasingly sharp due to gradient clipping, which restricts update magnitudes and forces the model into sharp minima. This results in significant parameter fluctuations and hinders convergence (Chen, Shao, Wang, Shang, Chen, Ji, Wu, 2022, Li, Xu, Taylor, Studer, Goldstein, 2018). Such sharp minima are particularly pronounced in non-convex optimization problems, where they are associated with poor generalization performance. Fig. 1(a-b) illustrates the evolution of the loss landscape during training, showing how sharp gradients emerge and destabilize the optimization process. (ii) Accumulative noise issue: Adding noise to model parameters during each training round increases noise accumulation over time. If not properly managed, this accumulated noise can reach intolerable levels, significantly degrading the model’s accuracy and rendering it impractical for real-world applications. Fig. 1(c) demonstrates the impact of noise accumulation on model performance, highlighting the trade-off between privacy protection and accuracy. These observations are based on experiments using the CIFAR-10 dataset (Recht, Roelofs, Schmidt, & Shankar, 2018) and FedAvg algorithm (McMahan, Moore, Ramage, Hampson, & y Arcas, 2017), with a privacy budget of 
+𝜖
+=
+1
+.
+Download: Download high-res image (396KB)
+Download: Download full-size image
+
+Fig. 1. The loss landscape illustrates sharp gradients during training. (a) presents the loss contour at round 50 in (c), (b) represents the loss contour at round 100 in (c).
+
+To address these challenges, we revisit the noise mechanism in DP and propose the Flat Gradient Stream for FL (FGS-FL) framework. FGS-FL includes two key innovations: the Flat Gradient Optimization (FGO) mechanism and the Gradient Stream Release (GSR) strategy. Specifically, to mitigate the sharp gradient phenomenon, we introduce the FGO mechanism that perturbs model parameters in the vicinity of sharp gradients. When combined with the Sharpness Aware Minimization (SAM) optimizer (Foret, Kleiner, Mobahi, & Neyshabur, 2020), it ensures that the loss landscape remains flatter, enhancing generalization while preserving privacy. The GSR strategy, on the other hand, tackles the accumulative noise issue by releasing aggregated gradient streams incrementally based on the Matrix Mechanism framework (Li, Hay, Rastogi, Miklau, & McGregor, 2010). This fine-grained noise addition process distributes the noise more evenly across training epochs, preventing excessive accumulation and stabilizing model convergence. By combining these two innovations, FGS-FL strikes an optimal balance between stringent privacy guarantees and robust model performance, advancing the practical applicability of FL in privacy-sensitive environments.
+The main contributions of this work are summarized as follows:
+•
+We propose the Flat Gradient Optimization (FGO) mechanism to mitigate the sharp gradient phenomenon. By leveraging the SAM optimizer, FGO guides the model toward flatter regions of the loss landscape, enhancing generalization while preserving privacy.
+•
+We propose the Gradient Stream Release strategy to address the accumulative noise issue. GSR incrementally releases aggregated gradients based on the Matrix Mechanism framework, controlling noise levels and stabilizing model convergence.
+•
+We present FGS-FL, a novel framework that integrates FGO and GSR to achieve an optimal balance between privacy and performance. Extensive experiments on both common and industry datasets demonstrate that FGS-FL achieves highly competitive results, thereby highlighting its particular suitability for privacy-sensitive application domains such as medical imaging and financial data analysis.
+The remainder of the paper is organized as follows. Section 2 reviews related work. Section 3 introduces the system model and preliminaries. Section 4 details the proposed FGS-FL framework. Section 5 presents the theoretical analysis. Section 6 reports the experimental results. Section 7 offers discussions. Section 8 concludes the paper, and the acknowledgments are provided in Section 9.
+2. Related work
+Google introduced FL (Konečnỳ et al., 2016) in 2016 to address the privacy issues associated with traditional machine learning models that require sharing personal data (Konečnỳ et al., 2016). FL trains a global model across distributed clients while keeping all training data local. Since its inception, FL has been widely applied in various fields. For example, in the Internet of Things (IoT), the FedAGD scheme (Zhang, Lei, Shi, Huang, & Chen, 2023) addresses domain generalization issues by using federated adversarial learning to eliminate feature differences among IoT devices. In healthcare, the cPDS scheme (Brisimi et al., 2018) protects electronic health records across hospitals and research centres. These applications highlight FL’s potential for improving data usage efficiency and model performance while ensuring privacy.
+Despite these advances, privacy remains a significant concern in FL. Recent studies have shown that FL systems are vulnerable to membership inference attacks (Hu, Salcic, Sun, Dobbie, Yu, Zhang, 2022, Zhu, Li, Gu, Han, Yao, Fan, & Yang) and attribute inference attacks (Jin, Chen, Hsu, Yu, & Chen, 2021). For instance, the CAFE scheme (Jin et al., 2021) demonstrated how attribute inference attacks can recover sensitive information during vertical FL training. Another study (Wang et al., 2019) proposed a user-level privacy leakage model using GANs (Creswell et al., 2018) and multi-task discriminators. These attacks seriously undermine privacy guarantees and degrade model performance, posing significant challenges to FL systems in real-world applications.
+To address these challenges, DP has been widely adopted in FL (Hu, Li, Liu, Lou, 2024, Malekmohammadi, Yu, & Cao, Wei, Li, Ding, Ma, Yang, Farokhi, Jin, Quek, Poor, 2020, Yang, Huang, Ye, 2023b). DP provides rigorous mathematical guarantees to prevent attackers from inferring specific information about individual data. Implementing FL with DP typically involves gradient clipping and noise addition during the gradient descent process (Abadi et al., 2016). While these techniques enhance privacy, they also introduce challenges such as the sharp gradient phenomenon and accumulative noise issue, leading to performance degradation and convergence difficulties.
+Recent studies have attempted to address these problems. For example, the DP-FedSAM algorithm (Shi et al., 2023) stabilizes training by using the SAM optimizer (Foret et al., 2020). The FedDPA scheme (Yang et al., 2023b) balances performance and privacy by leveraging Fisher information (Rissanen, 1996) to dynamically optimize local parameter updates. Despite these efforts, a more effective framework is still needed to enhance privacy and performance in FL.
+To fill these gaps, we propose the FGS-FL framework, which introduces the FGO mechanism and GSR strategy. Our framework enhances performance while maintaining strong privacy guarantees. The details of FGS-FL are presented in the following sections.
+3. Preliminary
+In this section, we first outline the FL system model, then define the attack model, and finally detail the DP mechanism and its stream release.
+3.1. Federated learning
+The Federated Learning (FL) framework (Konečnỳ et al., 2016) consists of a central server and 
+𝑁
+ clients, indexed by 
+𝑛
+∈
+{
+1
+,
+2
+,
+⋯
+,
+𝑁
+}
+, where each client holds a private dataset 
+𝐷
+𝑛
+ containing feature-label pairs. The goal of FL is to collaboratively learn a global model parameter vector 
+𝑤
+*
+ without sharing raw data. Formally, the FL task is defined as follows:
+(1)
+𝑤
+*
+=
+arg
+min
+𝑤
+∑
+𝑛
+∈
+𝑁
+𝑝
+𝑛
+𝑓
+𝑛
+(
+𝑤
+,
+𝐷
+𝑛
+)
+,
+Here, 
+𝑝
+𝑛
+=
+|
+𝐷
+𝑛
+|
+/
+∑
+𝑛
+=
+1
+𝑁
+|
+𝐷
+𝑛
+|
+ denotes the weight of the 
+𝑛
+-th client, and 
+∑
+𝑛
+=
+1
+𝑁
+𝑝
+𝑛
+=
+1
+. The function 
+𝑓
+𝑛
+(
+·
+)
+ represents the local loss function of the model parameter 
+𝑤
+ on the 
+𝑛
+-th client’s dataset 
+𝐷
+𝑛
+.
+The FL training process is as follows: At the start of each global training round 
+𝑡
+∈
+{
+1
+,
+2
+,
+⋯
+,
+𝑇
+}
+, the central server sends the current global model 
+𝑤
+(
+𝑡
+−
+1
+)
+ to all clients, where 
+𝑇
+ is the total number of communication rounds. Each client then performs 
+𝑅
+ local training epochs on its dataset 
+𝐷
+𝑛
+. In each epoch 
+𝑟
+∈
+{
+1
+,
+2
+,
+⋯
+,
+𝑅
+}
+, the client updates its local parameters 
+𝑤
+𝑛
+(
+𝑟
+)
+ through gradient-based optimization steps:
+(2)
+𝑤
+𝑛
+(
+𝑟
+)
+←
+𝑤
+𝑛
+(
+𝑟
+−
+1
+)
+−
+𝜂
+𝛻
+𝑓
+𝑛
+(
+𝑤
+𝑛
+(
+𝑟
+−
+1
+)
+,
+𝐷
+𝑛
+)
+,
+where 
+𝜂
+ represents the learning rate, and 
+𝛻
+𝑓
+𝑛
+(
+𝑤
+𝑛
+(
+𝑟
+−
+1
+)
+,
+𝐷
+𝑛
+)
+ denotes the local gradient at epoch 
+𝑟
+−
+1
+.
+After 
+𝑅
+ epochs, each client sends its updated model parameters 
+𝑤
+𝑛
+(
+𝑅
+)
+ to the central server, which aggregates them (e.g., using FedAvg) to update the global model and begin the next training round 
+𝑡
++
+1
+.
+3.2. Attack model
+In the FL framework, the central server coordinates training among multiple clients by exchanging model parameters or updates. However, this process may still leak sensitive information. We describe the detailed attack model in FL as follows:
+•
+Malicious server (Guo et al., 2023): An untrustworthy central server may perform inference attacks using uploaded parameters or updates. Specifically, it could reconstruct individual data points or infer sensitive information about the clients’ datasets, thereby revealing private details.
+•
+Colluding clients (Li, Cheng, Wang, Liu, & Chen, 2020a): Clients may sell training parameters for personal gain, leaking private information. For example, they could share their local model updates or gradients with third parties, who might use this information to reconstruct sensitive data. Such collusion undermines the trustworthiness of the FL system.
+•
+External attackers (Ahmed & Kashmoola, 2022): Non-participants may compromise the FL system to access gradients or parameters, posing a privacy threat. For instance, adversaries could exploit vulnerabilities in communication channels to intercept and analyze the shared updates. This type of attack can undermine FL’s privacy guarantees.
+These attacks highlight the vulnerabilities in FL. To strengthen privacy, we address these issues using DP in the following section.
+3.3. Differential privacy
+Differential Privacy (DP) (Dwork, Roth et al., 2014) is a cryptographic mechanism that ensures privacy protection through rigorous mathematical principles. In this work, we adhere to the 
+(
+𝜖
+,
+𝛿
+)
+-DP standard to mitigate the potential threats discussed above. In this section, we first introduce the definition of DP, then define the 
+ℓ
+2
+-sensitivity (Vadhan, 2017), and finally present the implementation of DP using the gaussian mechanism (Liu, 2018).
+
+Definition 1
+(
+𝜖
+,
+𝛿
+)
+-DP Dwork et al., 2014
+
+A randomized mechanism 
+𝐴
+ is considered to satisfy 
+(
+𝜖
+,
+𝛿
+)
+-DP, if for any two adjacent datasets 
+𝐷
+, 
+𝐷
+′
+ (differing by only one sample), and for all measurable sets 
+𝑆
+ in the output space, the following holds:
+(3)
+𝑃
+𝑟
+[
+𝐴
+(
+𝐷
+)
+∈
+𝑆
+]
+≤
+𝑒
+𝜖
+𝑃
+𝑟
+[
+𝐴
+(
+𝐷
+′
+)
+∈
+𝑆
+]
++
+𝛿
+,
+Here, 
+𝜖
+ is known as the privacy budget (smaller values imply stronger privacy), and 
+𝛿
+ represents the probability of a privacy breach (typically chosen to be very small).
+
+Definition 2
+ℓ
+2
+-Sensitivity Vadhan, 2017
+
+For a function 
+𝑧
+, the 
+ℓ
+2
+-sensitivity is defined as:
+(4)
+𝛥
+𝑧
+=
+max
+∥
+𝑧
+(
+𝐷
+)
+−
+𝑧
+(
+𝐷
+′
+)
+∥
+2
+,
+The 
+ℓ
+2
+-sensitivity measures the maximum change in the output 
+𝑧
+ due to a single point change in the 
+𝐷
+ and 
+𝐷
+′
+. In gradient-based mechanisms (e.g. DP-SGD), the 
+𝛥
+𝑧
+ is crucial for determining the noise needed to achieve DP.
+
+Definition 3
+Gaussian mechanism Liu, 2018
+
+The Gaussian Mechanism is a common technique for deployment DP. Suppose 
+𝑀
+=
+𝑧
+(
+𝐷
+)
++
+𝑁
+(
+0
+,
+𝜎
+2
+)
+, where 
+𝑧
+ is a function: 
+𝐷
+→
+𝑅
+𝑑
+, and 
+𝑁
+(
+0
+,
+𝜎
+2
+)
+ is the gaussian distribution with the same dimension as the output of 
+𝑧
+(
+𝐷
+)
+, the 
+𝜎
+ is defined as:
+(5)
+𝜎
+≥
+2
+ln
+(
+1.25
+/
+𝛿
+)
+𝛥
+𝑧
+/
+𝜖
+,
+Where 
+𝜎
+ is the standard deviation that determines the noise magnitude, and 
+𝛥
+𝑧
+ is the 
+ℓ
+2
+-sensitivity.
+3.4. Differential privacy stream release
+Given the gradient stream 
+{
+𝑔
+1
+,
+𝑔
+2
+,
+⋯
+,
+𝑔
+𝑟
+,
+⋯
+,
+𝑔
+𝑅
+}
+, where 
+𝑔
+𝑟
+ is the gradient at local training epoch 
+𝑟
+. In the work (Abadi et al., 2016), noise is typically added to the gradient 
+𝑔
+𝑟
+ and released at each epoch 
+𝑟
+, but it will result in cumulative noise and reduces model utility as shown in Fig. 1. In this work, we instead focus on releasing aggregated statistics derived from these gradients. Specifically, we define the cumulative sum 
+𝐼
+(
+𝑟
+)
+ of gradients up to epoch 
+𝑟
+ as:
+(6)
+𝐼
+(
+𝑟
+)
+=
+∑
+𝑡
+=
+1
+𝑟
+𝑔
+𝑡
+.
+Following the Matrix Mechanism framework (Li et al., 2010), we model these cumulative statistics as queries defined by a workload matrix 
+𝑊
+. For the cumulative sums, 
+𝑊
+∈
+𝑅
+𝑅
+×
+𝑅
+ is a lower-triangular matrix where each non-zero element is set to 1:
+(7)
+𝑊
+=
+(
+1
+	
+0
+	
+⋯
+	
+0
+
+
+1
+	
+1
+	
+⋯
+	
+0
+
+
+⋮
+	
+⋮
+	
+⋱
+	
+⋮
+
+
+1
+	
+1
+	
+⋯
+	
+1
+)
+.
+This matrix 
+𝑊
+ maps the gradient vector 
+𝑔
+=
+(
+𝑔
+1
+,
+𝑔
+2
+,
+⋯
+,
+𝑔
+𝑅
+)
+𝑇
+ to the cumulative sums 
+𝐼
+=
+(
+𝐼
+(
+1
+)
+,
+𝐼
+(
+2
+)
+,
+⋯
+,
+𝐼
+(
+𝑅
+)
+)
+𝑇
+ via the matrix multiplication 
+𝐼
+=
+𝑊
+𝑔
+.
+Under the 
+(
+𝜖
+,
+𝛿
+)
+-DP mechanism, we add noise to these cumulative statistics to maintain privacy. The Matrix Mechanism (Li et al., 2010) decomposes the matrix 
+𝑊
+ into two lower-triangular matrices 
+𝑅
+ and 
+𝑀
+, such that 
+𝑊
+=
+𝑅
+·
+𝑀
+. Here, 
+𝑀
+∈
+𝑅
+𝑚
+×
+𝑅
+ and 
+𝑅
+∈
+𝑅
+𝑅
+×
+𝑚
+ are selected to minimize the Mean Squared Error (MSE) (Ren, Zhang, Yu, & Liu, 2022) of the released cumulative sums. The DP gradient stream release mechanism is then defined as:
+(8)
+𝐼
+˜
+=
+𝑅
+·
+(
+𝑀
+𝑔
++
+𝜉
+)
+,
+where 
+𝜉
+∼
+𝑁
+(
+0
+,
+𝜎
+2
+𝐶
+2
+𝐼
+)
+ is an i.i.d. Gaussian noise vector that ensures 
+(
+𝜖
+,
+𝛿
+)
+-DP. The factorization 
+𝑊
+=
+𝑅
+·
+𝑀
+ enables optimized noise allocation, thus reducing the overall MSE. By carefully selecting 
+𝑀
+ and 
+𝑅
+, while maintaining their lower-triangular structure to reflect the sequential nature of the data, the total noise can be controlled and minimized.
+Overall, the differential privacy stream release transforms cumulative gradient queries into a factorized representation, allowing for controlled noise injection levels. This strategy distributes privacy protection more effectively across multiple local updates, reducing the performance degradation typically caused by excessive noise.
+4. Proposed scheme
+As depicted in Fig. 2, we present the architecture of FGS-FL, which illustrates the detailed training from Step 1 to Step 4. These steps outline the process of the FGO mechanism and the GSR strategy as follows:
+Download: Download high-res image (793KB)
+Download: Download full-size image
+
+Fig. 2. The training process of the proposed FGS-FL framework.
+
+4.1. Flat gradient optimization
+Recent studies have shown that a model’s gradient landscape sharpness significantly impacts its performance and generalization capabilities. Therefore, the core idea behind FGO is to perturb the model parameters in the vicinity of the gradient direction before updating the weights, ensuring that the loss landscape remains in flatter regions.
+Specifically, given the current model weights 
+𝑤
+^
+, the method computes the gradient 
+𝛻
+𝑓
+(
+𝑤
+^
+,
+𝐷
+)
+ and generates a perturbed weight vector 
+𝑤
+^
+′
+ in the gradient direction. The gradient with respect to the perturbed weights, 
+𝛻
+𝑓
+(
+𝑤
+^
+′
+,
+𝐷
+)
+, is then calculated and used to adjust the update direction. The detailed process is as follows:
+Step 1: Raw gradient calculation
+At the 
+𝑟
+-th epoch, client 
+𝑛
+ computes the raw gradient using its local dataset 
+𝐷
+𝑛
+ and model parameters 
+𝑤
+𝑛
+(
+𝑟
+)
+:
+(9)
+𝑔
+𝑛
+(
+𝑟
+)
+=
+𝛻
+𝑓
+𝑛
+(
+𝑤
+𝑛
+(
+𝑟
+)
+,
+𝐷
+𝑛
+)
+.
+Client 
+𝑛
+ typically employs a Stochastic Gradient Descent (SGD) optimizer to compute this gradient locally.
+Step 2: Gradient clipping
+To ensure DP, we perform 
+ℓ
+2
+-norm clipping on the gradient with a clipping threshold 
+𝐶
+ to limit its sensitivity:
+(10)
+𝑔
+→
+𝑛
+(
+𝑟
+)
+←
+𝑔
+𝑛
+(
+𝑟
+)
+max
+(
+1
+,
+∥
+𝑔
+𝑛
+(
+𝑟
+)
+∥
+2
+𝐶
+)
+.
+This operation bounds the magnitude of the gradient, preventing any single data point from disproportionately affecting the gradient and controlling the amount of information leaked.
+Step 3: Gradient flattening
+SAM (Foret et al., 2020) is an optimizer that enhances the flatness of the loss landscape. Before releasing the gradient stream, we apply SAM to perturb the model parameters, resulting in a flatter parameter region. The direction of perturbation is shown in Step 3 of Fig. 2, and the specific formula is as follows:
+(11)
+𝑤
+^
+𝑛
+(
+𝑟
+)
+	
+=
+𝑤
+𝑛
+(
+𝑟
+)
++
+arg
+max
+∥
+𝜑
+∥
+2
+≤
+𝜌
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
++
+𝜑
+)
+
+	
+≈
+𝑤
+𝑛
+(
+𝑟
+)
++
+arg
+max
+∥
+𝜑
+∥
+2
+≤
+𝜌
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
++
+𝜑
+⊤
+𝛻
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
++
+𝛺
+(
+𝜌
+2
+)
+
+	
+=
+𝑤
+𝑛
+(
+𝑟
+)
++
+𝜌
+sign
+(
+𝛻
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
+)
+𝛻
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
+∥
+𝛻
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
+∥
+2
+
+	
+=
+𝑤
+𝑛
+(
+𝑟
+)
++
+𝜌
+𝛻
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
+∥
+𝛻
+𝑓
+(
+𝑤
+𝑛
+(
+𝑟
+)
+)
+∥
+2
+
+	
+=
+𝑤
+𝑛
+(
+𝑟
+)
++
+𝜌
+𝑔
+→
+𝑛
+(
+𝑟
+)
+∥
+𝑔
+→
+𝑛
+(
+𝑟
+)
+∥
+2
+.
+The above equation is derived from Taylor expansion (Linnainmaa, 1976) of 
+𝑓
+ around 
+𝑤
+𝑛
+(
+𝑟
+)
+. Since 
+𝜌
+ is the perturbation radius (typically small), the high-order term 
+𝛺
+(
+𝜌
+2
+)
+ can be ignored. However, the SAM optimizer primarily focuses on model parameters, whereas our FGO mechanism targets the model gradients. Therefore, we compute the perturbed gradient based on the updated weights 
+𝑤
+^
+𝑛
+(
+𝑟
+)
+:
+(12)
+𝑔
+→
+𝑛
+(
+𝑟
+)
+=
+𝛻
+𝑓
+𝑛
+(
+𝑤
+^
+𝑛
+(
+𝑟
+)
+,
+𝐷
+𝑛
+)
+.
+So far, the gradient flattening process has ensured that the model weights are perturbed within the perturbation region, guiding them towards flatter regions, which is beneficial for better generalization.
+4.2. Gradient stream release
+Previous studies of FL with DP typically add noise at the end of each training round. However, this can lead to an accumulation of noise to an unbearable level, seriously damaging the convergence of the model. To address this issue, we employ the GSO strategy. Specifically, we use the Matrix Mechanism framework (Li et al., 2010) to gradually release the aggregated gradient stream and minimize the Mean Squared Error (MSE) to control the level of noise injection. The detailed information is as follows:
+Step 4: Gradient release
+First, we scale the gradient with the learning rate 
+𝜂
+ and add DP noise to perform the gradient release, as shown in Eq. (8):
+(13)
+𝑤
+¯
+𝑛
+(
+𝑟
++
+1
+)
+=
+𝑤
+¯
+𝑛
+(
+𝑟
+)
+−
+𝜂
+·
+𝐺
+(
+𝑔
+→
+𝑛
+(
+𝑟
+)
+)
+,
+where 
+𝑔
+𝑛
+(
+𝑟
+)
+=
+𝛻
+𝑓
+𝑛
+(
+𝑤
+¯
+𝑛
+(
+𝑟
+)
+,
+𝐷
+𝑛
+)
+ and 
+𝐺
+(
+·
+)
+ denotes the gradient release function. By adding Gaussian noise to the gradient release function, we ensure privacy while updating the model. Additionally, the cumulative updates are incrementally aggregated:
+(14)
+𝐼
+˜
+𝑛
+(
+𝑟
+)
+=
+∑
+𝑖
+=
+1
+𝑟
+𝛥
+𝛺
+(
+𝑖
+)
+=
+∑
+𝑖
+=
+1
+𝑟
+(
+−
+𝜂
+𝐺
+(
+𝑔
+→
+𝑛
+(
+𝑟
+)
+)
+)
+,
+where 
+𝛥
+𝛺
+(
+𝑖
+)
+ represents the incremental change at each round. Incorporating incremental change into the GSO strategy allows for further gradient aggregation, thereby reducing the communication and computation overhead at the central server. Instead of aggregating full client models after each round, the central server processes the released aggregate gradient updates as they arrive, thus controlling the noise level and addressing the noise accumulation issue.
+To sum up, clients train over local datasets and release their flat gradients stream at each round. The detailed process is shown in Algorithm 1.
+Download: Download high-res image (751KB)
+Download: Download full-size image
+
+Fig. 3. Industry datasets presentation.
+
+Download: Download high-res image (1MB)
+Download: Download full-size image
+
+Fig. 4. Training loss and accuracy trends on MNIST (IID) during different epochs.
+
+Download: Download high-res image (880KB)
+Download: Download full-size image
+
+Fig. 5. Training loss and accuracy trends on industry datasets during different epochs.
+
+Download: Download high-res image (284KB)
+Download: Download full-size image
+
+Fig. 6. Evaluate the impact of hyperparameters for FGS-FL on the SVHN (IID) dataset.
+
+Download: Download high-res image (935KB)
+Download: Download full-size image
+
+Fig. 7. Ablation study of FGO and GSR on the MNIST (IID) dataset.
+
+Download: Download high-res image (157KB)
+Download: Download full-size image
+
+Algorithm 1. FGS-FL: Flat gradient stream for federated learning.
+
+5. Theoretical analysis
+In this section, we conduct a rigorous theoretical analysis of the proposed FGS-FL framework, beginning with its privacy guarantees and followed by an evaluation of the GSR strategy’s effectiveness.
+5.1. Privacy guarantees analysis
+5.1.1. Sensitivity analysis
+Given the gradient clipping step in the FGS-FL (Step 2), it can be sure that 
+|
+|
+𝑤
+𝑛
+|
+|
+≤
+𝐶
+, where 
+𝑤
+𝑛
+ is the model parameters and 
+𝐶
+ is the clipping threshold. Then, suppose the batch size is equal to 
+|
+𝐷
+𝑛
+|
+, and FGS-FL training process defined as:
+(15)
+𝑧
+𝐷
+𝑛
+=
+▵
+𝑤
+𝑛
+	
+=
+arg
+min
+𝑤
+𝑓
+𝑛
+(
+𝑤
+,
+𝐷
+𝑛
+)
+
+	
+=
+1
+|
+𝐷
+𝑛
+|
+∑
+𝑞
+=
+1
+|
+𝐷
+𝑛
+|
+arg
+min
+𝑤
+𝑓
+𝑛
+(
+𝑤
+,
+𝐷
+𝑛
+,
+𝑞
+)
+,
+where 
+|
+𝐷
+𝑛
+,
+𝑞
+|
+ is the 
+𝑞
+-th sample in 
+𝐷
+𝑛
+. So the 
+ℓ
+2
+-sensitivity can be shown as follows:
+(16)
+𝛥
+𝑧
+𝐷
+𝑛
+	
+=
+max
+𝐷
+𝑛
+,
+𝐷
+𝑛
+′
+∥
+𝑧
+𝐷
+𝑛
+−
+𝑧
+𝐷
+𝑛
+′
+∥
+
+	
+=
+max
+𝐷
+𝑛
+,
+𝐷
+𝑛
+′
+∥
+1
+|
+𝐷
+𝑛
+|
+∑
+𝑞
+=
+1
+|
+𝐷
+𝑛
+|
+arg
+min
+𝑤
+𝑓
+𝑛
+(
+𝑤
+,
+𝐷
+𝑛
+,
+𝑞
+)
+
+	
+−
+1
+|
+𝐷
+𝑛
+′
+|
+∑
+𝑞
+=
+1
+|
+𝐷
+𝑛
+′
+|
+arg
+min
+𝑤
+𝑓
+𝑛
+(
+𝑤
+,
+𝐷
+𝑛
+,
+𝑞
+′
+)
+∥
+
+	
+=
+2
+𝐶
+|
+𝐷
+𝑛
+|
+,
+where 
+𝐷
+𝑛
+ and 
+𝐷
+𝑛
+′
+ are two adjacent datasets. Therefore, the global sensitivity of centre server is:
+(17)
+𝛥
+𝑧
+=
+▵
+max
+{
+𝛥
+𝑧
+𝐷
+𝑛
+}
+,
+∀
+𝑛
+.
+Generally, the clients’ dataset size 
+|
+𝐷
+𝑛
+|
+ is different. In order to achieve minimum sensitivity, we defined 
+𝑚
+=
+▵
+min
+{
+|
+𝐷
+𝑛
+|
+}
+. We add noise based on the Gaussian Mechanism (Step 4), so the standard deviation is 
+𝜎
+=
+ℎ
+𝛥
+𝑧
+/
+𝜖
+, where 
+ℎ
+≥
+2
+ln
+(
+1.25
+/
+𝛿
+)
+.
+Overall, The FGS-FL aggregation operation can be as follows:
+(18)
+𝑧
+𝐷
+𝑛
+=
+▵
+𝑤
+=
+𝑝
+1
+𝑤
+1
++
+…
++
+𝑝
+𝑛
+𝑤
+𝑛
++
+…
++
+𝑝
+𝑁
+𝑤
+𝑁
+,
+where 
+𝑤
+ represents the shared global parameters that are communicated to each client in each round. Therefore, we can obtain the following lemma:
+
+Lemma 1
+
+Given the aggregated statistical gradients, the 
+ℓ
+2
+-sensitivity for 
+|
+𝐷
+𝑛
+|
+ is upper-bounded by:
+(19)
+𝛥
+𝑧
+𝐷
+𝑛
+=
+2
+𝐶
+𝑝
+𝑛
+𝑚
+This bound restricts the influence of any individual data point on the aggregated gradient.
+
+Proof.
+
+In DP, two datasets 
+𝐷
+𝑛
+ and 
+𝐷
+𝑛
+′
+ are considered adjacent (Dwork, 2008) if they differ by exactly one data record. From Eqs. (15) and (18), we have the general form of the function related to the dataset 
+𝐷
+𝑛
+:
+(20)
+𝛥
+𝑧
+𝐷
+𝑛
+=
+𝑝
+1
+𝑤
+1
+𝐷
+1
++
+…
++
+𝑝
+𝑛
+𝑤
+𝑛
+𝐷
+𝑛
++
+…
++
+𝑝
+𝑁
+𝑤
+𝑁
+𝐷
+𝑁
+,
+Since 
+𝐷
+𝑛
+ and 
+𝐷
+𝑛
+′
+ are adjacent datasets, all the components in the formula remain the same except for the 
+𝑛
+-th component (Dwork, 2008). Hence, we can get the equation about dataset 
+𝐷
+𝑛
+′
+:
+(21)
+𝛥
+𝑧
+𝐷
+𝑛
+′
+=
+𝑝
+1
+𝑤
+1
+𝐷
+1
++
+…
++
+𝑝
+𝑛
+𝑤
+𝑛
+𝐷
+𝑛
+′
++
+…
++
+𝑝
+𝑁
+𝑤
+𝑁
+𝐷
+𝑁
+.
+Based on this, the 
+ℓ
+2
+-sensitivity can be obtained as follows:
+(22)
+𝛥
+𝑧
+𝐷
+𝑛
+	
+=
+max
+𝐷
+𝑛
+,
+𝐷
+𝑛
+′
+∥
+𝑧
+𝐷
+𝑛
+−
+𝑧
+𝐷
+𝑛
+′
+∥
+
+	
+=
+max
+𝐷
+𝑛
+,
+𝐷
+𝑛
+′
+∥
+𝑝
+𝑛
+𝑤
+𝑛
+𝐷
+𝑛
+−
+𝑝
+𝑛
+𝑤
+𝑛
+𝐷
+𝑛
+′
+∥
+
+	
+=
+𝑝
+𝑛
+max
+𝐷
+𝑛
+,
+𝐷
+𝑛
+′
+∥
+𝑤
+𝑛
+𝐷
+𝑛
+−
+𝑤
+𝑛
+𝐷
+𝑛
+′
+∥
+
+	
+=
+𝑝
+𝑛
+𝛥
+𝑧
+𝐷
+𝑛
+′
+
+	
+≤
+2
+𝐶
+𝑝
+𝑛
+ℎ
+Hence, we can derive the equation as 
+𝛥
+𝑧
+𝐷
+𝑛
+=
+2
+𝐶
+𝑝
+𝑛
+ℎ
+ and the proof is thus completed.
+
+Remark 1
+
+According to the above Lemma 1, the desired small sensitivity can be expressed as:
+(23)
+𝛥
+𝑧
+=
+▵
+max
+{
+𝛥
+𝑧
+𝐷
+𝑛
+}
+=
+max
+{
+2
+𝐶
+𝑝
+𝑛
+ℎ
+}
+𝑝
+𝑛
+=
+1
+/
+𝑁
+ is the optimal choice in an ideal situation, achieving the minimum sensitivity.
+According to this remark, we set the weight 
+𝑝
+𝑛
+=
+1
+/
+𝑁
+ for each client in FGS-FL to achieve optimal sensitivity.
+5.1.2. Privacy guarantees
+
+Theorem 1
+
+The FGS-FL framework achieves 
+(
+𝜖
+,
+𝛿
+)
+-DP after 
+𝑇
+ communication rounds. In which each client clips its gradients to ensure that the 
+ℓ
+2
+-norm does not exceed 
+𝐶
+ and appends Gaussian noise with a standard deviation 
+𝜎
+. The value of 
+𝜎
+ can be determined as follows:
+(24)
+𝜎
+=
+{
+2
+𝐶
+ℎ
+𝑁
+𝑚
+𝜖
+𝑇
+2
+−
+𝐿
+2
+𝑁
+,
+	
+𝑇
+≥
+𝐿
+𝑁
+
+
+0
+,
+	
+𝑇
+<
+𝐿
+𝑁
+
+Proof.
+
+Each client 
+𝑛
+ at each training round uses an 
+(
+𝜖
+𝑛
+,
+𝛿
+𝑛
+)
+-DP Gaussian mechanism based on gradient clipping and Gaussian noise addition. Specifically, the noise scale 
+𝜎
+ is set to:
+(25)
+𝜎
+=
+ℎ
+𝐿
+𝛥
+𝑧
+/
+𝜖
+,
+where 
+𝛥
+𝑧
+=
+2
+𝐶
+/
+𝑚
+ is the sensitivity of aggregation updates and 
+𝑚
+ is the client’s data size. The aggregation operation at the central server can be given as follows:
+(26)
+𝑤
+^
+	
+=
+∑
+𝑛
+=
+1
+𝑁
+𝑝
+𝑛
+(
+𝑤
+𝑛
++
+𝜉
+)
+=
+∑
+𝑛
+∈
+𝑁
+𝑝
+𝑛
+𝑤
+𝑛
++
+∑
+𝑛
+∈
+𝑁
+𝑝
+𝑛
+𝜉
+,
+when 
+𝜉
+∼
+𝑁
+(
+0
+,
+𝜎
+2
+𝐶
+2
+𝐼
+)
+ is a Gaussian noise (i.i.d). The distribution of 
+∑
+𝑛
+∈
+𝑁
+𝑝
+𝑛
+𝜉
+ is also a Gaussian distribution. Moreover, the noise scale is 
+𝜎
+𝑛
+/
+𝑁
+, and the added noise can be set as 
+𝜎
+𝑛
+=
+ℎ
+𝑇
+𝛥
+𝑧
+/
+𝜎
+𝑛
+. Therefore, the 
+𝜎
+ at the server can be obtained as:
+(27)
+𝜎
+=
+{
+2
+𝐶
+ℎ
+𝑁
+𝑚
+𝜖
+𝑇
+2
+−
+𝐿
+2
+𝑁
+,
+	
+𝑇
+≥
+𝐿
+𝑁
+
+
+0
+,
+	
+𝑇
+<
+𝐿
+𝑁
+Hence, the proof of Theorem 1 is completed.
+Based on Theorem 1 and the detailed training process of the Algorithm 1, FGS-FL achieves global 
+(
+𝜖
+𝑛
+,
+𝛿
+𝑛
+)
+-DP.
+5.2. GSR analysis
+5.2.1. Noise accumulation in traditional DP
+In traditional FL with DP, independent Gaussian noise 
+𝜉
+∼
+𝑁
+(
+0
+,
+𝜎
+2
+𝐶
+2
+𝐼
+)
+ is added to each local gradient 
+𝑔
+𝑟
+. For the cumulative gradient statistic, the noise variance is calculated as follows:
+(28)
+Var
+tra
+=
+∑
+𝑟
+=
+1
+𝑅
+Var
+(
+𝜉
+𝑟
+)
+=
+𝑅
+𝜎
+2
+𝐶
+2
+𝐼
+,
+According to the work (Abadi et al., 2016), as the number of training epochs 
+𝑟
+ increases, the noise variance exhibits a linear increase, which leads to unstable model updates and noise accumulation problems.
+5.2.2. Noise accumulation in GSR
+In the GSR strategy, noise is injected using the Matrix Mechanism (Li et al., 2010), as described by the following equation:
+(29)
+𝐼
+˜
+=
+𝑅
+·
+(
+𝑀
+𝑔
++
+𝜉
+)
+,
+Thus, the total noise variance becomes:
+(30)
+Var
+GSR
+=
+𝑅
+·
+∑
+𝑟
+=
+1
+𝑅
+Var
+(
+𝜉
+)
+·
+𝑅
+𝑇
+=
+𝑅
+(
+𝜎
+2
+𝐶
+2
+𝐼
+)
+𝑅
+𝑅
+𝑇
+
+Theorem 2
+
+In the GSR strategy, the upper bound of the noise variance is 
+𝑂
+(
+𝑅
+𝑚
+𝜎
+2
+𝐶
+2
+𝐼
+)
+, where 
+𝑚
+ is the rank of matrix 
+𝑅
+.
+
+Proof.
+
+Sinc the matrix 
+𝑅
+ is a lower triangular matrix, and the rank of 
+𝑅
+𝑅
+𝑇
+ is 
+𝑚
+, the spectral norm satisfies:
+(31)
+∥
+𝑅
+𝑅
+𝑇
+∥
+2
+≤
+𝑚
+.
+Based on the above equation, the maximum value of the noise variance is:
+(32)
+𝜆
+max
+(
+𝑅
+𝑅
+𝑇
+)
+𝜎
+2
+𝐶
+2
+≤
+𝑅
+𝑚
+𝜎
+2
+𝐶
+2
+𝐼
+.
+Hence, the proof of Theorem 2 is completed.
+
+Theorem 3
+
+Compared with traditional DP, GSR’s noise variance reduction factor is 
+𝑅
+𝑚
+.
+
+Proof.
+
+In traditional DP, noise injection results 
+Var
+tra
+=
+𝑅
+𝜎
+2
+𝐶
+2
+𝐼
+. In the GSR strategy, the noise variance is given by:
+(33)
+Var
+GSR
+≤
+𝑅
+𝑚
+𝜎
+2
+𝐶
+2
+𝐼
+,
+Using the lower-triangular structure of 
+𝑅
+, we can achieve variance reduction by a factor of 
+𝑚
+. Specifically, if we choose 
+𝑚
+=
+𝑅
+, we achieve an 
+𝛺
+(
+𝑅
+)
+ variance reduction, and the ratio of noise variance reduction between traditional DP and GSR is 
+𝑅
+𝑚
+. Hence, GSR provides a significant reduction in noise variance.
+Based on Theorems 2 and 3, the GSR strategy enables the model update to be closer to the actual cumulative gradient value, thereby reducing the fluctuation of parameter updates during training. This results in lower noise variance and improved training stability, demonstrating that GSR can effectively mitigate noise accumulation and enhance the stability of the model training process.
+6. Experiments
+In this section, we comprehensively evaluate the performance of our FGS-FL algorithm across various datasets and configurations. We then introduce the baseline methods for FL with DP. Finally, we present a detailed analysis of the experimental results and ablation study, demonstrating the effectiveness of FGS-FL.
+6.1. Datasets
+Our experiments encompass both common datasets (MNIST (Deng, 2012), CIFAR-10 (Recht et al., 2018)) and industry datasets (Blood Cell (Acevedo et al., 2020), Colon Pathology (Kather et al., 2019), and Abdominal CT) (Xu, Zhou, Liu, Fu, & Bai, 2019). The detailed description is as follows.
+6.1.1. Common datasets
+The MNIST dataset consists of 
+28
+×
+28
+ pixels grayscale images of handwritten digits (0–9), with 60,000 training samples and 10,000 test samples. It is widely used for benchmarking image classification tasks. The CIFAR-10 dataset contains 
+32
+×
+32
+ pixels color images for object recognition (e.g., airplane, automobile), comprising 50,000 training samples and 10,000 test samples. The dataset includes 10 balanced classes, each with 6000 training samples and 1000 test samples.
+6.1.2. Industry datasets
+The Blood Cell dataset includes microscopic peripheral blood cell images categorized into 8 classes: basophil, eosinophil, erythroblast, immature granulocytes, lymphocyte, monocyte, neutrophil, and platelet. It contains 11,959 training, 1712 validation, and 3421 test samples. The Colon Pathology dataset comprises colorectal cancer histology slides labeled into 9 pathological classes: adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa, cancer-associated stroma, and colorectal adenocarcinoma epithelium. It contains 89,996 training, 10,004 validation, and 7180 test samples. The Abdominal CT dataset includes organ localization images from CT scans, categorized into 11 organs: bladder, femur-left, femur-right, heart, kidney-left, kidney-right, liver, lung-left, lung-right, pancreas, and spleen. It contains 12,975 training, 2392 validation, and 8216 test samples. All images in the industry datasets are 
+28
+×
+28
+ pixels in size and normalized to a pixel intensity range of [0, 1]. Detailed statistics (e.g., class distribution, sample examples) are presented in Fig. 3.
+6.2. Experimental setup
+Experiments are conducted on a platform running Ubuntu 20.04, equipped with an Intel(R) Xeon(R) Platinum 8352V CPU and an RTX 4090 24GB GPU. We utilize PyTorch 2.1.2 (Ketkar, Moolayil, Ketkar, & Moolayil, 2021) for deep learning and Opacus 1.4.0 (Yousefpour et al., 2021) for the DP implementation. The distributed FL clients are simulated using mpi4py 3.1.4, with 8 clients deployed concurrently. The dataset-specific configurations are as follows.
+6.2.1. Setup for common datasets
+For MNIST, we use a Multilayer Perceptron (MLP) (Pinkus, 1999) model with 2 linear layers and 1 classifier layer. Each client is assigned a dataset of size 
+|
+𝐷
+𝑛
+|
+=
+1000
+ with a learning rate of 
+𝜂
+=
+0.1
+, and the optimizer is SGD. In the independent and identically distributed (IID) setting, 100 samples are randomly chosen from each of the 10 classes. In the non-independent and identically distributed (non-IID) case, label skew is introduced such that each client has 900 samples from one class and 100 samples randomly selected from all classes.
+For CIFAR-10, the learning rate is set to 0.1 with SGD as the optimizer. Each client holds 4000 samples with a batch size of 250. In the IID setting, 400 samples are randomly selected from each class. In the Non-IID scenario, each client has 2000 samples from one class, and the remaining 2000 samples are randomly chosen from all classes. The model used is a Convolutional Neural Network (CNN) (Gidaris & Komodakis, 2015) with 2 convolutional layers, 1 pooling layer, and 2 linear layers.
+6.2.2. Setup for industry datasets
+We conduct experiments under IID settings with a privacy budget of 
+𝜖
+=
+1
+. For the Blood Cell and Colon Pathology datasets, we employ a CNN model, while for the Abdominal CT dataset, an MLP model is used. All other configurations, such as learning rate and IID settings, are consistent with those used for MNIST.
+6.3. Baselines
+To demonstrate the effectiveness of FGS-FL, we compare it with several relevant baseline algorithms in FL. These algorithms are described below.
+•
+FedAvg (Geyer, Klein, & Nabi, 2017): A classic FL algorithm combined with DP-SGD (Abadi et al., 2016) for privacy protection.
+•
+FedProx (Li et al., 2020b): A regularization-based FL algorithm employs a proximal term to optimize the convergence and performance within heterogeneous networks.
+•
+FedOPT (Reddi et al., 2020): An adaptive FL optimization algorithm uses optimizers like Adagrad (Haji & Abdulazeez, 2021), Adam (Zhang, 2018), and Yogi (Zaheer, Reddi, Sachan, Kale, & Kumar, 2018) to address client heterogeneity and improve communication efficiency.
+•
+DP-FTRL (Kairouz et al., 2021): An online FL algorithm with DP enables amplification-free model training while balancing trade-offs among privacy, utility, and computation efficiency.
+•
+PrivateFL (Yang, Hui, Yuan, Gong, & Cao, 2023c): A personalized data transformation FL algorithm that uses the starting layer of the model as a data transformation layer to resolve performance degradation caused by DP injection.
+•
+RobustHDP (Malekmohammadi et al., 2024): A noise-aware FL algorithm that uses Robust Principal Component Analysis (RPCA) (Candès, Li, Ma, & Wright, 2011) to measure DP noise in the client model update, allocating aggregation weights to optimize the aggregation process and improve model utility.
+•
+FedDPA (Yang et al., 2023b): A dynamic, personalized FL algorithm that computes Fisher information (Rissanen, 1996) values to determine personalized parameters, reducing the impact of DP noise.
+•
+Simple (Cai, Liu, Ye, Liu, & Wang, 2024): A continuous data release FL algorithm, equivalent to FedAvg.
+•
+ABCRG (Cai et al., 2024) is a FL algorithm based on a binary indexed tree(BIT) (Dima & Ceterchi, 2015). It constructs a strategy matrix leveraging the properties of BIT and solves complex nonlinear programming problems to achieve optimal release accuracy while minimizing computational overhead.
+6.4. Experimental results
+Based on the configurations mentioned above, our experiments produced the results shown in Tables 1 and 2 and Figs. 4 and 5. Below is our detailed analysis.
+
+Table 1. Testing accuracy on MNIST and CIFAR-10 under different Distribution. Bold values indicate the highest performance within each dataset and privacy budget.
+
+Algorithm	Distribution	MNIST	CIFAR-10
+
+𝜖
+=
+0.1
+	
+𝜖
+=
+0.5
+	
+𝜖
+=
+1
+	
+𝜖
+=
+2
+	
+𝜖
+=
+4
+	
+𝜖
+=
+8
+	
+𝜖
+=
+0.1
+	
+𝜖
+=
+0.5
+	
+𝜖
+=
+1
+	
+𝜖
+=
+2
+	
+𝜖
+=
+4
+	
+𝜖
+=
+8
+
+FedAvg	non-IID	20.98	36.69	57.15	56.71	62.11	62.32	16.77	16.60	18.98	24.68	33.24	35.62
+IID	21.86	41.11	59.78	62.58	65.73	66.14	15.16	14.27	18.90	29.58	39.64	45.08
+FedProx	non-IID	21.20	49.71	58.17	61.79	65.80	63.53	13.66	13.71	16.33	16.21	16.22	16.16
+IID	21.89	50.56	60.05	63.90	65.29	66.07	14.93	25.91	31.22	32.19	33.42	33.29
+FedOPT	non-IID	27.13	50.27	59.32	67.48	71.85	75.53	13.88	16.91	19.53	23.65	29.86	36.43
+IID	25.64	51.42	62.92	71.95	78.51	82.87	15.17	21.86	26.99	31.08	37.73	42.83
+DP-FTRL	non-IID	20.45	37.79	59.13	60.82	61.92	63.21	15.88	23.53	35.34	48.51	54.25	54.51
+IID	22.35	53.68	66.54	70.19	72.18	73.89	15.02	19.86	41.55	47.65	59.89	60.32
+PrivateFL	non-IID	20.11	30.95	57.69	60.52	62.04	62.43	13.61	16.01	17.90	24.49	31.86	36.63
+IID	19.13	30.65	58.42	64.04	64.26	65.22	13.18	14.44	18.88	27.34	39.66	44.44
+RobustHDP	non-IID	20.33	50.39	54.43	60.55	62.10	62.70	13.95	15.02	16.04	20.39	21.42	30.10
+IID	20.49	51.89	54.53	60.06	64.88	65.94	13.01	13.88	14.60	23.54	27.57	37.09
+FedDPA	non-IID	22.41	47.77	60.04	64.31	66.30	66.74	15.16	18.06	19.15	30.93	33.26	40.53
+IID	22.90	50.50	67.35	72.26	76.05	77.06	14.99	16.73	17.93	35.61	40.67	46.64
+Simple	non-IID	17.67	44.08	56.33	61.03	62.44	62.54	15.78	15.99	17.67	19.35	37.88	45.24
+IID	15.52	44.11	57.34	63.32	65.64	66.11	15.79	15.17	18.33	18.66	44.97	51.64
+ABCRG	non-IID	30.85	59.26	61.51	62.61	63.17	62.64	14.17	12.33	33.31	38.25	46.99	47.36
+IID	25.72	59.83	63.90	65.53	66.14	66.32	12.03	12.64	39.62	43.14	53.73	55.35
+FGS-FL	non-IID	46.85	65.42	70.22	72.49	73.16	79.26	41.79	55.33	58.57	59.17	60.61	61.26
+IID	72.20	77.18	79.54	82.25	83.43	85.05	46.67	61.62	64.50	64.19	65.54	66.36
+
+Table 2. Performance comparison of different baselines on industry datasets. Bold values indicate the highest performance within each dataset and privacy budget.
+
+Datasets	FedAvg	FedProx	FedOPT	DP-FTRL	PrivateFL	RobustHDP	FedDPA	Simple	ABCRG	FGS-FL
+Blood Cell	47.33	47.85	58.06	50.61	48.14	44.02	51.10	52.50	54.02	83.89
+Colon Pathology	48.02	49.33	54.19	51.52	47.76	46.82	52.68	51.31	51.56	61.92
+Abdominal CT	48.58	48.15	64.67	57.21	49.16	37.98	49.46	55.01	59.32	70.85
+6.4.1. Results on common datasets
+As shown in Table 1, FGS-FL achieves higher accuracy than baseline algorithms across MNIST and CIFAR-10 datasets under varying privacy budgets (
+𝜖
+). On MNIST, FGS-FL attains 46.85 % (non-IID) and 72.20 % (IID) at 
+𝜖
+=
+0.1
+, improving to 79.26 % (non-IID) and 85.05 % (IID) as 
+𝜖
+ increases to 8. These results outperform the other baselines by over 10 percentage points in all settings. Similarly, on CIFAR-10, FGS-FL reaches 41.79 % (non-IID) and 46.67 % (IID) at 
+𝜖
+=
+0.1
+, with accuracy increasing to 61.26 % (non-IID) and 66.36 % (IID) at 
+𝜖
+=
+8
+.
+Fig. 4 further illustrates FGS-FL’s advantages in loss and accuracy dynamics. At 
+𝜖
+=
+8
+, FGS-FL achieves the lowest loss value (0.12), and highest accuracy (85.05 %) within 100 training rounds. Even under strict privacy 
+𝜖
+=
+0.1
+, FGS-FL maintains 72.20 %, while FedDPA and PrivateFL exhibit increasing loss values (exceeding 10) and fail to converge within 100 rounds. The consistent reduction in loss (from 0.45 to 0.12) and improvement in accuracy (from 72.20 % to 85.05 %) across 
+𝜖
+ demonstrate FGS-FL’s robustness in FL tasks.
+6.4.2. Results on industry datasets
+Table 2 provides a comparative evaluation of the proposed FGS-FL scheme against other FL algorithms on three industry datasets under privacy constraints (
+𝜖
+=
+1
+). On the Blood Cell dataset, FGS-FL achieves an accuracy of 83.89 %, outperforming the second-best FedOPT (58.06 %) by 25.83 percentage points. On the Colon Pathology dataset, FGS-FL attains 61.92 % accuracy, exceeding FedOPT (54.19 %) by 7.73 percentage points. Similarly, on the Abdominal CT dataset, FGS-FL reaches 70.85 %, a 6.18 percentage point improvement over FedOPT. These improvements underscore the superior performance of FGS-FL compared to the baselines across all evaluated tasks.
+Fig. 5 further illustrates the consistent performance advantage of FGS-FL over the baseline methods. Across all three datasets, FGS-FL converges to lower loss values and achieves higher final accuracy than the competing algorithms, particularly in the later epochs of training. This robust convergence behavior demonstrates the effectiveness of FGS-FL and its ability to continue improving as training progresses. Furthermore, the training curves of FGS-FL exhibit greater stability and efficiency compared to those of ABCRG and the other baseline algorithms.
+Overall, these results indicate that FGS-FL not only performs well on common datasets (e.g., MNIST and CIFAR-10), but also excels in domain-specific medical imaging tasks. The significant accuracy gains observed on the Blood Cell, Colon Pathology, and Abdominal CT datasets clearly demonstrate the effectiveness of FGS-FL in both general and specialized applications. Notably, these improvements are achieved under strict differential privacy constraints, highlighting the practical utility of FGS-FL in privacy-sensitive scenarios.
+6.5. Ablation study
+To assess the sensitivity of FGS-FL to hyperparameter variations (local epochs 
+𝑅
+, perturbation radius 
+𝜌
+, learning rate 
+𝜂
+), we perform experiments on the SVHN dataset (Madhulika & Sampath, 2022). In addition, we evaluate the contributions of the FGO and GSR components using the MNIST dataset (Deng, 2012). All experiments use a CNN architecture under IID data distribution.
+6.5.1. Impact of local epochs 
+𝑅
+As shown in Fig. 6(a), we observe that as the number of local epochs increases, FGS-FL continues to maintain convergence, which effectively mitigates the accumulative noise issue observed in Fig. 1. This further demonstrates the effectiveness of our proposed algorithm.
+6.5.2. Impact of perturbation radius 
+𝜌
+As shown in Fig. 6(b), the size of the perturbation radius significantly affects the model’s accuracy. A larger 
+𝜌
+, corresponding to a stronger perturbation gradient, causes the model to become unstable. Conversely, employing a smaller perturbation strength can enhance the model’s accuracy.
+6.5.3. Impact of learning rate 
+𝜂
+As shown in Fig. 6(c), the learning rate significantly influences the model’s accuracy. A smaller learning rate, like 0.001, leads to underfitting, while excessively large values, such as 0.05, cause instability and poor performance. The optimal learning rate of 0.003 strikes a balance, yielding the highest accuracy.
+6.5.4. Impact of FGO and GSR
+As shown in Fig. 7, we conducted an ablation study on FGO and GSR for evaluation. Firstly, in terms of accuracy, we can observe that adding the FGO and GSR mechanisms separately to the baseline algorithm improves accuracy. When both mechanisms are deployed simultaneously, the accuracy is significantly enhanced, as shown in Fig. 7(a) and (d). Secondly, to evaluate the sharpness of a model’s gradients, we use the Hessian matrix (Osa, Pajarinen, Neumann, Bagnell, Abbeel, Peters, et al., 2018, Thacker, 1989). The Hessian matrix quantifies gradient sharpness through second-order curvature analysis of the loss function. Specifically, we analyze the curvature properties encoded in the Hessian’s eigenvalues and norms. As shown in Fig. 7(b) and (e), the Hessian values under the FGO mechanism are much smaller than those of the baseline algorithm. Under strong privacy constraints (
+𝜖
+=
+1
+), FGO reduces the gradient sharpness by 20 times compared to the FedAvg. Additionally, it is observed that the GSR mechanism increases the sharpness of the gradient, while applying both mechanisms (FGS-FL) together actually results in a flatter gradient. This further demonstrates that FGS-FL can effectively mitigate the phenomenon of sharp gradients. Finally, to evaluate the level of accumulative noise, we tested the noise variance of the model. As shown in Fig. 7(c) and (f), the GSR mechanism can effectively reduce the noise variance. FGO also helps to reduce noise variance to some extent. When combining both mechanisms (FGS-FL), the noise variance is further minimized, achieving a very low overall level. This further demonstrates that FGS-FL can effectively address the issue of accumulative noise.
+7. Discussion
+In this section, we first study the applicability of FGS-FL across additional datasets, then compare FGO with existing methods, and finally discuss the limitations and future work.
+7.1. Discussion of additional datasets
+In order to comprehensively evaluate FGS-FL, we conduct performance assessments on additional common and industry datasets, as shown in Table 3. The common datasets (FMNIST Xiao, Rasul, & Vollgraf, 2017, SVHN Madhulika & Sampath, 2022, and USPS Hull, 1994) are publicly available through the PyTorch framework Ketkar et al., 2021, while the industry datasets (Liver CT Xu et al., 2019, Kidney CT Bilic et al., 2023, and Spleen CT Yang et al., 2023a) are derived from specialized medical imaging domains.
+
+Table 3. Accuracy comparison on additional common and industry datasets. Bold values indicate the highest performance within each dataset and privacy budget.
+
+𝜖
+	Algorithm	Common Dataset	Industry Dataset
+FMNIST	SVHN	USPS	Liver CT	Kidney CT	Spleen CT
+non-IID	IID	non-IID	IID	non-IID	IID	non-IID	IID	non-IID	IID	non-IID	IID
+
+𝜖
+ = 1	FedAvg	43.54	47.82	30.35	23.03	72.94	80.32	44.63	45.81	32.14	34.89	33.26	35.06
+FedProx	62.70	64.98	19.64	36.38	40.46	31.24	30.92	33.70	30.08	33.12	23.98	25.11
+FedOPT	60.90	63.98	30.83	33.45	42.95	36.02	31.59	35.60	34.77	37.08	27.06	25.22
+DP-FTRL	54.27	58.33	32.11	25.62	75.69	80.65	45.78	50.19	35.67	36.19	34.18	36.07
+PrivateFL	45.48	49.69	23.29	22.34	76.13	80.82	42.49	42.96	33.13	35.74	33.22	34.88
+RobustHDP	35.91	40.07	20.01	19.86	72.30	76.48	40.11	43.51	29.53	31.48	27.68	27.13
+FedDPA	50.19	52.50	25.29	23.60	76.77	80.51	42.62	45.74	32.28	35.98	33.69	35.24
+Simple	48.29	51.35	21.39	20.55	73.69	78.92	44.79	44.75	32.17	35.46	31.15	32.32
+ABCRG	53.54	59.30	46.09	46.84	55.66	64.32	41.05	44.07	32.10	33.38	33.95	35.32
+FGS-FL	71.68	78.25	61.07	69.39	77.31	81.26	46.70	55.53	40.20	43.46	49.73	51.96
+
+𝜖
+ = 4	FedAvg	67.11	71.18	62.23	66.70	65.47	74.19	51.96	53.52	34.20	37.58	39.20	41.54
+FedProx	64.71	67.62	19.62	40.93	39.76	32.44	31.35	34.26	29.08	32.08	27.00	25.21
+FedOPT	70.98	73.41	57.76	57.84	54.11	64.87	43.86	46.44	36.92	38.61	35.75	35.12
+DP-FTRL	73.31	75.60	65.11	69.32	67.22	78.82	54.65	55.59	35.01	35.91	42.56	44.68
+PrivateFL	67.77	70.38	60.40	66.47	73.14	80.77	52.48	57.28	34.13	36.76	38.47	41.06
+RobustHDP	63.07	67.42	53.77	52.21	63.97	72.59	48.92	52.67	30.68	37.62	34.63	38.42
+FedDPA	67.55	71.10	63.72	67.50	76.78	80.85	55.88	60.12	37.07	40.96	41.62	45.52
+Simple	66.65	70.11	54.03	62.97	66.57	73.89	52.94	52.92	34.07	38.07	37.78	41.70
+ABCRG	74.01	76.76	70.45	76.78	63.58	71.80	51.59	52.55	37.19	39.52	38.67	41.26
+FGS-FL	74.34	78.43	76.55	79.12	77.48	81.42	56.94	63.04	43.57	47.68	52.02	55.74
+The FMNIST dataset consists of 60,000 training and 10,000 test samples, each represented as 
+28
+×
+28
+ grayscale images. The SVHN dataset includes 73,257 training images and 26,032 test images, with 
+32
+×
+32
+ pixel, 3-channel color images across 10 object categories. The USPS dataset contains 9298 grayscale images of handwritten digits (0-9) from postal codes, each with a resolution of 
+16
+×
+16
+ pixels. Compared to MNIST, this dataset provides a more realistic scenario for handwritten digit recognition. For the industry datasets, the Liver CT dataset includes 34,561 training and 17,778 test images, each with a resolution of 
+28
+×
+28
+ pixels, spanning 11 classes. The Kidney CT dataset contains 165,466 training and 47,280 test images, all with a resolution of 
+128
+×
+128
+ pixels, covering 8 classes. The Spleen CT dataset comprises 13,932 training and 8827 test images, with 
+28
+×
+28
+ grayscale images representing 11 classes in total. All experiments follow the setup described in Section 6.2.
+We compare the performance of various models across both common and industry datasets under privacy budgets of 
+𝜖
+=
+1
+ and 
+𝜖
+=
+4
+, as shown in Table 3. FGS-FL consistently outperforms all baseline models across both common datasets (FMNIST, SVHN, USPS) and industry datasets (Liver CT, Kidney CT, Spleen CT) for both privacy budgets. For the common datasets, FGS-FL achieves significant accuracy improvements, reaching 71.68 % on FMNIST, 61.07 % on SVHN, and 77.31 % on USPS in the non-IID setting with 
+𝜖
+=
+1
+, and further improves to 78.25 %, 69.39 %, and 81.26 % in the IID setting. On the more complex industry datasets, FGS-FL continues to lead, with 46.70 % accuracy on Liver CT in the non-IID setting and 55.53 % in the IID setting, outperforming methods like FedOPT. For Kidney CT and Spleen CT, FGS-FL achieves improvements of up to 7 % over other models, reaching 47.68 % on Kidney CT in the IID setting with 
+𝜖
+=
+4
+. These results highlight FGS-FL’s robustness and practical applicability, particularly for complex medical image datasets, and demonstrate its superior performance in both typical and challenging real-world scenarios.
+7.2. Discussion of FGO
+In this work, we compare various optimization techniques commonly used in FL frameworks to highlight the distinct advantages of our FGO mechanism. One of the well-known methods, FedProx (Li et al., 2020b), uses dynamic proximal regularization to constrain client parameter updates, which helps reduce the impact of data heterogeneity. However, in some situations, FedProx may result in lower performance than baseline algorithms FedAvg (Geyer et al., 2017). FedOPT (Reddi et al., 2020) enhances performance on non-IID data by incorporating adaptive optimizers such as Adagrad (Haji & Abdulazeez, 2021), Adam (Zhang, 2018), and Yogi (Zaheer et al., 2018). However, these optimizers can struggle when DP noise is introduced, which FedOPT does not address. DP-FTRL (Kairouz et al., 2021) employs tree-based aggregation techniques that add gradient noise without compromising privacy via sampling or shuffling. Despite this, DP-FTRL still faces challenges with sharp gradient landscapes when the privacy budget is low (e.g., when 
+𝜖
+<
+10
+), resulting in performance that is even worse than DP-SGD (Abadi et al., 2016). FedDPA (Yang et al., 2023b) and FedSAM (Shi et al., 2023) are other optimization techniques. FedDPA uses the Fisher information values (Rissanen, 1996) to dynamically adjust model parameters, while FedSAM employs the SAM optimizer (Foret, Kleiner, Mobahi, & Neyshabur, 2021) to improve resilience against DP noise. However, the detailed performance of these methods is not yet fully established.
+In contrast to prior work, our FGO mechanism effectively addresses both privacy protection and sharp gradient issues. FGO employs techniques to smooth sharp gradients during optimization, which is crucial for managing low-privacy budgets in FL. While SAM (used in FedSAM Shi et al., 2023) flattens model parameters to reduce sharpness, FGO extends this by leveraging gradients from these flattened parameters. Unlike SAM and other existing methods, FGO mitigates gradient sharpness at the federated level and enhances privacy-preserving integration, offering superior performance under privacy constraints.
+7.3. Discussion of limitations and future work
+While FGS-FL demonstrates promising results, we identify three key limitations in real-world deployment scenarios. (i) In terms of computational overhead, the FGO mechanism requires iterative gradient updates (e.g., Eqs. (11) and (12)), resulting in a 
+2.5
+×
+ increase in per-iteration computation time compared to standard FL baselines. Furthermore, the GSR strategy’s per-epoch MSE computations introduce an additional 40 % memory overhead during client updates. These issues pose significant challenges for resource-constrained edge devices with limited computational budgets (e.g., IoT sensors with 
+≤
+ 512MB RAM). (ii) In terms of hyperparameter sensitivity, the optimization process depends on three coupled hyperparameters: perturbation radius 
+𝜌
+, learning rate 
+𝜂
+, and training epoch 
+𝑅
+. As shown in Fig. 6, our ablation study reveals that a slight increase in 
+𝜌
+ from 0.05 to 0.1 can cause the accuracy to drop by nearly 50 %. Therefore, these hyperparameters can significantly increase the difficulty of model tuning, making it difficult to optimize the performance of the model. (iii) In terms of domain generalization, while achieving superior performance in image classification tasks, FGS-FL’s effectiveness in non-visual domains remains unproven. The sharp gradient phenomenon and accumulative noise issue may not apply to sequential data patterns in NLP (e.g., attention mechanisms (Zhu, Cheng, Zhang, Lin, & Dai, 2019)) or highly sparse features in recommendation systems, thus requiring architecture-specific adaptations.
+To address these issues, future work will focus on three directions. First, we will design lightweight variants of FGO and GSR to reduce the computation and memory footprint on edge devices. Second, we will employ automated hyper-parameter optimization (e.g., Bayesian search Snoek, Larochelle, & Adams (2012)) to stabilize training across diverse settings. Third, we will extend FGS-FL to larger, more heterogeneous datasets and alternative model architectures (e.g., vision transformers (Khan et al., 2022) or large language models (Hadi et al., 2023)) to assess its effectiveness beyond image classification.
+8. Conclusion
+In this paper, we introduced FGS-FL, a novel approach to FL that addresses key challenges introduced by DP, namely the sharp gradient phenomenon and the accumulative noise issue. By leveraging the FGO mechanism and the GSR strategy, FGS-FL mitigates these challenges while maintaining strong privacy guarantees. Our experiments on both common and industry datasets demonstrate that FGS-FL outperforms existing methods, achieving superior accuracy without compromising privacy. These results demonstrate that FGS-FL is particularly well-suited for privacy-sensitive applications, such as medical imaging and financial data analysis. Future work will explore additional datasets and more complex model architectures to further validate the effectiveness of FGS-FL.
+CRediT authorship contribution statement
+Jifei Hu: Conceptualization, Methodology. Hang Zhang: Software, Validation.
+Declaration of competing interest
+The authors declare the following financial interests/personal relationships which may be considered as potential competing interests: Jifei Hu reports financial support was provided by Zhejiang Provincial Education Department. If there are other authors, they declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+Acknowledgement
+Funding: This work was supported by the Scientific Research Fund of Zhejiang Provincial Education Department [grant numbers Y202456022].

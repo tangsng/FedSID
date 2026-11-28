@@ -1,0 +1,56 @@
+{
+ "paperId": "9020c586946e32eb1714bb655d19cc8840baad4e",
+ "externalIds": {
+  "DBLP": "journals/corr/abs-2209-00189",
+  "ArXiv": "2209.00189",
+  "DOI": "10.48550/arXiv.2209.00189",
+  "CorpusId": 250360893
+ },
+ "publicationVenue": {
+  "id": "fc0a208c-acb7-47dc-a0d4-af8190e21d29",
+  "name": "International Conference on Machine Learning",
+  "type": "conference",
+  "alternate_names": [
+   "ICML",
+   "Int Conf Mach Learn"
+  ],
+  "url": "https://icml.cc/"
+ },
+ "title": "Federated Learning with Label Distribution Skew via Logits Calibration",
+ "venue": "International Conference on Machine Learning",
+ "year": 2022,
+ "journal": {
+  "name": "ArXiv",
+  "volume": "abs/2209.00189"
+ },
+ "authors": [
+  {
+   "authorId": "51250527",
+   "name": "J Zhang"
+  },
+  {
+   "authorId": "2301500628",
+   "name": "Zhi-Qi Li"
+  },
+  {
+   "authorId": "71788673",
+   "name": "Bo Li"
+  },
+  {
+   "authorId": "2143509839",
+   "name": "Jianghe Xu"
+  },
+  {
+   "authorId": "2117212193",
+   "name": "Shuang Wu"
+  },
+  {
+   "authorId": "7406856",
+   "name": "Shou-Hong Ding"
+  },
+  {
+   "authorId": "2146290239",
+   "name": "Chao Wu"
+  }
+ ]
+}

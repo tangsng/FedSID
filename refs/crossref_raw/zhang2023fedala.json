@@ -1,0 +1,118 @@
+{
+ "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+ "issue": "9",
+ "DOI": "10.1609/aaai.v37i9.26330",
+ "type": "journal-article",
+ "page": "11237-11244",
+ "title": [
+  "FedALA: Adaptive Local Aggregation for Personalized Federated Learning"
+ ],
+ "volume": "37",
+ "author": [
+  {
+   "given": "Jianqing",
+   "family": "Zhang",
+   "sequence": "first",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Yang",
+   "family": "Hua",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Hao",
+   "family": "Wang",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Tao",
+   "family": "Song",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Zhengui",
+   "family": "Xue",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Ruhui",
+   "family": "Ma",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Haibing",
+   "family": "Guan",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "published-online": {
+  "date-parts": [
+   [
+    2023,
+    6,
+    26
+   ]
+  ]
+ },
+ "container-title": [
+  "Proceedings of the AAAI Conference on Artificial Intelligence"
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2023,
+    6,
+    26
+   ]
+  ]
+ }
+}

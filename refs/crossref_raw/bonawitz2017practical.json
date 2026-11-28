@@ -1,0 +1,193 @@
+{
+ "publisher": "ACM",
+ "published-print": {
+  "date-parts": [
+   [
+    2017,
+    10,
+    30
+   ]
+  ]
+ },
+ "DOI": "10.1145/3133956.3133982",
+ "type": "proceedings-article",
+ "page": "1175-1191",
+ "title": [
+  "Practical Secure Aggregation for Privacy-Preserving Machine Learning"
+ ],
+ "author": [
+  {
+   "given": "Keith",
+   "family": "Bonawitz",
+   "sequence": "first",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Vladimir",
+   "family": "Ivanov",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Ben",
+   "family": "Kreuter",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Antonio",
+   "family": "Marcedone",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Cornell Tech &amp; Google Inc., New York, NY, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "H. Brendan",
+   "family": "McMahan",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Sarvar",
+   "family": "Patel",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Daniel",
+   "family": "Ramage",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Aaron",
+   "family": "Segal",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Karn",
+   "family": "Seth",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google Inc., Mountain View, CA, USA"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "published-online": {
+  "date-parts": [
+   [
+    2017,
+    10,
+    30
+   ]
+  ]
+ },
+ "event": {
+  "sponsor": [
+   "SIGSAC ACM Special Interest Group on Security, Audit, and Control"
+  ],
+  "acronym": "CCS '17",
+  "name": "CCS '17: 2017 ACM SIGSAC Conference on Computer and Communications Security",
+  "location": "Dallas Texas USA"
+ },
+ "container-title": [
+  "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security"
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2017,
+    10,
+    30
+   ]
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "paperId": "4b6661347d5b58250130b89145dbd34ce310f2a0",
+ "externalIds": {
+  "MAG": "3043723611",
+  "DBLP": "journals/corr/abs-2007-07481",
+  "ArXiv": "2007.07481",
+  "DOI": "10.48550/arXiv.2007.07481",
+  "CorpusId": 220525591
+ },
+ "publicationVenue": {
+  "id": "d9720b90-d60b-48bc-9df8-87a30b9a60dd",
+  "name": "Neural Information Processing Systems",
+  "type": "conference",
+  "alternate_names": [
+   "Neural Inf Process Syst",
+   "NeurIPS",
+   "NIPS"
+  ],
+  "url": "http://neurips.cc/"
+ },
+ "title": "Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization",
+ "venue": "Neural Information Processing Systems",
+ "year": 2020,
+ "journal": {
+  "name": "ArXiv",
+  "volume": "abs/2007.07481"
+ },
+ "authors": [
+  {
+   "authorId": "30880777",
+   "name": "Jianyu Wang"
+  },
+  {
+   "authorId": "2116656839",
+   "name": "Qing-Hua Liu"
+  },
+  {
+   "authorId": "2111208854",
+   "name": "Hao Liang"
+  },
+  {
+   "authorId": "144225970",
+   "name": "Gauri Joshi"
+  },
+  {
+   "authorId": "2262563771",
+   "name": "H. Poor"
+  }
+ ]
+}

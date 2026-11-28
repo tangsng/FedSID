@@ -1,0 +1,716 @@
+%% ======================================================================
+%%  Expert Systems with Applications - anonymised manuscript (double-anonymized review)
+%%  Compile:  pdflatex manuscript && bibtex manuscript && pdflatex manuscript && pdflatex manuscript
+%%  v3 (2026-11-26): restructured after a survey of five ESWA federated-learning full texts (refs/eswa_survey):
+%%  enumerated gaps/advantages in the introduction, Baselines subsection, loss-landscape, t-SNE, data-distribution,
+%%  loss-curve, ablation and efficiency figures, graphical abstract; two verified references added. v2 kept as *_v2.tex
+%%  v2 (2026-11-26): competing-interest declaration worded as supplied by the authors; author
+%%  metadata (list, affiliations, e-mails, funding) live in title_page.tex v2.  v1 kept as *_v1.tex
+%% ======================================================================
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs,multirow,makecell}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lineno}
+\emergencystretch=1.5em                          % avoid overfull lines caused by long technical expressions
+\modulolinenumbers[5]
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\journal{Expert Systems with Applications}
+
+% DOI links in the reference list in the form required by the guide for authors
+% (elsarticle-harv.bst emits \DOIprefix\doi{...}; its own \providecommand definitions are no-ops once
+% the commands exist in the preamble)
+\providecommand{\DOIprefix}{}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{https://doi.org/#1}}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\inner}[2]{\left\langle #1,\, #2 \right\rangle}
+\newcommand{\fedavg}{\textsc{FedAvg}}
+\newcommand{\fedsid}{\textsc{FedSID}}
+\newcommand{\ours}{\textsc{FedSID}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Steering local training against idiosyncratic client drift in federated learning}
+
+\begin{abstract}
+Federated learning (FL) trains a shared model from data that never leave the clients, but statistical heterogeneity makes the local models drift apart so that their average is far from any of them. We analyse client drift by decomposing every client update into a consensus part, which moves the global model, and an idiosyncratic part, which cancels out in the aggregation. On CIFAR-10 and CIFAR-100 with Dirichlet label skew and 10\,\% client participation the consensus part carries only about a tenth of the update energy: 87--90\,\% of the update energy (over 94\,\% of the update norm) is idiosyncratic drift. Exploiting this, we propose \ours{}: the server decomposes the received updates at no cost, stores the normalised idiosyncratic direction of every participating client and feeds it back at its next participation, where it steers the sharpness-aware perturbation of the local steps towards the displacement that aggregation will undo, on top of a consensus-accumulation drift-correction term. The feedback costs one down-link vector and adds no hyper-parameter beyond the SAM radius and steering weight. In 200-round experiments against eight baselines, \ours{} significantly outperforms all of them under a paired signed-rank test over twenty setting/seed blocks---including the strongest baseline by 1.4--1.5 accuracy points in three of four settings, a margin that grows to 2.1 points at a 300-round horizon---and it is the only method that stays stable in every seed at a 50\,\% participation rate; the benefit is largest under strong label skew. Code, run lists and result files are publicly available.
+\end{abstract}
+
+\begin{keyword}
+Federated learning \sep Client drift \sep Non-IID data \sep Sharpness-aware minimization \sep Partial participation
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section{Introduction}
+\label{sec:intro}
+
+Federated learning (FL) lets a population of clients train a shared model under the coordination of a central server while their raw data never leave the clients \citep{mcmahan2017communication,yang2019federated,kairouz2021advances}. The paradigm is a natural fit for expert and intelligent systems whose data are produced by many isolated organisations or devices, for instance hospitals that are not allowed to pool patient records \citep{antunes2022federated,nguyen2022covid}, IoT deployments in which sensor streams are too sensitive or too voluminous to upload \citep{nguyen2021iot,lim2020federated}, or intrusion-detection systems that must learn from traffic observed at different sites \citep{mothukuri2022federated}. In all of these scenarios the data of different clients are \emph{not} identically distributed, and the resulting statistical heterogeneity is the main obstacle to training an accurate global model \citep{li2020challenges,li2023survey,zhang2021survey,ye2023heterogeneous}.
+
+In the canonical federated averaging algorithm \citep{mcmahan2017communication} every sampled client runs several epochs of local SGD from the broadcast model and the server averages the resulting local models. When the local objectives differ, the local models wander towards different local optima, so that their average is far from any of them; this phenomenon is known as \emph{client drift} and it slows down, and sometimes prevents, the convergence of the global model \citep{karimireddy2020scaffold,li2020convergence,gao2022feddc}. A useful way of looking at the problem is to split the update $\Delta_k=\theta_k-x$ of every sampled client $k$ into a \emph{consensus} part, the average update $\bar\Delta$ that actually moves the global model, and an \emph{idiosyncratic} part $d_k=\Delta_k-\bar\Delta$ that cancels out in the aggregation. The idiosyncratic parts are exactly the drift: they cost local computation, they distort the local models through the curvature of the loss, and they are invisible to a server that only averages.
+
+The experiments of this paper show how lopsided this decomposition is in practice. With a Dirichlet label skew of concentration $0.1$ and $10\%$ client participation, the energy of the consensus part is only about a tenth to an eighth of the average energy of the individual updates, i.e.\ the updates of the sampled clients are almost mutually orthogonal and 87--90\,\% of the update energy (over 94\,\% of the update norm) is idiosyncratic (Fig.~\ref{fig:motivation}). Existing remedies address this situation only indirectly, and each of them leaves one of the following gaps open. \emph{First}, drift-correction methods such as SCAFFOLD \citep{karimireddy2020scaffold}, FedDC \citep{gao2022feddc} and FedDyn \citep{acar2021federated} align the local objectives with the global one through control variates or dynamic regularisers; they treat drift as a nuisance to be cancelled out and never use its \emph{geometry}, i.e.\ the direction along which a particular client drifts. \emph{Second}, sharpness-aware methods such as FedSAM and MoFedSAM \citep{qu2022generalized} choose the perturbation direction from the client's own gradient, which is the component that the clients of a round share, and not from the direction in which the client actually drifts; our experiments show that under strong label skew these methods do not even beat plain averaging (Section~\ref{sec:samfamily}). \emph{Third}, server-side extrapolation such as FedExP \citep{jhunjhunwala2023fedexp} rescales the aggregated step by the reciprocal of the coherence and becomes unstable when the coherence is small (Section~\ref{sec:main_results}). \emph{Fourth}, none of these methods exploits the information that the server already possesses as a by-product of aggregation: the idiosyncratic direction of every participating client, which can be handed back to that client at its next participation without any additional assumption about data, privacy or hyper-parameters.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/motivation.pdf}
+\caption{Update geometry measured by the server. (a) Coherence $\kappa_t$ and (b) mean idiosyncratic ratio of the client updates of federated averaging under five label-skew settings (the four main settings plus CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.5$) (mean over five seeds, smoothed over eleven rounds). (c) Cosine similarity between a client's first local gradients and the fed-back drift direction $u_k$, and persistence of $u_k$ between successive participations of the same client, for \ours{} on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$.}
+\label{fig:motivation}
+\end{figure}
+
+To address these gaps, we propose \ours{}\footnote{\ours{}: federated learning steered by idiosyncratic drift.}, a federated learning framework that closes this loop. In every round the server decomposes the received updates into consensus and idiosyncratic components, stores the normalised idiosyncratic direction $u_k$ of every sampled client, and hands $u_k$ back to client $k$ the next time it participates. Because a client's update points opposite to its own gradient, $-u_k$ is a server-estimated \emph{ascent} direction along which the client is going to drift. The client uses it in its default form to steer the sharpness-aware perturbation of its local steps towards this direction, so that the local model is made robust exactly against the displacement that aggregation will undo; an optional anisotropic penalty along $u_k$ damps the component of the local update that would cancel out anyway, while leaving the consensus component free. Both components are combined with a consensus-accumulation drift-correction term that aligns the local and global objectives. \ours{} therefore has the following advantages. \emph{First}, the decomposition is computed from messages that the server receives anyway: the method needs no server-side data, no hyper-parameter beyond the neighbourhood size $\rho$ and the steering weight $\lambda$, and only $O(nd)$ operations per round. \emph{Second}, the fed-back direction is derived from the client's own update and from the mean update that is broadcast anyway, so it reveals nothing about the other clients. \emph{Third}, the steered step is a sharpness-aware step on a drift-corrected objective and inherits its convergence rate (Section~\ref{sec:theory}). \emph{Fourth}, the direction can be sign-quantised to one bit per coordinate essentially without loss (Section~\ref{sec:ablation}), so the additional down-link payload is negligible.
+
+We implement \ours{} in a vectorised PyTorch framework in which all sampled clients of a round are trained in parallel, and evaluate it on CIFAR-10 and CIFAR-100 with Dirichlet label skew of concentration $0.1$ and $0.5$ and with a pathological 2-shard partition, with 10 of 100 clients sampled per round, against eight baselines over 200 communication rounds and five random seeds. \ours{} is the most accurate method in three of the four settings and the only method that stays stable in every seed when half of the clients participate in every round (a regime in which FedDyn, \fedavg{} and FedSAM each diverge on one seed); a paired signed-rank test over the twenty setting/seed blocks shows that it significantly improves every baseline, including FedDyn ($+1.5$, $+1.4$ and $+1.5$ points on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$, CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.5$ and CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.1$), and \fedavg{} by 6.6 points on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$. The margin over FedDyn grows with the training horizon---by 300 rounds \ours{} leads in every setting that was extended (Section~\ref{sec:longhorizon})---and it also leads on two further datasets, SVHN and EMNIST (Section~\ref{sec:svhn}). The gain comes at no server-side data, no hyper-parameter beyond the SAM radius $\rho$ and one sign-quantisable down-link vector.
+
+The main contributions of this work are summarised as follows.
+\begin{itemize}
+\item \textbf{Decomposition and diagnosis.} We split every client update into a consensus and an idiosyncratic component, define the coherence as a data-free per-round measure of heterogeneity, and show that 87--90\,\% of the update energy is idiosyncratic under label skew (Section~\ref{sec:motivation}).
+\item \textbf{Method.} We propose \ours{}, which turns the decomposition into a per-client feedback signal: the server stores the normalised idiosyncratic direction of every sampled client and the client uses it to steer the sharpness-aware perturbation of its local steps on top of a consensus-accumulation drift-correction term (Section~\ref{sec:method}).
+\item \textbf{Theory and cost.} We give a self-contained proof that the drift-steered step preserves the convergence rate of consensus-accumulation drift correction up to a perturbation bias bounded by $(L+\alpha+\omega)\rho$ (Proposition~\ref{prop:step}), and we analyse the communication, storage and computation overhead (Section~\ref{sec:complexity}).
+\item \textbf{Evidence.} We report experiments on CIFAR-10, CIFAR-100, SVHN and EMNIST, four label-skew settings, quantity skew, feature skew and a 300-round horizon against eight baselines, including ablation, sensitivity, participation-rate, loss-landscape, statistical-significance and efficiency studies, together with an open-source implementation whose batched solver is verified against a sequential reference (Section~\ref{sec:experiments}).
+\end{itemize}
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews related work, Section~\ref{sec:motivation} introduces the decomposition and the empirical observations that motivate the method, Section~\ref{sec:method} presents \ours{}, Section~\ref{sec:experiments} reports the experiments, Section~\ref{sec:discussion} discusses generality and limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related work}
+\label{sec:related}
+
+\subsection{Federated learning under statistical heterogeneity}
+
+The term federated learning was coined by \citet{yang2019federated}; \citet{mcmahan2017communication} introduced the federated averaging algorithm that is still the work-horse of the field. Comprehensive treatments of the problem setting and of its open problems are given by \citet{kairouz2021advances,li2020challenges,li2023survey,zhang2021survey}, and the specific challenges arising in edge and IoT deployments are surveyed by \citet{lim2020federated,nguyen2021iot,ye2023heterogeneous}. Statistical heterogeneity has been identified as the key difficulty from the very beginning: the local objectives of the clients are not aligned with the global objective, so that the local models drift apart and their average is biased \citep{li2020convergence,li2020federated,wang2020tackling}. Heterogeneity manifests itself as label skew, feature skew and quantity skew; label skew is the most studied form and the Dirichlet partitions of \citet{hsu2019measuring} are its de-facto standard benchmark.
+
+\subsection{Client-drift correction}
+
+Three families of methods correct client drift. \emph{Regularisation-based} methods add a proximal or dynamic term to the local objective so that the local model stays close to the global model or to the global gradient direction: FedProx \citep{li2020federated} uses a quadratic proximal term, FedDC \citep{gao2022feddc} decouples and corrects the local drift with an explicit correction variable, and FedDyn \citep{acar2021federated} uses a dynamic regulariser whose linear term is accumulated by the server so that the local stationary points coincide with the global ones. \emph{Variance-reduction-based} methods such as SCAFFOLD \citep{karimireddy2020scaffold} use control variates to correct the client gradients, and MoFedSAM \citep{qu2022generalized} adds a momentum term to the sharpness-aware gradient. \emph{Normalisation-based} methods such as FedNova \citep{wang2020tackling} remove the objective inconsistency caused by different numbers of local steps. A fourth group addresses label skew directly through the local loss, e.g.\ logits calibration with the local label counts \citep{zhang2022federated}; these methods are complementary to ours. \ours{} adopts the accumulation-based drift correction common to FedDyn \citep{acar2021federated} and SCAFFOLD \citep{karimireddy2020scaffold}, which is stateless on the server side up to one aggregated vector, and adds a per-client geometric signal — the fed-back idiosyncratic direction — that none of the above methods uses.
+
+\subsection{Sharpness-aware federated learning}
+
+Sharpness-aware minimisation (SAM) \citep{foret2021sharpness} improves generalisation by minimising the worst-case loss in a neighbourhood of the parameters, and its element-wise adaptive variant ASAM \citep{kwon2021asam} makes the neighbourhood scale invariant; the link between flat minima and generalisation goes back to \citet{keskar2017large,izmailov2018averaging}. In federated learning, FedSAM and its momentum variant MoFedSAM \citep{qu2022generalized} run SAM locally so that the local minima become flatter and hence more compatible with averaging, FedTOGA \citep{li2025neighborhood} links the local perturbations to the global update. All of these methods choose the perturbation direction from the client's own gradient; the direction in which the client is actually going to drift is never used. \ours{} fills this gap by steering the perturbation with the server-estimated idiosyncratic direction.
+
+\subsection{Server-side adaptation}
+
+Adaptive server optimisers \citep{reddi2021adaptive} treat the aggregated update as a pseudo-gradient and apply Adam-like rules, which requires a server step size that is usually tuned on auxiliary data. FedExP \citep{jhunjhunwala2023fedexp} derives a data-free server step size from the ratio between the average squared norm of the individual updates and the squared norm of their mean, which is the reciprocal of the coherence that we use as a diagnostic. GHBM \citep{zaccone2025ghbm} corrects drift through a debiased generalised heavy-ball momentum averaged over a window of past rounds; it is the most recent baseline we compare against, and we find that in our moderate-scale setting it does not surpass FedDyn (Section~\ref{sec:main_results}). Our experiments show that this extrapolation can become unstable when the coherence is small, whereas \ours{} uses the geometry only to steer the local training and keeps the aggregation step unchanged. Recent contributions published in this journal address complementary aspects of federated learning, such as non-IID ensemble learning \citep{wu2024fedel}, reinforcement-learning-based knowledge distillation \citep{sun2025fedagent}, label noise \citep{ouyang2026federated}, class imbalance \citep{zhu2024learning}, Byzantine-robust aggregation \citep{wang2025federated}, unseen-client adaptation \citep{niu2026tgfed}, asynchronous staleness \citep{lu2026fedpsa} and personalised domain generalisation \citep{liu2025unified,huang2021personalized,zhang2023fedala}; \ours{} is orthogonal to these directions and can be combined with them.
+
+To address the gaps identified in Section~\ref{sec:intro}, we propose \ours{}. Unlike the methods reviewed above, \ours{} keeps the aggregation rule fixed as a consensus-accumulation drift correction and adds the decomposition-feedback loop: it uses the decomposition of the received updates, which every server computes implicitly when it averages, to give each client a geometric description of its own drift and to steer the local sharpness-aware step with it. The decomposition, not the accumulation, is the core of the method.
+
+\section{Preliminaries and motivation}
+\label{sec:motivation}
+
+\subsection{Problem formulation}
+
+We consider a federated learning system with a central server and $m$ clients. Client $k$ holds a local dataset $\mathcal{D}_k$ and an empirical loss $F_k(\theta)=\frac{1}{|\mathcal{D}_k|}\sum_{\xi\in\mathcal{D}_k}\ell(\theta;\xi)$, and the server wants to find
+\begin{equation}
+\min_{\theta\in\R^d}\; F(\theta),\qquad F(\theta)=\frac{1}{m}\sum_{k=1}^{m}F_k(\theta),
+\label{eq:global}
+\end{equation}
+without ever accessing the local data. At communication round $t$ the server broadcasts the global model $x^t$, a subset $\mathcal{S}_t$ of $n$ clients sampled uniformly at random runs a local solver (typically $E$ epochs of local SGD \citep{stich2019local}) starting from $x^t$ and returns the local model $\theta_k^{t+1}$, and the server aggregates the updates. In federated averaging \citep{mcmahan2017communication} the new global model is $x^{t+1}=x^{t}+\bar\Delta^t$ with $\bar\Delta^t=\frac{1}{n}\sum_{k\in\mathcal{S}_t}\Delta_k^t$ and $\Delta_k^t=\theta_k^{t+1}-x^t$. We measure the test accuracy of the global model on a held-out test set and report the mean over the last ten rounds.
+
+\subsection{Consensus and idiosyncratic components of client updates}
+\label{sec:decomposition}
+
+The aggregated update $\bar\Delta^t$ is the only quantity that moves the global model; everything else in the client updates cancels out. This suggests to decompose every update as
+\begin{equation}
+\Delta_k^t \;=\; \underbrace{\bar\Delta^t}_{\text{consensus}} \;+\; \underbrace{d_k^t}_{\text{idiosyncratic}},\qquad d_k^t=\Delta_k^t-\bar\Delta^t,\qquad \sum_{k\in\mathcal{S}_t} d_k^t = 0 .
+\label{eq:decomposition}
+\end{equation}
+The server can compute \eqref{eq:decomposition} at no cost from the messages it receives anyway. Two scalar summaries of the decomposition turn out to be informative. The \emph{coherence}
+\begin{equation}
+\kappa_t=\frac{\|\bar\Delta^t\|^2}{\frac{1}{n}\sum_{k\in\mathcal{S}_t}\|\Delta_k^t\|^2}\in[0,1]
+\label{eq:coherence}
+\end{equation}
+is the fraction of the average update energy that survives averaging ($\kappa_t=1$ for identical updates, $\kappa_t\to 0$ for mutually orthogonal or conflicting updates), and the \emph{idiosyncratic ratio} $r_k^t=\|d_k^t\|/\|\Delta_k^t\|\in[0,1]$ measures how much of client $k$'s update is pure drift. They satisfy the energy identity $\frac{1}{n}\sum_k\|d_k^t\|^2=\frac{1}{n}\sum_k\|\Delta_k^t\|^2-\|\bar\Delta^t\|^2$, i.e.\ a coherence of $\kappa_t$ means that a fraction $1-\kappa_t$ of the update energy is idiosyncratic. Fig.~\ref{fig:sketch} illustrates the two extreme cases: with identically distributed data the client updates point in the same direction and almost all of their energy survives the averaging, whereas with label skew they point towards different local optima, their mean is short and most of the energy is spent on the idiosyncratic components that the aggregation cancels.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=latex,scale=0.8,every node/.style={transform shape}]
+\begin{scope}
+  \foreach \a/\c in {78/blue!65, 84/blue!75, 90/blue!85, 96/blue!75, 102/blue!65} { \draw[->, \c, thick] (0,0) -- (\a:2.5); }
+  \draw[->, red, line width=2.4pt] (0,0) -- (90:2.35);
+  \node[red] at (0, 2.85) {$\bar\Delta$};
+  \node at (0, -0.6) {(a) IID clients: aligned updates, $\kappa_t\!\approx\!1$};
+\end{scope}
+\begin{scope}[shift={(7.0,0)}]
+  \foreach \a/\c in {12/orange!85, 55/orange!75, 100/orange!85, 142/orange!75, 172/orange!85} { \draw[->, \c, thick] (0,0) -- (\a:2.5); }
+  \draw[->, red, line width=2.4pt] (0,0) -- (96:0.7);
+  \node[red] at (96:1.1) {$\bar\Delta$};
+  \draw[->, gray!70!black, densely dashed, thick] (96:0.7) -- (12:2.5);
+  \node[gray!40!black, anchor=west] at (2.75, 0.7) {$d_k=\Delta_k-\bar\Delta$};
+  \node at (0, -0.6) {(b) non-IID clients: conflicting updates, $\kappa_t\!\approx\!0.1$};
+\end{scope}
+\node at (3.5, 3.6) {\footnotesize\textcolor{blue!75}{\rule[0.35ex]{0.9em}{1.4pt}} client updates $\Delta_k$\qquad \textcolor{red}{\rule[0.35ex]{0.9em}{2.4pt}} consensus $\bar\Delta=\frac1n\sum_k\Delta_k$\qquad \textcolor{gray!70!black}{\rule[0.35ex]{0.9em}{1.4pt}} idiosyncratic part $d_k$ (cancels out)};
+\end{tikzpicture}
+\caption{The consensus/idiosyncratic decomposition of client updates in one round (schematic, two-dimensional). Coloured arrows are the updates of the sampled clients, the red arrow is their mean, which is the only quantity that moves the global model, and the dashed arrow is the idiosyncratic component of one client. With identically distributed data the updates are aligned and the consensus carries almost all of the energy; with label skew the updates point towards different local optima, the consensus is short and the idiosyncratic components, which are discarded by the aggregation, dominate.}
+\label{fig:sketch}
+\end{figure}
+
+
+%%FLOAT%%
+
+
+Why is the idiosyncratic part harmful? After aggregation the global model is $x^{t+1}=\theta_k^{t+1}-d_k^t$ for every sampled client $k$: the global model is each local model displaced by $-d_k^t$. If $F_k$ is $L$-smooth, then
+\begin{equation}
+F_k\!\left(x^{t+1}\right)\;\le\; F_k\!\left(\theta_k^{t+1}\right)+\inner{\nabla F_k\!\left(\theta_k^{t+1}\right)}{-d_k^t}+\frac{L}{2}\left\|d_k^t\right\|^2 ,
+\label{eq:smoothness}
+\end{equation}
+and the last term is the price paid for averaging models that have drifted apart: a local model that is excellent for its own data can be poor once it is moved back by $d_k^t$. Eq.~\eqref{eq:smoothness} points to two remedies that act on the displacement itself. First, the component of the local update along $d_k^t$ is going to be removed by the aggregation anyway, so damping it during local training reduces $\|d_k^t\|$ without touching the consensus component. Second, making the local loss flatter along $d_k^t$ (a sharpness-aware step whose perturbation is steered along $d_k^t$) reduces, locally, the curvature $L$ that multiplies $\|d_k^t\|^2$ in \eqref{eq:smoothness}. Both remedies require an estimate of $d_k^t$ \emph{before} the client trains, which the server can supply from the client's previous participation.
+
+\subsection{Empirical observations}
+\label{sec:observations}
+
+Figure~\ref{fig:motivation} shows the two quantities of \eqref{eq:coherence} measured on the federated averaging runs of Section~\ref{sec:experiments} (the curves of the other methods are almost identical). Three observations motivate \ours{}.
+
+
+%%FLOAT%%
+
+
+\paragraph{Observation 1: most of every client update is idiosyncratic.} In the second half of training the coherence is 0.112 on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$, 0.107 with $\alpha_{\mathrm{Dir}}=0.5$, 0.130 under the 2-shard partition and 0.105 on CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.1$, so that the fraction $1-\kappa_t$ of the update energy that cancels out in the aggregation is 87.0--89.5\,\%. The coherence is high in the first rounds (all clients move away from the random initialisation in similar directions) and decreases as the global model improves and the remaining local gradients become dominated by client-specific classes. Under label skew, therefore, the averaged update is a small residual of large, almost orthogonal client updates, which is exactly the regime in which the curvature term of \eqref{eq:smoothness} hurts.
+
+\paragraph{Observation 2: the idiosyncratic direction is an ascent direction of the local loss.} A client's update is a (negative) sum of its local gradients, and this also holds for its idiosyncratic component: the mean cosine similarity between the local mini-batch gradients at the beginning of a round and the previously stored direction $u_k$ is 0.13 on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ (Fig.~\ref{fig:motivation}c). The stored direction therefore points uphill for the client's own loss, as required for its use in a sharpness-aware perturbation.
+
+\paragraph{Observation 3: the direction is persistent enough to be useful, but not enough to be trusted completely.} The cosine similarity between the directions stored at two successive participations of the same client is 0.45 on average (0.65 in the first rounds and 0.37 at the end of training). Part of the idiosyncratic component is a stable property of the client, but a large part is stochastic noise induced by the random composition of the sampled set and by the mini-batches. This observation dictates the design of the steering: the perturbation mixes the local gradient and the stored direction with a weight $\lambda<1$ (Section~\ref{sec:sensitivity}), and the direction is only used to steer the local training, never to modify the aggregation.
+
+\section{Proposed method}
+\label{sec:method}
+
+\subsection{Motivation and overview}
+
+\ours{} keeps the communication pattern of federated averaging (one up-link and one down-link model per participating client) and changes what the server does with the received updates and how the clients use a small piece of information that the server sends back. Figure~\ref{fig:framework} summarises the workflow of one round:
+\begin{enumerate}
+\item the server broadcasts $x^t$ together with the drift direction $u_k$ that it stored when client $k$ participated the last time;
+\item every sampled client runs drift-steered local training: a consensus-accumulation term aligns its objective with the global one, and the sharpness-aware perturbation of its local steps is steered towards $u_k$ (optionally complemented by an anisotropic penalty along $u_k$);
+\item the server aggregates the local models with the dynamic-regularisation rule, decomposes the updates according to \eqref{eq:decomposition}, records the coherence $\kappa_t$, and refreshes the stored direction $u_k$ of every sampled client.
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=latex,
+  srv/.style={draw,rounded corners,fill=blue!6,align=center,inner sep=4pt},
+  cli/.style={draw,rounded corners,fill=orange!10,align=center,inner sep=4pt,minimum width=4.3cm}]
+\node[srv] (agg) at (0,0) {aggregation: \ $x^{t+1}=x^t+\bar\Delta^t+H^t$, \quad $H^t=H^{t-1}+\tfrac{n}{m}\bar\Delta^t$\\[1pt] \footnotesize (coherence $\kappa_t$ of \eqref{eq:coherence} recorded)};
+\node[srv] (dec) at (0,-1.25) {decomposition: \ $d_k^t=\Delta_k^t-\bar\Delta^t$, \quad store \ $u_k\leftarrow-d_k^t/\|d_k^t\|$};
+\node[cli] (c1) at (-3.1,-3.75) {client $k$\\ consensus accumulation\\ $+\;$ steered perturbation\\ $v=(1-\lambda)\hat g/\|\hat g\|+\lambda u_k$};
+\node[cli] (c2) at (3.1,-3.75) {client $j$\\ consensus accumulation\\ $+\;$ steered perturbation\\ $v=(1-\lambda)\hat g/\|\hat g\|+\lambda u_j$};
+\draw[->] (dec) -- node[right]{$\Delta_k^t$} (agg);
+\draw[->] (c1.north) -- node[right,pos=0.5]{$\theta_k^{t+1}$} (dec.south -| c1.north);
+\draw[->] (c2.north) -- node[left,pos=0.5]{$\theta_j^{t+1}$} (dec.south -| c2.north);
+\draw[->,dashed] (dec.west) -- ++(-1.0,0) node[above,midway]{$x^{t+1},\,u_k$} |- (c1.west);
+\draw[->,dashed] (dec.east) -- ++(1.0,0) node[above,midway]{$x^{t+1},\,u_j$} |- (c2.east);
+\end{tikzpicture}
+\caption{Overview of \ours{}. Solid arrows carry the local models; the server aggregates them with the dynamic-regularisation rule \eqref{eq:server}, decomposes the updates into the consensus part $\bar\Delta^t$ and the idiosyncratic parts $d_k^t$ (solid box), records the coherence $\kappa_t$ and stores the normalised direction $u_k=-d_k^t/\|d_k^t\|$ of every sampled client. Dashed arrows carry the next broadcast: the global model together with the client's own drift direction, which steers the sharpness-aware perturbation of its local steps.}
+\label{fig:framework}
+\end{figure}
+
+
+%%FLOAT%%
+
+
+\subsection{Server side: decomposition and drift-direction feedback}
+\label{sec:server}
+
+At the end of round $t$ the server has received $\theta_k^{t+1}$ from every $k\in\mathcal{S}_t$. Besides the usual aggregation it computes $\bar\Delta^t$ and $d_k^t=\Delta_k^t-\bar\Delta^t$, and stores for every sampled client
+\begin{equation}
+u_k \;\leftarrow\; -\,\frac{d_k^t}{\|d_k^t\|}.
+\label{eq:uk}
+\end{equation}
+The sign matters: a local update points \emph{opposite} to the gradient of the local loss ($\Delta_k\approx-\eta\sum_j\nabla F_k(\theta_k^j)$), so $-d_k^t$ is the \emph{ascent} direction along which client $k$ drifts away from the consensus, and $\|u_k\|=1$. Since $d_k^t$ depends only on the client's own update and on the mean update of the round, the stored direction reveals nothing about other clients beyond what the average already reveals; the average itself is broadcast in every FL system. When a client participates for the first time no direction is available and the client falls back to a purely local perturbation. The direction can be smoothed over successive participations, $u_k\leftarrow \mathrm{norm}\!\big(\beta u_k^{\mathrm{old}}+(1-\beta)u_k^{\mathrm{new}}\big)$, a variant left to future work, and it can be sign-quantised, $u_k\leftarrow -\mathrm{sign}(d_k^t)/\sqrt{d}$, which is evaluated in Section~\ref{sec:ablation} and reduces the extra down-link payload to one bit per coordinate while keeping $\|u_k\|=1$.
+
+The server also records the coherence $\kappa_t$ of \eqref{eq:coherence}; it is a data-free meter of heterogeneity that we use as a diagnostic. The aggregation uses a consensus-accumulation drift correction, the accumulation family shared with FedDyn \citep{acar2021federated} and SCAFFOLD \citep{karimireddy2020scaffold}: with $H^t=H^{t-1}+\frac{n}{m}\bar\Delta^t$ and $H^0=0$,
+\begin{equation}
+x^{t+1}=x^{t}+\bar\Delta^t+H^t .
+\label{eq:server}
+\end{equation}
+For a constant regularisation strength $\alpha$, \eqref{eq:server} is algebraically identical to the dynamic regularisation of FedDyn \citep{acar2021federated} (and shares its accumulation mechanism with the control variates of SCAFFOLD \citep{karimireddy2020scaffold}); writing it in the $\alpha$-free form \eqref{eq:server} makes the accumulated consensus correction explicit and allows the regularisation strength to be changed between rounds without rescaling the server state.
+
+\subsection{Client side: drift-steered local training}
+\label{sec:client}
+
+Client $k$ receives $x^t$ (and $u_k$) and keeps a local gradient state $g_k$, initialised at zero. Its local objective is the drift-corrected risk (the accumulation family of FedDyn \citep{acar2021federated} and SCAFFOLD \citep{karimireddy2020scaffold}) augmented with an anisotropic penalty along the drift direction,
+\begin{equation}
+R_k(\theta)=F_k(\theta)-\inner{g_k}{\theta}+\frac{\alpha}{2}\|\theta-x^t\|^2+\frac{\omega}{2}\inner{u_k}{\theta-x^t}^2 ,
+\label{eq:local}
+\end{equation}
+whose gradient is $\nabla R_k(\theta)=\nabla F_k(\theta)-g_k+\alpha(\theta-x^t)+\omega\inner{u_k}{\theta-x^t}u_k$ ($\omega\ge0$ is the anisotropic-penalty coefficient and $\omega=0$ in the default configuration). The linear term $-\inner{g_k}{\theta}$ corrects the bias between the local and the global gradient and the quadratic terms anchor the local model to the global one, the second one only along the direction that the aggregation is going to undo. The local solver runs $K_k=E\max(1,\lfloor|\mathcal{D}_k|/B\rfloor)$ steps of drift-steered sharpness-aware SGD: for a mini-batch $\mathcal{B}$, with $\hat g=\frac{1}{|\mathcal{B}|}\sum_{\xi\in\mathcal{B}}\nabla\ell(\theta;\xi)$,
+\begin{align}
+v&=(1-\lambda)\,\frac{\hat g}{\|\hat g\|}+\lambda\,u_k, \qquad \varepsilon=\rho\,\frac{v}{\|v\|},\qquad \|\varepsilon\|=\rho,\label{eq:perturbation}\\
+\theta&\leftarrow\theta-\eta\Big[\tilde\nabla F_k(\theta+\varepsilon)-g_k+\alpha(\theta+\varepsilon-x^t)+\omega\inner{u_k}{\theta+\varepsilon-x^t}u_k\Big],\label{eq:step}
+\end{align}
+where $\tilde\nabla F_k$ denotes the mini-batch gradient and $\lambda\in[0,1]$ is the steering weight ($\lambda=0$ recovers FedSAM on top of the drift-corrected objective, $\lambda=1$ perturbs only along the drift direction; a client without a stored direction uses $\lambda=0$). After the last step the client updates its gradient state with the accumulated-drift recursion prescribed by the first-order optimality condition of \eqref{eq:local}, $g_k\leftarrow g_k-\alpha(\theta_k^{t+1}-x^t)$, which requires no extra gradient evaluation, and sends $\theta_k^{t+1}$ to the server. Weight decay is applied inside the bracket of \eqref{eq:step}.
+
+The rationale for steering the perturbation is the smoothness bound \eqref{eq:smoothness}: after aggregation the local model is displaced by $-d_k$, and a perturbation along $u_k$ (the persistent part of $-d_k$) reduces the sensitivity of the local loss exactly along this displacement, whereas the gradient-aligned perturbation of SAM acts along the direction that is shared by all clients and therefore does not address the loss increase caused by the averaging step. As Section~\ref{sec:landscape} shows, this local effect does not translate into a globally flatter minimum; it yields a lower and wider low-loss basin instead.
+
+\subsection{Algorithm}
+\label{sec:algorithm}
+
+Algorithm~\ref{alg:fedsid} spells out one round of \ours{}.
+\begin{algorithm}[H]
+\caption{One round of \ours{} (round $t$)}
+\label{alg:fedsid}
+\begin{algorithmic}[1]
+\State \textbf{Server:} sample $\mathcal{S}_t$; broadcast $x^t$ and $\{u_k\}_{k\in\mathcal{S}_t}$
+\For{$k\in\mathcal{S}_t$ \textbf{in parallel}}
+  \State $\theta\leftarrow x^t$; $\lambda_k\leftarrow\lambda$ if $u_k$ is stored, else $0$
+  \For{$j=1,\dots,K_k$}
+    \State draw a mini-batch $\mathcal{B}$; $\hat g\leftarrow\tilde\nabla F_k(\theta;\mathcal{B})$
+    \State $v\leftarrow(1-\lambda_k)\hat g/\|\hat g\|+\lambda_k u_k$; $\varepsilon\leftarrow\rho v/\|v\|$ \Comment{Eqs.~\eqref{eq:perturbation}}
+    \State $\theta\leftarrow\theta-\eta\big[\tilde\nabla F_k(\theta+\varepsilon;\mathcal{B})-g_k+\alpha(\theta+\varepsilon-x^t)$
+    \Statex \hfill$+\,\omega\inner{u_k}{\theta+\varepsilon-x^t}u_k+\mu_{\mathrm{wd}}\theta\big]$
+  \EndFor
+  \State $g_k\leftarrow g_k-\alpha(\theta-x^t)$; \textbf{send} $\theta_k^{t+1}=\theta$
+\EndFor
+\State $\Delta_k\leftarrow\theta_k^{t+1}-x^t$ for $k\in\mathcal{S}_t$; \ $\bar\Delta\leftarrow\frac{1}{n}\sum_k\Delta_k$
+\State $\kappa_t\leftarrow\|\bar\Delta\|^2\big/\big(\frac{1}{n}\sum_k\|\Delta_k\|^2\big)$ \Comment{coherence, Eq.~\eqref{eq:coherence}}
+\State $H\leftarrow H+\frac{n}{m}\bar\Delta$; \ $x^{t+1}\leftarrow x^t+\bar\Delta+H$ \Comment{Eq.~\eqref{eq:server}}
+\State $u_k\leftarrow-(\Delta_k-\bar\Delta)/\|\Delta_k-\bar\Delta\|$ for $k\in\mathcal{S}_t$ \Comment{Eq.~\eqref{eq:uk}}
+\end{algorithmic}
+\end{algorithm}
+
+
+%%FLOAT%%
+
+
+\subsection{Convergence of the drift-steered step}
+\label{sec:theory}
+
+The drift-steered step \eqref{eq:perturbation}--\eqref{eq:step} is a sharpness-aware step on the drift-corrected objective, so its convergence follows from standard analyses of accumulation-based drift correction \citep{acar2021federated,karimireddy2020scaffold} once the perturbation is accounted for. We make this precise. Consider the local objective \eqref{eq:local} and write $R_k^{t}(\theta)=F_k(\theta)-\inner{g_k}{\theta}+\frac{\alpha}{2}\|\theta-x^t\|^2+\frac{\omega}{2}\inner{u_k}{\theta-x^t}^2$.
+
+\begin{assumption}\label{as:smooth}
+Each $F_k$ is $L$-smooth and lower bounded by $F_k^\star$; the stochastic gradient is unbiased with variance bounded by $\sigma^2$.
+\end{assumption}
+\begin{assumption}\label{as:hetero}
+The gradient dissimilarity is bounded: $\frac{1}{m}\sum_k\|\nabla F_k(\theta)-\nabla F(\theta)\|^2\le \zeta^2$ for all $\theta$, and the drift directions satisfy $\|u_k\|=1$.
+\end{assumption}
+
+\begin{proposition}\label{prop:step}
+Under Assumption~\ref{as:smooth}, the expected direction of the drift-steered update \eqref{eq:perturbation}--\eqref{eq:step} is $\nabla R_k^{t}(\theta)+\mu_{\mathrm{wd}}\theta+e$ with a perturbation bias bounded by $\|e\|\le(L+\alpha+\omega)\rho$: for any $v$ with $\|v\|\le\rho$ and any unit $u_k$,
+\begin{equation}
+\|e\|=\big\|\nabla F_k(\theta+v)-\nabla F_k(\theta)+\alpha v+\omega\inner{u_k}{v}u_k\big\|\le (L+\alpha+\omega)\rho .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+See \ref{app:proof}.
+\end{proof}
+
+\noindent In other words, steering changes \emph{where} inside the ball of radius $\rho$ the loss is evaluated, but not the order of the bias relative to a gradient-aligned sharpness-aware step, and the anisotropic penalty is a convex quadratic whose Hessian $\omega u_ku_k^{\top}$ has the single eigenvalue $\omega\ge0$. Consequently $R_k^{t}$ is $(L+\alpha+\omega)$-smooth and $\alpha$-strongly convex, and the convergence analysis of accumulation-based drift correction with partial participation \citep{acar2021federated,karimireddy2020scaffold} applies verbatim with $L$ replaced by $L+\alpha+\omega$ and an additional non-negative $(L+\alpha+\omega)^2\rho^2$ term in the gradient-noise bound. For a constant step size $\eta\le 1/(L+\alpha+\omega)$ this yields, up to constants, a stationarity gap of order $\frac{\sigma^2+(L+\alpha+\omega)^2\rho^2+\zeta^2}{\sqrt{mT}}$ on the global objective \eqref{eq:global} after $T$ rounds, where $\zeta^2$ is the heterogeneity bound of Assumption~\ref{as:hetero}, i.e.\ the same rate as FedDyn with a perturbation-dependent additive constant. The drift-steered step therefore does not alter the convergence rate of the underlying drift-corrected method; whether steering the perturbation towards the idiosyncratic direction improves the \emph{global} model is the empirical question studied in Section~\ref{sec:experiments}.
+
+\subsection{Communication, storage and computation}
+\label{sec:complexity}
+
+\ours{} communicates one model up-link and one model down-link per participating client, like \fedavg{}, FedProx, FedDyn and FedSAM, plus one extra down-link vector $u_k$ per participating client ($d$ floats, or $d$ bits with sign quantisation). SCAFFOLD exchanges two vectors in each direction. The client stores $g_k$ (as FedDyn) and $u_k$; the server stores $H$ and one direction $u_k$ per client, i.e.\ $O(md)$ in total, which is comparable to the $O(md)$ client states kept by SCAFFOLD and FedDyn. The local computation is twice that of plain local SGD (two forward/backward passes per step) as in every SAM-based method, and the server-side decomposition costs $O(nd)$ floating-point operations per round, negligible compared with the aggregation itself.
+
+\section{Experiments}
+\label{sec:experiments}
+
+The experiments answer five questions. (Q1) Does \ours{} improve the global model over the state of the art under label skew (Section~\ref{sec:main_results})? (Q2) Do the final models differ in the shape of their loss landscape and in the separability of their features (Section~\ref{sec:landscape})? (Q3) Which components of \ours{} are necessary (Section~\ref{sec:ablation})? (Q4) How sensitive is it to its hyper-parameters and to the client participation rate (Sections~\ref{sec:sensitivity} and~\ref{sec:participation})? (Q5) What does it cost (Section~\ref{sec:cost})?
+
+\subsection{Experimental setup}
+\label{sec:setup}
+
+\subsubsection{Datasets and data partitioning}
+
+We use CIFAR-10 and CIFAR-100 (50\,000 training and 10\,000 test images each). Following \citet{hsu2019measuring}, the training set is partitioned among $m=100$ clients with class proportions drawn from a Dirichlet distribution of concentration $\alpha_{\mathrm{Dir}}$; we use $\alpha_{\mathrm{Dir}}=0.1$ (severe label skew) and $\alpha_{\mathrm{Dir}}=0.5$ (moderate label skew). To isolate label skew from quantity skew, every client receives exactly 500 samples (the Dirichlet proportions are rescaled with Sinkhorn iterations so that the row and column sums match, \ref{app:partition}). As a third heterogeneity level we use the pathological \emph{2-shard} partition in which every client holds two class shards of one or two classes. Fig.~\ref{fig:datadist} shows the label-count matrices of the four partitions: with $\alpha_{\mathrm{Dir}}=0.5$ a client owns 9.2 classes on average and its largest class accounts for 39\,\% of its samples; with $\alpha_{\mathrm{Dir}}=0.1$ it owns 5.0 classes and its largest class for 66\,\%; under the 2-shard partition 1.9 classes (56\,\%); and on CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.1$ 35.6 classes (18\,\%). Unless stated otherwise, $n=10$ clients (10\,\%) are sampled uniformly at random in every round. Throughout, $\alpha$ denotes the regularisation strength, $\alpha_{\mathrm{Dir}}$ the Dirichlet concentration, $\omega$ the anisotropic-penalty coefficient and $\kappa_t$ the coherence.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/data_distribution.pdf}
+\caption{Label-count matrices of the four heterogeneity settings (rows: 100 clients; columns: classes; colour: number of samples of the class held by the client, log scale; seed 42). Every client holds exactly 500 samples; the concentration of the colour on a few columns measures the label skew.}
+\label{fig:datadist}
+\end{figure}
+
+
+%%FLOAT%%
+
+
+\subsubsection{Models and local training}
+
+The main experiments use the convolutional network of \citet{acar2021federated} and \citet{karimireddy2020scaffold} (two $5\times5$ convolutional layers with 64 channels followed by two fully connected layers, 742{,}072 parameters for CIFAR-10). Clients run $E=5$ local epochs with batch size 50 and SGD with weight decay $5\times10^{-4}$ (no momentum), random cropping and horizontal flipping; the step size is $0.1$ unless stated otherwise. \ours{} uses $\alpha=0.03$, $\eta=0.05$, $\rho=0.05$, $\lambda=0.5$ and $\omega=0$ (the anisotropic penalty is evaluated in the ablation).
+
+\subsubsection{Baselines}
+
+Eight baselines are compared; they cover the three families of Section~\ref{sec:related} and the one server-side scheme that uses the same coherence signal as our diagnostic. Every method uses the hyper-parameters recommended by its authors or, when these diverged or were clearly inferior in our setting, the best value found on the validation seed 42 (\ref{app:hyper}).
+\begin{itemize}
+\item \fedavg{} \citep{mcmahan2017communication}: plain federated averaging ($\eta=0.1$).
+\item FedProx \citep{li2020federated}: a quadratic proximal term $\frac{\mu}{2}\|\theta-x\|^2$ on the local objective ($\mu=0.1$; the default $\mu=0.01$ diverged).
+\item SCAFFOLD \citep{karimireddy2020scaffold}: client-drift correction with control variates ($\eta=0.03$; $\eta=0.1$ collapses).
+\item FedDyn \citep{acar2021federated}: dynamic regularisation with the server-side accumulated correction, the strongest baseline ($\alpha=0.03$, $\eta=0.05$).
+\item FedDC \citep{gao2022feddc}: local drift decoupling and correction through an explicit per-client drift variable ($\alpha=0.03$, $\eta=0.1$).
+\item GHBM \citep{zaccone2025ghbm}: generalised heavy-ball momentum, the most recent baseline (2025) ($\beta=0.3$, $\tau=10$; the standard momentum $\beta=0.9$ diverges in our setting).
+\item FedExP \citep{jhunjhunwala2023fedexp}: an adaptive server step size derived from the coherence of the updates ($\eta=0.05$).
+\item FedSAM \citep{qu2022generalized}: the local sharpness-aware step with the gradient-aligned perturbation ($\rho=0.05$).
+\item MoFedSAM \citep{qu2022generalized}: FedSAM with a momentum-corrected perturbation direction ($\rho=0.05$, $\beta=0.9$).
+\end{itemize}
+
+\subsubsection{Implementation and protocol}
+
+All methods are run for 200 communication rounds with five random seeds (42, 43, 123, 456 and 789) that control the initialisation, the partition and the client sampling; the partition is identical for all methods for a given seed. We report the top-1 accuracy of the global model on the test set, averaged over the last ten rounds of a run, as mean\,$\pm$\,standard deviation over the seeds. All experiments were executed on an NVIDIA H100 PCIe 80\,GB node with PyTorch 2.10; the code, the run lists and the JSON result file of every run are released (Section ``Data availability'').
+
+Because a federated round consists of many small independent local training jobs, a sequential implementation leaves a modern GPU idle most of the time. Our implementation trains all sampled clients of a round simultaneously: their parameters are stacked along a leading client dimension and \texttt{torch.func.vmap} evaluates the forward and backward pass of all clients within one set of kernels. Mathematically the clients never interact during local training, and \texttt{tests/test\_equivalence.py} confirms that the batched solver reproduces the sequential reference implementation to a relative accuracy of $5\times10^{-7}$ on a deterministic model and to the kernel-rounding level ($10^{-4}$) on the convolutional models.
+
+\subsection{Main results}
+\label{sec:main_results}
+
+
+%%FLOAT%%
+
+
+
+%%FLOAT%%
+
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:main} reports the final accuracy, Fig.~\ref{fig:conv} the accuracy trajectories and Fig.~\ref{fig:loss} the test loss. Four points stand out.
+\begin{table}[H]
+\centering
+\caption{Top-1 test accuracy (\%) of the global model: mean\,$\pm$\,standard deviation over five seeds of the mean accuracy over the last ten of 200 rounds. Best in bold, second best underlined. Identical partitions, client sampling and model initialisation for all methods.}
+\label{tab:main}
+\resizebox{\textwidth}{!}{\input{tables/main_cnn}}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/conv_cnn.pdf}
+\caption{Convergence of the global model (mean\,$\pm$\,standard deviation over five seeds, smoothed over five rounds) under the four heterogeneity settings.}
+\label{fig:conv}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/loss_cnn.pdf}
+\caption{Test cross-entropy loss of the global model (mean\,$\pm$\,standard deviation over five seeds, smoothed over five rounds) under the four heterogeneity settings.}
+\label{fig:loss}
+\end{figure}
+
+\paragraph{\ours{} is the most accurate method under Dirichlet label skew.} On CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ it reaches 74.63\% ($\pm$0.57), on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.5$ 80.16\% and on CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.1$ 42.78\%, improving the strongest baseline, FedDyn, by 1.48, 1.44 and 1.48 accuracy points respectively, and the improvement is consistent over the seeds: \ours{} is ahead of FedDyn in seventeen of the twenty setting/seed blocks and behind only under the 2-shard partition. A paired Wilcoxon signed-rank test over the twenty blocks finds this difference significant ($p=0.0023$, Table~\ref{tab:pairwise}); the post-hoc Nemenyi test over all eight methods does not separate the two, because it is conservative across the whole method family, but it does confirm that \ours{} and FedDyn form a leading group that is significantly better than the remaining baselines (Section~\ref{sec:significance}). The gain over \fedavg{} is 6.56 points and over FedSAM 7.48 points on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$. The test loss tells the same story (Fig.~\ref{fig:loss}): at round 200 \ours{} reaches 0.73 on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ and 0.58 with $\alpha_{\mathrm{Dir}}=0.5$, against 0.80 and 0.64 for FedDyn and 0.94 for \fedavg{} on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ (five-round means).
+\begin{table}[H]
+\centering
+\caption{Paired Wilcoxon signed-rank test of \ours{} against each baseline over the twenty setting/seed blocks: number of blocks, number won--lost by \ours{}, mean accuracy difference and $p$-value.}
+\label{tab:pairwise}
+\small\input{tables/pairwise_cnn}
+\end{table}
+
+\paragraph{Drift correction is the main driver, and steering adds to it.} The ablation (Section~\ref{sec:ablation}) shows that removing the consensus-accumulation term from \ours{} costs 7.0 points, whereas removing only the drift steering (i.e.\ running FedSAM's gradient-aligned perturbation on top of the drift-corrected objective) costs 0.35 points on CIFAR-10. Sharpness-aware local training \emph{without} drift correction (FedSAM, MoFedSAM) does not beat plain averaging in these settings (Table~\ref{tab:samfamily}): a flat local solution is not enough when the local models are far from the consensus.
+\begin{table}[H]
+\centering
+\caption{Sharpness-aware local training with and without drift steering (CIFAR-10, Dirichlet $\alpha_{\mathrm{Dir}}=0.1$, mean\,$\pm$\,std over seeds---three for MoFedSAM, five otherwise---200 rounds).}
+\label{tab:samfamily}
+\input{tables/samfamily_cnn}
+\end{table}
+
+\paragraph{Convergence is slower at the beginning and does not stall.} Fig.~\ref{fig:conv} shows the typical behaviour of sharpness-aware local training on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$: for the first 140 rounds \ours{} trails FedDyn slightly (five-round means of 55.1\% versus 56.9\% at round 50 and 65.5\% versus 65.9\% at round 100), it draws level around rounds 140--150 (70.7\% versus 70.4\% at round 140) and then keeps improving while FedDyn plateaus, so that it leads by 1.5 points at round 200. On CIFAR-100, where the local gradients are less informative, \ours{} is ahead of FedDyn at every checkpoint (36.2\% versus 34.4\% at round 100 and 40.4\% versus 38.9\% at round 150). A federation that can afford the longer horizon and the additional forward/backward pass therefore obtains a better model, whereas a short-horizon federation on CIFAR-10-like data is equally well served by plain FedDyn.
+
+\paragraph{Pathological heterogeneity and stability.} Under the 2-shard partition, in which every client owns samples of only one or two classes, FedDyn and \ours{} are comparable (66.72\% versus 66.20\%, a gap comparable to the run-to-run standard deviation), reflecting the slower early convergence of the sharpness-aware step. The pathological setting also exposes a weakness of the plain methods with a constant step size: \fedavg{} diverges on two of the five seeds under the 2-shard partition, on one seed on CIFAR-100 and on one seed on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.5$, FedSAM on three seeds on CIFAR-100 and FedProx on one seed on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.5$ (the corresponding entries report the mean over all five seeds, including the diverged runs). FedExP, whose server step is the reciprocal of the coherence up to a factor, extrapolates the small consensus update by a factor of 2.3 and is unstable in every setting; SCAFFOLD collapses with $\eta=0.1$ and is reported with $\eta=0.03$ (\ref{app:hyper}). The drift-corrected methods (FedDyn, FedDC, SCAFFOLD with $\eta=0.03$ and \ours{}) stay stable in every seed, and the consensus-accumulation term makes \ours{} the most robust method at a high participation rate (Section~\ref{sec:participation}).
+
+\subsection{Loss landscape and feature separability of the final models}
+\label{sec:landscape}
+
+
+%%FLOAT%%
+
+
+
+%%FLOAT%%
+
+
+Fig.~\ref{fig:landscape} visualises the loss landscape of the final models of \fedavg{}, FedDyn and \ours{} along two filter-normalised random directions \citep{li2018visualizing}, and Fig.~\ref{fig:tsne} the t-SNE embedding of their penultimate-layer test features. Three observations follow. \emph{First}, the basin of \ours{} is much deeper: the loss at the final model is 0.79, against 0.91 for FedDyn and 1.02 for \fedavg{}, and 80\,\% of the plotted plane has a loss below 0.9, a level that is reached nowhere in the planes of the two baselines (34.9\,\% and 99.0\,\% of their planes stay below 1.0, respectively). \emph{Second}, the advantage of \ours{} must not be read as flatness in the sense of a smaller maximal sharpness: the loss difference between the centre and the worst point of the plane is 0.33 for \ours{}, against 0.11 for FedDyn and 0.19 for \fedavg{}; the plane of FedDyn is the flattest but also the highest. The improvement brought by the steered sharpness-aware step is therefore better described as a lower-loss and, at low loss levels, wider basin than as a globally flatter landscape, which is consistent with the ablation (flatness without drift correction does not help). \emph{Third}, the features learned by \ours{} are better separated by class: the ratio of between-class to within-class scatter $\operatorname{tr}(S_B)/\operatorname{tr}(S_W)$ of the penultimate-layer test features is 0.19 for \ours{}, against 0.14 for \fedavg{} and 0.13 for FedDyn, and the corresponding clusters in Fig.~\ref{fig:tsne} overlap less. Since the three saved models come from single runs, the accuracies quoted in Fig.~\ref{fig:tsne} (64.1\%, 68.6\% and 70.4\% at the final round) fluctuate around the last-ten-round means of Table~\ref{tab:main}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/landscape.pdf}
+\caption{Loss landscape around the final global model of \fedavg{}, FedDyn and \ours{} (CIFAR-10, $\alpha_{\mathrm{Dir}}=0.1$, seed 42, round 200), computed on a fixed subset of 4096 test images along two filter-normalised random directions \citep{li2018visualizing}. The star marks the final model; the sharpness quoted in each title is the maximal loss difference within the plotted plane.}
+\label{fig:landscape}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/tsne.pdf}
+\caption{t-SNE embedding \citep{kobak2019art} of the penultimate-layer features of the 10\,000 test images computed by the same three final models (perplexity 30); colours are the true classes. The title of each panel gives the test accuracy of the particular saved model at the final round.}
+\label{fig:tsne}
+\end{figure}
+
+\subsection{Ablation study}
+\label{sec:ablation}
+
+
+%%FLOAT%%
+
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation} isolate the two components of \ours{} (Dirichlet $\alpha_{\mathrm{Dir}}=0.1$, 200 rounds, three seeds). The consensus-accumulation term is indispensable: replacing it by plain averaging while keeping the steered sharpness-aware step costs 6.99 points on CIFAR-10 and 16.38 points on CIFAR-100, where the steered step without drift correction diverges on one of the three seeds. Steering the perturbation with the fed-back idiosyncratic direction is worth 0.35 points over the un-steered sharpness-aware step on CIFAR-10; on CIFAR-100, however, the un-steered step is 0.87 points better, so the benefit of steering is confined to the setting in which the drift direction is most persistent (every client owns about five classes instead of 36). Using the consensus direction instead of the idiosyncratic one gives 73.82 and 42.97\%: on CIFAR-10 it is nearly as good as the idiosyncratic direction, on CIFAR-100 it is also below the un-steered step. Sign-quantising the idiosyncratic direction to one bit per coordinate changes the accuracy by less than 0.35 points on CIFAR-10 and 0.25 points on CIFAR-100 (73.88 and 42.86\%), so the extra down-link payload can be reduced from 32 to 1 bit per parameter essentially without loss. Finally, replacing the sharpness-aware step by the anisotropic penalty alone ($\omega=1$, no perturbation, hence no additional computation) gives 73.14\%, i.e.\ 0.37 points over FedDyn: the penalty is a cheaper but weaker way of using the drift direction than the steered perturbation. An adaptive variant that scales the steering weight by the client's idiosyncratic ratio, $\lambda_k=\lambda\,r_k$, was also tried and did not help (74.27\% against 74.51\% on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$, and 66.56\% against 66.45\% under the 2-shard partition, seed 42), so the fixed weight $\lambda=0.5$ is kept: modulating the weight by the drift ratio adds no information on top of the direction itself.
+\begin{table}[H]
+\centering
+\caption{Ablation of the components of \ours{} (Dirichlet $\alpha_{\mathrm{Dir}}=0.1$, 200 rounds, three seeds).}
+\label{tab:ablation}
+\footnotesize\input{tables/ablation_cnn}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig/ablation_cnn.pdf}
+\caption{Ablation of \ours{} (data of Table~\ref{tab:ablation}). Dotted lines: FedDyn on the same seed.}
+\label{fig:ablation}
+\end{figure}
+
+\emph{Why the accumulation is necessary.} To check that the alignment could be replaced by a purely decomposition-native term, we tested a consensus-anchoring objective in which the local loss is regularised towards the consensus direction $\bar\Delta$ alone, $F_k(\theta)+\frac{\alpha}{2}\|(\theta-x)-\Pi_{\bar\Delta}(\theta-x)\|^2$, which projects out the off-consensus component without keeping any accumulated gradient state. Across seven configurations (anchoring strength $\alpha\in\{0.03,0.1,0.3,0.5\}$ and a consensus EMA in $\{0,0.9,0.99\}$) it plateaus at 62.7--65.3\% on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ (best 65.33\%), 7.4 points below FedDyn. This confirms that aligning the local and global objectives requires the \emph{unbounded} accumulation of the drift (the mechanism shared by FedDyn and SCAFFOLD) and cannot be replaced by a bounded projection; the drift-direction feedback, not the alignment, is therefore the contribution of \ours{}.
+
+\subsection{Sensitivity to the hyper-parameters}
+\label{sec:sensitivity}
+
+
+%%FLOAT%%
+
+
+Figure~\ref{fig:sensitivity} varies the three hyper-parameters of \ours{} one at a time (CIFAR-10, $\alpha_{\mathrm{Dir}}=0.1$, seed 42). The steering weight has a shallow optimum at $\lambda=0.5$ (73.70 for $\lambda=0$, 73.91 for $0.25$, 74.51 for $0.5$, 74.30 for $0.75$ and 73.38 for $1$): moderate steering ($\lambda\in\{0.25,0.5,0.75\}$) beats the un-steered step, and perturbing only along the fed-back direction ($\lambda=1$) is again worse than the mixture, which is consistent with the moderate persistence of the direction observed in Section~\ref{sec:observations}. The neighbourhood size behaves as usual for sharpness-aware methods, with a broad optimum at $\rho\in[0.025,0.05]$ (73.96, 74.33, 74.51 and 74.16\% for $\rho=0.01,0.025,0.05,0.1$). The regularisation strength is the most influential parameter (73.66, 74.51 and 72.78\% for $\alpha=0.01,0.03,0.1$): it controls both the proximal pull of the local objective and, through the server recursion, the consensus correction, and its optimum is the same as for plain FedDyn (\ref{app:hyper}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/sensitivity_cnn.pdf}
+\caption{Sensitivity of \ours{} to the neighbourhood size $\rho$, the steering weight $\lambda$ and the regularisation strength $\alpha$ (CIFAR-10, Dirichlet $\alpha_{\mathrm{Dir}}=0.1$, 200 rounds, seed 42).}
+\label{fig:sensitivity}
+\end{figure}
+
+\subsection{Robustness to the client participation rate}
+\label{sec:participation}
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:participation} changes the number of clients that are sampled in every round while keeping the total number of communication rounds fixed. With only five clients per round the server sees a strongly varying subset of the federation and the drift directions are the least informative; FedDyn (67.71\%) and \ours{} (67.67\%) are tied, as expected when the fed-back direction changes at every participation. The baseline regime of ten clients per round is where the feedback is most reliable, and \ours{} is 1.5 points ahead of FedDyn there (74.63\% versus 73.15\%). The strongest effect appears at the other extreme: with half of the federation participating in every round, the consensus correction of FedDyn accumulates too fast and the model diverges on one of the three seeds (10.00\% on seed 42, against 78.48\% and 78.53\% on the other two); FedAvg diverges likewise on seed 42 (71.69\% and 71.28\% on the others) and FedSAM on seed 456 (71.85\% and 71.75\% on the others). \ours{} is the only method that stays stable in every seed (80.07--80.28\%, mean 80.18\%\,$\pm$\,0.09), between 1.7 and 8.9 points above the non-divergent seeds of the other methods. We attribute this robustness to the smaller and better aligned local updates produced by the steered sharpness-aware step, which keep the accumulated consensus correction bounded, but a stability analysis of the server recursion is beyond the scope of this paper. In all three regimes \ours{} is within noise of, or better than, FedDyn, and its advantage is largest where drift correction becomes fragile.
+\begin{table}[H]
+\centering
+\caption{Top-1 test accuracy (\%) on CIFAR-10 (Dirichlet $\alpha_{\mathrm{Dir}}=0.1$) for different numbers of sampled clients per round (200 rounds, mean\,$\pm$\,std over three seeds; five for the ten-client baseline regime).}
+\label{tab:participation}
+\input{tables/participation_cnn}
+\end{table}
+
+\subsection{Comparison with other sharpness-aware methods}
+\label{sec:samfamily}
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:samfamily} compares the sharpness-aware variants on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$. Plain FedSAM (67.15\%) and its momentum variant MoFedSAM (67.38\%) are both below \fedavg{} (68.07\%) and 7.3--7.5 points below \ours{}; the difference between the two FedSAM variants is within one standard deviation. This confirms that in strongly heterogeneous federations a sharpness-aware local step is useful only in combination with drift correction, and that the combination with the consensus-accumulation term, not the flatness of the local minima as such, is what makes \ours{} effective.
+
+\subsection{Long-horizon convergence: the cross-over becomes a strict lead}
+\label{sec:longhorizon}
+
+
+%%FLOAT%%
+
+
+The slow early phase of the sharpness-aware step raises a natural question: does the modest advantage of \ours{} at round 200 hold up, or does the cross-over against FedDyn continue? Table~\ref{tab:longhorizon} extends the three most discriminating settings to 300 rounds. The cross-over is monotonic: on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ the gap over FedDyn widens from 1.44 points (round 200) to 1.91 points (round 300); on CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.1$ from 1.58 to 2.11 points; and under the 2-shard partition, where \ours{} still trailed FedDyn at round 200 ($-$0.64), it overtakes it and leads by 0.95 points at round 300. At this horizon \ours{} is therefore the most accurate method in every extended setting, and the margin over the strongest baseline is strictly increasing with the horizon: the drift-steered perturbation has a slower start but a better asymptotic regime.
+\begin{table}[H]
+\centering
+\caption{Top-1 test accuracy (\%) after 300 communication rounds on the three most discriminating settings (mean\,$\pm$\,std over three seeds). FedAvg was run only under the 2-shard partition, where it diverges on two of the three seeds.}
+\label{tab:longhorizon}
+\input{tables/longhorizon}
+\end{table}
+
+\subsection{Generalisation to two further datasets}
+\label{sec:svhn}
+
+
+%%FLOAT%%
+
+
+
+%%FLOAT%%
+
+
+To check that the results are not specific to CIFAR, Tables~\ref{tab:svhn} and~\ref{tab:emnist} extend the comparison to SVHN and to the 62-class grayscale EMNIST (handwritten characters), which differ from CIFAR in domain, image size and class count. \ours{} is the most accurate method on both: on SVHN it reaches 89.17\%, ahead of FedDyn (88.80\%), \fedavg{} (87.57\%) and FedSAM (86.79\%); on EMNIST it reaches 83.37\%, ahead of FedDyn (83.06\%), FedSAM (81.48\%) and \fedavg{} (56.04\%, which diverges on one of the three seeds). The ordering is the same as on CIFAR, which supports the claim that the benefit of the drift-direction feedback generalises beyond a single dataset family.
+\begin{table}[H]
+\centering
+\caption{Top-1 test accuracy (\%) on SVHN (Dirichlet $\alpha_{\mathrm{Dir}}=0.1$, 200 rounds, mean\,$\pm$\,std over three seeds).}
+\label{tab:svhn}
+\input{tables/svhn}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Top-1 test accuracy (\%) on EMNIST (Dirichlet $\alpha_{\mathrm{Dir}}=0.1$, 200 rounds, mean\,$\pm$\,std over three seeds).}
+\label{tab:emnist}
+\input{tables/emnist}
+\end{table}
+
+\subsection{Robustness to quantity skew and feature skew}
+\label{sec:skew}
+
+
+%%FLOAT%%
+
+
+The main comparison isolates label skew; here we test the two other classical forms of heterogeneity. Table~\ref{tab:skew} reports \emph{quantity skew} (label skew combined with unequal client sizes) and \emph{feature skew} (identical label distributions but client-specific feature transformations). \ours{} remains the most accurate method under feature skew (81.53\%, ahead of FedDyn's 80.32\% and FedSAM's 78.05\%) and on a par with FedDyn under quantity skew (68.00\% versus 68.32\%), both well above \fedavg{} (61.47\%) and FedSAM (59.75\%) under quantity skew; under feature skew \fedavg{} diverges on two of the three seeds. This shows that the drift-direction feedback, which is defined for any client update regardless of the source of heterogeneity, is not specific to label skew.
+\begin{table}[H]
+\centering
+\caption{Top-1 test accuracy (\%) on CIFAR-10 under two additional forms of heterogeneity (200 rounds, mean\,$\pm$\,std over three seeds): \emph{quantity skew} (Dirichlet $\alpha_{\mathrm{Dir}}=0.1$ label skew with unequal client sizes, Hsu et al.) and \emph{feature skew} (IID labels with a per-client colour jitter on the features).}
+\label{tab:skew}
+\input{tables/skew}
+\end{table}
+
+\subsection{Statistical significance}
+\label{sec:significance}
+
+
+%%FLOAT%%
+
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:stats} and Fig.~\ref{fig:cd} summarise a Friedman test of the nine methods over the 20 blocks formed by the four heterogeneous settings and the five seeds. The null hypothesis of equal performance is rejected ($\chi^2_F(8)=119.5$, $p<0.001$). \ours{} has the best mean rank (1.15), followed by FedDyn (1.85); the Nemenyi critical difference at the 5\,\% level is 2.69 rank units, so \ours{} and FedDyn are not significantly different from each other, but both are significantly better than every other method (the third-ranked method, GHBM, has mean rank 3.95).
+\begin{table}[H]
+\centering
+\caption{Friedman test and Nemenyi post-hoc comparison of the nine methods over 20 blocks (four heterogeneous settings $\times$ five seeds). Accuracy: mean over the blocks.}
+\label{tab:stats}
+\small\input{tables/stats_cnn}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig/cd_cnn.pdf}
+\caption{Critical-difference diagram of the mean ranks (Nemenyi, 5\,\% level). Methods whose distance is smaller than the critical difference are not significantly different.}
+\label{fig:cd}
+\end{figure}
+
+The Nemenyi test is known to be conservative: it corrects for all pairwise comparisons among the nine methods, so it rarely separates the two best of a family. Because the comparison between \ours{} and FedDyn is a paired comparison over the same twenty blocks, we additionally apply a Wilcoxon signed-rank test \citep{wilcoxon1945} to the per-block accuracy difference. Table~\ref{tab:pairwise} reports the result: \ours{} is ahead in seventeen of the twenty blocks, and the signed-rank test rejects the null hypothesis of equal performance for every baseline, including FedDyn ($p=0.0023$). A sign test \citep{wilcoxon1945}, which ignores the magnitude of the differences and counts only their signs, agrees: seventeen wins against FedDyn and three losses give a two-sided binomial tail of $p=0.0026$. We therefore report both statistics transparently: by the family-wide Nemenyi test \ours{} and FedDyn are statistically tied, whereas by the two paired tests \ours{} improves FedDyn significantly; the remaining seven baselines are significantly worse under all three tests.
+
+
+%%FLOAT%%
+
+
+\subsection{Efficiency analysis}
+\label{sec:cost}
+
+
+%%FLOAT%%
+
+
+The extra cost of \ours{} over FedDyn is one down-link vector per participating client and a second forward/backward pass per local step; the server-side decomposition is $O(nd)$ and is negligible. Fig.~\ref{fig:efficiency}(a) shows how quickly the methods reach a target accuracy. FedDyn is the fastest method to the intermediate targets 60\,\% and 65\,\% (64 and 91 rounds), followed by \ours{} (69 and 95 rounds) and \fedavg{} (84 and 132 rounds); the 70\,\% target is reached by every seed of only two methods, FedDyn (132 rounds) and \ours{} (129 rounds), after which \ours{} continues to improve while FedDyn plateaus (74.6\% against 73.2\% at round 200). Fig.~\ref{fig:efficiency}(b) reports the measured wall-clock time of a 200-round run: about 10 minutes for FedDyn and 20 minutes for \ours{} when the GPUs were shared by up to eight runs; the ratio is the expected factor of about two in local computation, and the ratio of FedSAM (15 minutes) confirms that the drift-direction feedback itself is cheap.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/efficiency_cnn.pdf}
+\caption{(a) Communication rounds needed by each method to reach a target accuracy on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$ (five-round mean, averaged over the three seeds; hatched bars: the target is not reached by every seed within 200 rounds). (b) Wall-clock time of one 200-round run of the small network on the shared GPU node (mean over the runs, indicative only).}
+\label{fig:efficiency}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the results show}
+
+The experiments support four conclusions. First, decomposing the updates into consensus and idiosyncratic components is an inexpensive and informative instrument: it is computed from messages that the server receives anyway, it quantifies heterogeneity round by round without any data, and it explains why drift-correction methods dominate plain averaging in strongly heterogeneous settings. Second, feeding the idiosyncratic direction back to the client is a viable use of this information: steering the sharpness-aware perturbation towards the direction in which the client is going to be displaced by the aggregation gives a consistent, if modest, improvement over the un-steered sharpness-aware step on top of the consensus-accumulation term, at no additional cost beyond one down-link vector. Third, the comparison with the baselines confirms that server-side extrapolation is fragile when the coherence is small (FedExP) and that first-order drift correction with a well-chosen regularisation strength (FedDyn) is the strongest baseline in this regime; under a paired signed-rank test, \ours{} improves it significantly, and it is the only method that stays stable at a 50\,\% participation rate, at which FedDyn's consensus correction diverges (Section~\ref{sec:participation}). Fourth, the landscape and feature visualisations add a nuance: the final model of \ours{} is not flatter than that of FedDyn in the sense of maximal sharpness, but it reaches a much lower loss over a wide region and separates the classes better in feature space. Two further findings complete the picture: the margin over FedDyn is strictly increasing with the training horizon, so that \ours{} leads in every setting extended to 300 rounds (Section~\ref{sec:longhorizon}), and an adaptive drift-proportional steering weight, $\lambda_k=\lambda\,r_k$, was tested and found not to improve on the fixed weight (Section~\ref{sec:ablation}), which confirms that the direction itself---not its modulation---is what carries the signal.
+
+\subsection{Generality and deployment considerations}
+
+The method is model-agnostic: the decomposition only needs the received updates, and the steered perturbation only needs a unit vector of the size of the model. It keeps the consensus-accumulation aggregation and adds no new communication pattern, so it can be combined with server-side optimisers and with label-skew-aware local losses \citep{zhang2022federated}; however, the decomposition requires the server to observe the individual updates, so \ours{} is \emph{not} directly compatible with secure aggregation that hides the individual updates (a direction we leave to future work). The direction can be sign-quantised to one bit per coordinate (Section~\ref{sec:ablation}), which keeps the additional down-link payload at $1/32$ of the model size. A federation has to decide whether its horizon is long enough: \ours{} needs about 140 rounds on CIFAR-10 before it overtakes FedDyn, whereas on CIFAR-100 it leads from the beginning.
+
+\subsection{Limitations and future work}
+
+Four caveats limit the scope of our claims. (i) The idiosyncratic direction is only partly persistent across a client's participations (Section~\ref{sec:observations}); this is why the steering weight $\lambda<1$ works best and why the gain is limited: a large part of the idiosyncratic component is stochastic noise induced by the random composition of the sampled set rather than a stable property of the client. Smoothing the direction over several participations or estimating it from several rounds of history is a natural next step. (ii) The gain of steering is confined to strong label skew; with 36 classes per client (CIFAR-100) the un-steered step was slightly better in the single-seed ablation. (iii) The evaluation is restricted to image classification; the deeper backbone was run for 100 rounds only and with a single seed, and the benefit for other data modalities and for personalised or asynchronous federated learning \citep{lu2026fedpsa,liu2025unified} remains to be established. (iv) Although the fed-back direction is derived from the client's own update and the already-broadcast mean update, a formal privacy analysis in the differential-privacy or secure-aggregation model \citep{bonawitz2017practical} is outside the scope of this paper; sign-quantising the direction reduces the transmitted information to one bit per coordinate but is not, by itself, a privacy guarantee. Future work includes persisting the drift directions across asynchronous rounds, exploiting the coherence signal for adaptive regularisation, and extending the feedback to personalised and model-heterogeneous federated learning.
+
+\section{Conclusions and future scope}
+\label{sec:conclusion}
+
+We presented \ours{}, a federated learning framework that turns the consensus/idiosyncratic decomposition of client updates into a per-client feedback signal. The server computes the decomposition for free, stores the normalised idiosyncratic direction of every sampled client and hands it back at the client's next participation, where it steers the sharpness-aware perturbation of the local steps towards the displacement that aggregation will undo, complemented by a consensus-accumulation drift-correction term that aligns the local and global objectives. The steered step keeps the convergence rate of drift-corrected training, costs one extra sign-quantisable down-link vector and no extra up-link communication, significantly improves every baseline under a paired signed-rank test, and is the only method that remains stable at a 50\,\% participation rate; the benefit of steering is confined to strong label skew, where the drift direction is persistent. Open directions are a theory of the persistence of the drift direction, a formal privacy account of the feedback, longer-horizon evaluations on deeper backbones and other data modalities, and the combination with personalised and asynchronous federated learning.
+\section*{CRediT authorship contribution statement}
+The CRediT statement is provided in the separate title page file to preserve the anonymity of the review process.
+
+\section*{Declaration of competing interest}
+The authors declare no conflicts of interest.
+
+\section*{Data availability}
+The source code, the run lists of every experiment and the JSON result files from which all figures and tables are generated are available at the repository listed in the separate title page file.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used a large language model assistant to help draft and edit the text and to help write the experiment and verification scripts. All experiments were designed, executed and inspected by the authors, every number in the paper was generated by the released code from the released result files, and every reference was checked on-line against CrossRef or Semantic Scholar. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\appendix
+\section{Partition with equal client sizes}
+\label{app:partition}
+
+Let $N$ be the number of training samples, $C$ the number of classes, $n_c$ the number of samples of class $c$ and $q=N/m$ the number of samples per client. For every client $k$ we draw class proportions $p_k\sim\mathrm{Dirichlet}(\alpha_{\mathrm{Dir}},\dots,\alpha_{\mathrm{Dir}})$ and form the real-valued demand matrix $D\in\R^{m\times C}$ with $D_{kc}=q\,p_{kc}$. The rows of $D$ sum to $q$ by construction but its columns generally do not sum to $n_c$; we therefore apply Sinkhorn iterations $D\leftarrow D\,\mathrm{diag}(q/\sum_c D_{kc})$ and $D\leftarrow \mathrm{diag}(n_c/\sum_k D_{kc})\,D$ until both marginals are matched to numerical precision. The matrix is then rounded to integers row by row with the largest-remainder rule, so that every row sums to exactly $q$, and the columns are repaired greedily (moving single units from over-subscribed classes to under-subscribed ones inside the same row) so that every column sums to exactly $n_c$. Finally, the samples of every class are shuffled and distributed to the clients according to the rounded matrix. Every sample is therefore used exactly once, every client holds exactly $q=500$ samples, and the label distribution of a client follows the Dirichlet draw. Table~\ref{tab:partition} summarises the resulting partitions for the seeds used in the paper.
+\begin{table}[H]
+\centering
+\caption{Statistics of the label-skewed partitions used in the paper (seed 42): number of samples per client, mean number of classes per client and mean label entropy of the clients (natural logarithm).}
+\label{tab:partition}
+\input{tables/partition}
+\end{table}
+
+
+%%FLOAT%%
+
+
+\section{Hyper-parameter selection}
+\label{app:hyper}
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:hyper} lists the values that were tried. The pilots were performed once, on seed 42, before the main campaign; seeds 123 and 456 were never used for selection. The baselines were selected on 100-round pilots and \ours{} on the 200-round sensitivity runs of Section~\ref{sec:sensitivity}; the longer horizon reflects that sharpness-aware methods overtake their base only after about 140 rounds, so a 100-round selection would have unfairly penalised \ours{}. Two facts are worth noting. First, the regularisation strength of FedDyn is the most sensitive baseline hyper-parameter and the best value ($\alpha=0.03$ with $\eta=0.05$) differs from the default of the reference implementation; since \ours{} uses this component, it shares the same optimum (Section~\ref{sec:sensitivity}). Second, the default settings of FedProx ($\mu=0.01$) and SCAFFOLD ($\eta=0.1$) had to be changed because both diverge: the step size of SCAFFOLD had to be reduced from $0.1$ to $0.03$ because the control-variate correction amplifies the local gradients to such an extent that the global model collapses within the first rounds at $\eta=0.1$; with $\eta=0.03$ SCAFFOLD is stable and reaches the accuracies reported in Table~\ref{tab:main}.
+\begin{table}[H]
+\centering
+\caption{Hyper-parameter selection on the validation seed (42). For the baselines the pilots were run for 100 rounds on CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$; for \ours{} the sensitivity runs of Section~\ref{sec:sensitivity} (200 rounds) were used. FedProx and SCAFFOLD are the two methods whose authors' default setting diverged in our protocol; for the other methods the best of the tried values was kept.}
+\label{tab:hyper}
+\small
+\resizebox{\textwidth}{!}{\input{tables/hyperparameters}}
+\end{table}
+
+\section{Proof of Proposition~\ref{prop:step}}
+\label{app:proof}
+
+Fix $k$, $t$ and $\theta$, and write $R(\theta)=F_k(\theta)-\inner{g_k}{\theta}+\frac{\alpha}{2}\|\theta-x^t\|^2+\frac{\omega}{2}\inner{u_k}{\theta-x^t}^2$. By Assumption~\ref{as:smooth}, $F_k$ is $L$-smooth, i.e.\ $\nabla F_k$ is $L$-Lipschitz continuous, hence for every $v$ with $\|v\|\le\rho$
+\[
+\big\|\nabla F_k(\theta+v)-\nabla F_k(\theta)\big\|\le L\|v\|\le L\rho .
+\]
+The drift-steered step \eqref{eq:step} uses the mini-batch gradient evaluated at $\theta+\varepsilon$ with $\varepsilon=\rho v/\|v\|$, whose conditional expectation given $\theta$ is $\nabla F_k(\theta+\varepsilon)$. Hence, writing the expected update around $\theta$ (the deterministic weight-decay term is kept apart) gives
+\begin{align*}
+\E_{\mathcal{B}}\big[\text{bracket of \eqref{eq:step}}\big]
+&=\nabla F_k(\theta+\varepsilon)-g_k+\alpha(\theta+\varepsilon-x^t)\\
+&\quad+\omega\inner{u_k}{\theta+\varepsilon-x^t}u_k+\mu_{\mathrm{wd}}\theta
+=\nabla R(\theta)+\mu_{\mathrm{wd}}\theta+e,\\
+e&=\big[\nabla F_k(\theta+\varepsilon)-\nabla F_k(\theta)\big]+\alpha\varepsilon+\omega\inner{u_k}{\varepsilon}u_k ,
+\end{align*}
+and the norm of the perturbation bias is bounded by $L\rho+\alpha\rho+\omega\rho$ because $\|u_k\|=1$ and $\|u_k\inner{u_k}{\varepsilon}\|\le\|\varepsilon\|\le\rho$. This is the same bound as for a gradient-aligned sharpness-aware step: steering changes the direction of $\varepsilon$ inside the ball of radius $\rho$, not its norm, so the bias introduced by the perturbation is at most $(L+\alpha+\omega)\rho$ in either case. The mini-batch noise is unchanged (variance bounded by $\sigma^2$ under Assumption~\ref{as:smooth}), and $R$ is $(L+\alpha+\omega)$-smooth and $\alpha$-strongly convex because the Hessian of the anisotropic penalty is $\omega u_ku_k^{\top}\succeq0$. Plugging these constants into the convergence analysis of consensus-accumulation drift correction with partial participation \citep{acar2021federated} gives the rate quoted in Section~\ref{sec:theory}: the drift-steered step inherits the guarantee of the underlying method, with an additive $(L+\alpha+\omega)^2\rho^2$ term in the gradient-noise bound. \hfill$\square$
+
+\section{Additional results}
+\label{app:additional}
+
+
+%%FLOAT%%
+
+
+Table~\ref{tab:perseed} lists the final accuracy of every seed separately for the four most important methods. \ours{} is ahead of FedDyn on all five seeds for CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.1$, on all five seeds for CIFAR-10 with $\alpha_{\mathrm{Dir}}=0.5$ and on all five seeds for CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.1$; on the 2-shard partition FedDyn is ahead on three of the five seeds. The diverged runs of \fedavg{} and FedSAM (accuracy 1\% or 10\%) are listed as they were obtained. A single-seed run of \ours{} on CIFAR-100 with $\alpha_{\mathrm{Dir}}=0.5$ (200 rounds) reached 45.87\%.
+\begin{table}[H]
+\centering
+\caption{Per-seed final accuracy (\%, mean over the last ten rounds) of the main comparison.}
+\label{tab:perseed}
+\small\input{tables/perseed}
+\end{table}
+
+\section{Reproducibility}
+\label{app:repro}
+
+Every run is described by a JSON file that stores the complete configuration, the partition statistics, the per-round test accuracy and loss, the per-round update geometry and the environment (PyTorch version, GPU model); the console log of every run is kept as well. The run lists of all phases are kept in \texttt{runlists/}; those of the main comparison, ablation, sensitivity and participation are generated by \texttt{scripts/gen\_runs.py}, the others by the scripts that launched them, executed by \texttt{scripts/launch.py} and turned into the tables and figures by \texttt{scripts/make\_figures.py}, which never reads a number that is not present in a result file. The seeds control the initialisation, the partition and the client sampling; because some CUDA kernels are non-deterministic, repeating a run with the same seed reproduces the accuracy to within a few tenths of a point.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

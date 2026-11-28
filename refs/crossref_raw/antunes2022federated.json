@@ -1,0 +1,831 @@
+{
+ "indexed": {
+  "date-parts": [
+   [
+    2026,
+    11,
+    24
+   ]
+  ],
+  "date-time": "2026-11-24T06:04:26Z",
+  "timestamp": 1795500266828,
+  "version": "4.11.0"
+ },
+ "reference-count": 98,
+ "publisher": "Association for Computing Machinery (ACM)",
+ "issue": "4",
+ "license": [
+  {
+   "start": {
+    "date-parts": [
+     [
+      2022,
+      5,
+      3
+     ]
+    ],
+    "date-time": "2022-05-03T00:00:00Z",
+    "timestamp": 1651536000000
+   },
+   "content-version": "vor",
+   "delay-in-days": 0,
+   "URL": "https://www.acm.org/publications/policies/copyright_policy#Background"
+  }
+ ],
+ "content-domain": {
+  "domain": [
+   "dl.acm.org"
+  ],
+  "crossmark-restriction": true
+ },
+ "short-container-title": [
+  "ACM Trans. Intell. Syst. Technol."
+ ],
+ "published-print": {
+  "date-parts": [
+   [
+    2022,
+    8,
+    31
+   ]
+  ]
+ },
+ "abstract": "<jats:p>\n                    The use of\n                    <jats:bold>machine learning (ML)</jats:bold>\n                    with\n                    <jats:bold>electronic health records (EHR)</jats:bold>\n                    is growing in popularity as a means to extract knowledge that can improve the decision-making process in healthcare. Such methods require training of high-quality learning models based on diverse and comprehensive datasets, which are hard to obtain due to the sensitive nature of medical data from patients. In this context,\n                    <jats:bold>federated learning (FL)</jats:bold>\n                    is a methodology that enables the distributed training of machine learning models with remotely hosted datasets without the need to accumulate data and, therefore, compromise it. FL is a promising solution to improve ML-based systems, better aligning them to regulatory requirements, improving trustworthiness and data sovereignty. However, many open questions must be addressed before the use of FL becomes widespread. This article aims at presenting a systematic literature review on current research about FL in the context of EHR data for healthcare applications. Our analysis highlights the main research topics, proposed solutions, case studies, and respective ML methods. Furthermore, the article discusses a general architecture for FL applied to healthcare data based on the main insights obtained from the literature review. The collected literature corpus indicates that there is extensive research on the privacy and confidentiality aspects of training data and model sharing, which is expected given the sensitive nature of medical data. Studies also explore improvements to the aggregation mechanisms required to generate the learning model from distributed contributions and case studies with different types of medical data.\n                  </jats:p>",
+ "DOI": "10.1145/3501813",
+ "type": "journal-article",
+ "created": {
+  "date-parts": [
+   [
+    2022,
+    2,
+    4
+   ]
+  ],
+  "date-time": "2022-02-04T17:33:18Z",
+  "timestamp": 1643995998000
+ },
+ "page": "1-23",
+ "update-policy": "https://doi.org/10.1145/crossmark-policy",
+ "source": "Crossref",
+ "is-referenced-by-count": 607,
+ "title": [
+  "Federated Learning for Healthcare: Systematic Review and Architecture Proposal"
+ ],
+ "prefix": "10.1145",
+ "volume": "13",
+ "author": [
+  {
+   "ORCID": "https://orcid.org/0000-0002-9388-492X",
+   "authenticated-orcid": false,
+   "given": "Rodolfo Stoffel",
+   "family": "Antunes",
+   "sequence": "first",
+   "affiliation": [
+    {
+     "name": "Universidade do Vale do Rio dos Sinos, S\u00e3o Leopoldo, RS, Brazil"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Cristiano",
+   "family": "Andr\u00e9 da Costa",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Universidade do Vale do Rio dos Sinos, S\u00e3o Leopoldo, RS, Brazil"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Arne",
+   "family": "K\u00fcderle",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg, Bayern, Germany"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Imrana Abdullahi",
+   "family": "Yari",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg, Bayern, Germany"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Bj\u00f6rn",
+   "family": "Eskofier",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg, Bayern, Germany"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "member": "320",
+ "published-online": {
+  "date-parts": [
+   [
+    2022,
+    5,
+    3
+   ]
+  ]
+ },
+ "reference": [
+  {
+   "key": "e_1_3_1_2_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1377/hlthaff.2014.0041"
+  },
+  {
+   "key": "e_1_3_1_3_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1093/cid/cix731"
+  },
+  {
+   "key": "e_1_3_1_4_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1001/jama.2019.10306"
+  },
+  {
+   "key": "e_1_3_1_5_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1097/MLR.0b013e31817e18ae"
+  },
+  {
+   "key": "e_1_3_1_6_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1111/1475-6773.12135"
+  },
+  {
+   "key": "e_1_3_1_7_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JBHI.2017.2767063"
+  },
+  {
+   "key": "e_1_3_1_8_2",
+   "first-page": "571",
+   "volume-title": "11th USENIX Symposium on Operating Systems Design and Implementation (OSDI\u201914)",
+   "year": "2014",
+   "unstructured": "T. Chilimbi, Y. Suzue, J. Apacible, and K. Kalyanaraman. 2014. Project Adam: Building an efficient and scalable deep learning training system. In 11th USENIX Symposium on Operating Systems Design and Implementation (OSDI\u201914), 2014, pp. 571\u2013582."
+  },
+  {
+   "key": "e_1_3_1_9_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1371/journal.pmed.1002697"
+  },
+  {
+   "key": "e_1_3_1_10_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1126/science.aac4520"
+  },
+  {
+   "key": "e_1_3_1_11_2",
+   "first-page": "12:1\u201312:19",
+   "article-title": "Federated machine learning: Concept and applications",
+   "volume": "10",
+   "year": "2019",
+   "unstructured": "Q. Yang, Y. Liu, T. Chen, and Y. Tong. 2019. Federated machine learning: Concept and applications. ACM Transactions on Intelligent Systems and Technologies 10 (2019), 12:1\u201312:19.",
+   "journal-title": "ACM Transactions on Intelligent Systems and Technologies"
+  },
+  {
+   "key": "e_1_3_1_12_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "ACM Computing Surveys 2021 54 From server-based to client-based machine learning: A comprehensive survey",
+   "DOI": "10.1145/3424660"
+  },
+  {
+   "key": "e_1_3_1_13_2",
+   "unstructured": "A. Hard K. Rao R. Mathews S. Ramaswamy F. Beaufays S. Augenstein H. Eichner C. Kiddon and D. Ramage. 2018. Federated learning for mobile keyboard prediction. https://arxiv.org/abs/1811.03604. arXiv:1811.03604."
+  },
+  {
+   "key": "e_1_3_1_14_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "ACM Computing Surveys 2021 54 Decentralised learning in federated deployment environments: A system-level survey",
+   "DOI": "10.1145/3429252"
+  },
+  {
+   "key": "e_1_3_1_15_2",
+   "unstructured": "J. Xu B. S. Glicksberg C. Su P. Walker J. Bian and F. Wang. 2019. Federated learning for healthcare informatics. https://arxiv.org/abs/2003.08119. arXiv:1911.06270."
+  },
+  {
+   "key": "e_1_3_1_16_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "N. Rieke J. Hancox W. Li F. Milletari H. Roth S. Albarqouni S. Bakas M. N. Galtier B. Landman K. Maier-Hein S. Ourselin M. Sheller R. M. Summers A. Trask D. Xu M. Baust and M. J. Cardoso. 2020. The future of digital health with federated learning. https://arxiv.org/abs/2003.08119. arXiv:2003.08119.",
+   "DOI": "10.1038/s41746-020-00323-1"
+  },
+  {
+   "key": "e_1_3_1_17_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1200/CCI.19.00047"
+  },
+  {
+   "key": "e_1_3_1_18_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.cie.2020.106854"
+  },
+  {
+   "key": "e_1_3_1_19_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.future.2020.10.007"
+  },
+  {
+   "key": "e_1_3_1_20_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.knosys.2021.106775"
+  },
+  {
+   "key": "e_1_3_1_21_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.infsof.2012.09.008"
+  },
+  {
+   "key": "e_1_3_1_22_2",
+   "unstructured": "T. Yang G. Andrew H. Eichner H. Sun W. Li N. Kong D. Ramage and F. Beaufays. 2018. Applied federated learning: Improving Google keyboard query suggestions. https://arxiv.org/abs/1812.02903. arXiv:1812.02903."
+  },
+  {
+   "key": "e_1_3_1_23_2",
+   "first-page": "344",
+   "article-title": "Developing and validating a survival prediction model for NSCLC patients through distributed learning across 3 countries",
+   "year": "2017",
+   "unstructured": "A. Jochems, T. M. Deist, I. El Naqa, M. Kessler, C. Mayo, J. Reeves, S. Jolly, M. Matuszak, R. Ten Haken, J. van Soest, C. Oberije, C. Faivre-Finn, G. Price, D. de Ruysscher, P. Lambin, and A. Dekker. 2017. Developing and validating a survival prediction model for NSCLC patients through distributed learning across 3 countries. International Journal of Radiation Oncology, Biology, Physics (2017), 344\u2013352.",
+   "journal-title": "International Journal of Radiation Oncology, Biology, Physics"
+  },
+  {
+   "key": "e_1_3_1_24_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Y. Kim J. Sun H. Yu and X. Jiang. 2017. Federated tensor factorization for computational phenotyping. https://arxiv.org/abs/1704.03141. arXiv:1704.03141.",
+   "DOI": "10.1145/3097983.3098118"
+  },
+  {
+   "key": "e_1_3_1_25_2",
+   "first-page": "92",
+   "article-title": "Multi-institutional deep learning modeling without sharing patient data: A feasibility study on brain tumor segmentation",
+   "year": "2019",
+   "unstructured": "M. J. Sheller, G. A. Reina, B. Edwards, J. Martin, and S. Bakas. 2019. Multi-institutional deep learning modeling without sharing patient data: A feasibility study on brain tumor segmentation. Brainlesion (2019), 92\u2013104.",
+   "journal-title": "Brainlesion"
+  },
+  {
+   "key": "e_1_3_1_26_2",
+   "unstructured": "D. Liu T. Miller R. Sayeed and K. D. Mandl. 2018. FADL: Federated-autonomous deep learning for distributed electronic health record. https://arxiv.org/abs/1811.11400. arXiv:1811.11400."
+  },
+  {
+   "key": "e_1_3_1_27_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "D. Liu D. Dligach and T. Miller. 2019. Two-stage federated phenotyping and patient representation learning. https://arxiv.org/abs/1908.05596. arXiv:1908.05596.",
+   "DOI": "10.18653/v1/W19-5030"
+  },
+  {
+   "key": "e_1_3_1_28_2",
+   "first-page": "270",
+   "volume-title": "IEEE 16th International Symposium on Biomedical Imaging (ISBI\u201919)",
+   "unstructured": "S. Silva, B. A. Gutman, E. Romero, P. M. Thompson, A. Altmann, and M. Lorenzi. 2019. Federated learning in distributed medical databases: Meta-analysis of large-scale subcortical brain data. In IEEE 16th International Symposium on Biomedical Imaging (ISBI\u201919). 270\u2013274."
+  },
+  {
+   "key": "e_1_3_1_29_2",
+   "first-page": "1071",
+   "volume-title": "International Conference on Information and Knowledge Management (CIKM\u201919).",
+   "unstructured": "D. Jiang, Y. Song, Y. Tong, X. Wu, W. Zhao, Q. Xu, and Q. Yang. 2019. Federated topic modeling. In International Conference on Information and Knowledge Management (CIKM\u201919).1071\u20131080."
+  },
+  {
+   "key": "e_1_3_1_30_2",
+   "unstructured": "P. Sharma F. E. Shamout and D. A. Clifton. 2019. Preserving patient privacy while training a predictive model of in-hospital mortality. https://arxiv.org/abs/1912.00354. arXiv:1912.00354."
+  },
+  {
+   "key": "e_1_3_1_31_2",
+   "unstructured": "M. Ribero J. Henderson S. Williamson and H. Vikalo. 2020. Federating recommendations using differentially private prototypes 2020. https://arxiv.org/abs/2003.00602. arXiv:2003.00602."
+  },
+  {
+   "key": "e_1_3_1_32_2",
+   "first-page": "189",
+   "article-title": "Distributed learning on 20 000+ lung cancer patients \u2013 the personal health train",
+   "year": "2020",
+   "unstructured": "T. M. Deist, F. J. Dankers, P. Ojha, M. Scott Marshall, T. Janssen, C. Faivre-Finn, C. Masciocchi, V. Valentini, J. Wang, J. Chen, Z. Zhang, E. Spezi, M. Button, J. Jan Nuyttens, R. Vernhout, J. van Soest, A. Jochems, R. Monshouwer, J. Bussink, G. Price, P. Lambin, and A. Dekker. 2020. Distributed learning on 20 000+ lung cancer patients \u2013 the personal health train. Elsevier Radiotherapy and Oncology (2020), 189\u2013200.",
+   "journal-title": "Elsevier Radiotherapy and Oncology"
+  },
+  {
+   "key": "e_1_3_1_33_2",
+   "first-page": "187",
+   "volume-title": "28th ACM Conference on User Modeling, Adaptation and Personalization (UMAP\u201920).",
+   "unstructured": "T.-I. Szatmari, M. K. Petersen, M. J. Korzepa, and T. Giannetsos. 2020. Modelling audiological preferences using federated learning. In 28th ACM Conference on User Modeling, Adaptation and Personalization (UMAP\u201920).187\u2013190."
+  },
+  {
+   "key": "e_1_3_1_34_2",
+   "first-page": "e24207",
+   "article-title": "Federated learning in medicine: facilitating multi-institutional collaborations without sharing patient data",
+   "volume": "10",
+   "year": "2020",
+   "unstructured": "M. J. Sheller, B. Edwards, G. A. Reina, J. Martin, S. Pati, A. Kotrotsou, M. Milchenko, W. Xu, D. Marcus, R. R. Colen, and S. Bakas. 2020. Federated learning in medicine: facilitating multi-institutional collaborations without sharing patient data. Nature Scientific Reports 10 (2020), e24207.",
+   "journal-title": "Nature Scientific Reports"
+  },
+  {
+   "key": "e_1_3_1_35_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.2196/24207"
+  },
+  {
+   "key": "e_1_3_1_36_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.2196/25869"
+  },
+  {
+   "key": "e_1_3_1_37_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.2196/23728"
+  },
+  {
+   "key": "e_1_3_1_38_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.artmed.2018.05.005"
+  },
+  {
+   "key": "e_1_3_1_39_2",
+   "first-page": "1",
+   "volume-title": "49th International Conference on Parallel Processing (ICPP\u201920)",
+   "unstructured": "Y. Guo, F. Liu, Z. Cai, L. Chen, and N. Xiao. 2020. FEEL: A federated edge learning system for efficient and privacy-preserving mobile healthcare. In 49th International Conference on Parallel Processing (ICPP\u201920). 1\u201311."
+  },
+  {
+   "key": "e_1_3_1_40_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MIS.2020.2988604"
+  },
+  {
+   "key": "e_1_3_1_41_2",
+   "first-page": "3040",
+   "volume-title": "42nd Annual International Conference of the IEEE Engineering in Medicine Biology Society (EMBC\u201920)",
+   "unstructured": "C. Ju, D. Gao, R. Mane, B. Tan, Y. Liu, and C. Guan. 2020. Federated transfer learning for EEG signal classification. In 42nd Annual International Conference of the IEEE Engineering in Medicine Biology Society (EMBC\u201920). 3040\u20133045."
+  },
+  {
+   "key": "e_1_3_1_42_2",
+   "first-page": "1176",
+   "volume-title": "IEEE 6th International Conference on Computer and Communications (ICCC\u201920)",
+   "unstructured": "M. Zhang, Y. Wang, and T. Luo. 2020. Federated learning for arrhythmia detection of non-IID ECG. In IEEE 6th International Conference on Computer and Communications (ICCC\u201920). 1176\u20131180."
+  },
+  {
+   "key": "e_1_3_1_43_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "ACM Transactions on Internet Technology 2021 21 Privacy-preserving federated deep learning for wearable IoT-based biomedical monitoring",
+   "DOI": "10.1145/3428152"
+  },
+  {
+   "key": "e_1_3_1_44_2",
+   "first-page": "1",
+   "article-title": "Dynamic contract design for federated learning in smart healthcare applications",
+   "year": "2020",
+   "unstructured": "W. Y. B. Lim, S. Garg, Z. Xiong, D. Niyato, C. Leung, C. Miao, and M. Guizani. 2020. Dynamic contract design for federated learning in smart healthcare applications. IEEE Internet of Things Journal (2020), 1\u201310.",
+   "journal-title": "IEEE Internet of Things Journal"
+  },
+  {
+   "key": "e_1_3_1_45_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.ijmedinf.2018.01.007"
+  },
+  {
+   "key": "e_1_3_1_46_2",
+   "unstructured": "S. Lu Y. Zhang Y. Wang and C. Mack. 2019. Learn electronic health records by fully decentralized federated learning. https://arxiv.org/abs/1912.01792. arXiv:1912.01792."
+  },
+  {
+   "key": "e_1_3_1_47_2",
+   "unstructured": "A. G. Roy S. Siddiqui S. P\u00f6lsterl N. Navab and C. Wachinger. 2019. Braintorrent: A peer-to-peer environment for decentralized federated learning. https://arxiv.org/abs/1905.06731. arXiv:1905.06731."
+  },
+  {
+   "key": "e_1_3_1_48_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "S. Sanyal D. Wu and B. Nour. 2019. A federated filtering framework for Internet of Medical Things. https://arxiv.org/abs/1905.01138. arXiv:1905.01138.",
+   "DOI": "10.1109/ICC.2019.8761381"
+  },
+  {
+   "key": "e_1_3_1_49_2",
+   "first-page": "1",
+   "article-title": "A resource-constrained and privacy-preserving edge computing enabled clinical decision system: A federated reinforcement learning approach",
+   "year": "2021",
+   "unstructured": "Z. Xue, P. Zhou, Z. Xu, X. Wang, Y. Xie, X. Ding, and S. Wen. 2021. A resource-constrained and privacy-preserving edge computing enabled clinical decision system: A federated reinforcement learning approach. IEEE Internet of Things Journal (2021), 1\u201317.",
+   "journal-title": "IEEE Internet of Things Journal"
+  },
+  {
+   "key": "e_1_3_1_50_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jisa.2021.102748"
+  },
+  {
+   "key": "e_1_3_1_51_2",
+   "first-page": "1",
+   "volume-title": "2020 IEEE International Conference on Communications (ICC\u201920)",
+   "unstructured": "M. Hao, H. Li, G. Xu, Z. Liu, and Z. Chen. 2020. Privacy-aware and resource-saving collaborative learning for healthcare in cloud computing. In 2020 IEEE International Conference on Communications (ICC\u201920). 1\u20136."
+  },
+  {
+   "key": "e_1_3_1_52_2",
+   "first-page": "1290",
+   "volume-title": "IEEE 38th International Conference on Distributed Computing Systems (ICDCS\u201918).",
+   "unstructured": "Z. Shae and J. Tsai. 2018. Transform blockchain into distributed parallel computing architecture for precision medicine. In IEEE 38th International Conference on Distributed Computing Systems (ICDCS\u201918).1290\u20131299."
+  },
+  {
+   "key": "e_1_3_1_53_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2959220"
+  },
+  {
+   "key": "e_1_3_1_54_2",
+   "first-page": "730",
+   "volume-title": "Web, Artificial Intelligence and Network Applications (WAINA\u201920)",
+   "unstructured": "F. Marulli, E. Bellini, and S. Marrone. 2020. A security-oriented architecture for federated learning in cloud environments. In Web, Artificial Intelligence and Network Applications (WAINA\u201920). 730\u2013741."
+  },
+  {
+   "key": "e_1_3_1_55_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2020.3037474"
+  },
+  {
+   "key": "e_1_3_1_56_2",
+   "unstructured": "S. Boughorbel F. Jarray N. Venugopal S. Moosa H. Elhadi and M. Makhlouf. 2019. Federated uncertainty-aware learning for distributed hospital EHR data. https://arxiv.org/abs/1910.12191. arXiv:1910.12191."
+  },
+  {
+   "key": "e_1_3_1_57_2",
+   "unstructured": "L. Huang Y. Yin Z. Fu S. Zhang H. Deng and D. Liu. 2018. LoAdaBoost: Loss-based AdaBoost federated machine learning on medical data. https://arxiv.org/abs/1811.12629. arXiv:1811.12629."
+  },
+  {
+   "key": "e_1_3_1_58_2",
+   "unstructured": "T.-D. Cao T. Truong-Huu H. Tran and K. Tran. 2020. A federated learning framework for privacy-preserving and parallel training. https://arxiv.org/abs/2001.09782. arXiv:2001.09782."
+  },
+  {
+   "key": "e_1_3_1_59_2",
+   "first-page": "1",
+   "volume-title": "2020 IEEE International Conference on Communications (ICC\u201920)",
+   "unstructured": "H. Chen, H. Li, G. Xu, Y. Zhang, and X. Luo. 2020. Achieving privacy-preserving federated learning with irrelevant updates over e-health applications. In 2020 IEEE International Conference on Communications (ICC\u201920). 1\u20136."
+  },
+  {
+   "key": "e_1_3_1_60_2",
+   "first-page": "1",
+   "article-title": "Dynamic fusion-based federated learning for Covid-19 detection",
+   "year": "2021",
+   "unstructured": "W. Zhang, T. Zhou, Q. Lu, X. Wang, C. Zhu, H. Sun, Z. Wang, S. K. Lo, and F.-Y. Wang. 2021. Dynamic fusion-based federated learning for Covid-19 detection. IEEE Internet of Things Journal (2021), 1\u20138.",
+   "journal-title": "IEEE Internet of Things Journal"
+  },
+  {
+   "key": "e_1_3_1_61_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.media.2021.101992"
+  },
+  {
+   "key": "e_1_3_1_62_2",
+   "unstructured": "Springer World Wide Web 2020 Decentralized knowledge acquisition for mobile internet applications"
+  },
+  {
+   "key": "e_1_3_1_63_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "W. Chen K. Bhardwaj and R. Marculescu. 2020. FedMAX: Mitigating activation divergence for accurate and communication-efficient federated learning. https://arxiv.org/abs/2004.03657. arXiv:2004.03657.",
+   "DOI": "10.1007/978-3-030-67661-2_21"
+  },
+  {
+   "key": "e_1_3_1_64_2",
+   "first-page": "1",
+   "article-title": "Variation-aware federated learning with multi-source decentralized medical image data",
+   "year": "2020",
+   "unstructured": "Z. Yan, J. Wicaksana, Z. Wang, X. Yang, and K.-T. Cheng. 2020. Variation-aware federated learning with multi-source decentralized medical image data. IEEE Journal of Biomedical and Health Informatics (2020), 1\u201314.",
+   "journal-title": "IEEE Journal of Biomedical and Health Informatics"
+  },
+  {
+   "key": "e_1_3_1_65_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TMC.2020.3045266"
+  },
+  {
+   "key": "e_1_3_1_66_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3376930.3376983"
+  },
+  {
+   "key": "e_1_3_1_67_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.ins.2020.02.037"
+  },
+  {
+   "key": "e_1_3_1_68_2",
+   "volume-title": "No More Chewy Centers: The Zero Trust Model of Information Security",
+   "unstructured": "J. Kindervag, S. Balaouras, K. Mak, and J. Blackborow. 2016. No More Chewy Centers: The Zero Trust Model of Information Security, Technical Report, Forrester Research."
+  },
+  {
+   "key": "e_1_3_1_69_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.3041042"
+  },
+  {
+   "key": "e_1_3_1_70_2",
+   "first-page": "603",
+   "volume-title": "SIGSAC Conference on Computer and Communications Security (SIGSAC\u201917).",
+   "unstructured": "B. Hitaj, G. Ateniese, and F. Perez-Cruz. 2017. Deep models under the GAN: Information leakage from collaborative deep learning. In SIGSAC Conference on Computer and Communications Security (SIGSAC\u201917).603\u2013618."
+  },
+  {
+   "key": "e_1_3_1_71_2",
+   "first-page": "1175",
+   "volume-title": "SIGSAC Conference on Computer and Communications Security (CCS\u201917).",
+   "unstructured": "K. Bonawitz, V. Ivanov, B. Kreuter, A. Marcedone, H. B. McMahan, S. Patel, D. Ramage, A. Segal, and K. Seth. 2017. Practical secure aggregation for privacy-preserving machine learning. In SIGSAC Conference on Computer and Communications Security (CCS\u201917).1175\u20131191."
+  },
+  {
+   "key": "e_1_3_1_72_2",
+   "first-page": "684",
+   "volume-title": "Information and Communications Security (ICICS\u201919)",
+   "unstructured": "Y. Dong, X. Chen, L. Shen, and D. Wang. 2019. Privacy-preserving distributed machine learning based on secret sharing. In Information and Communications Security (ICICS\u201919). 684\u2013702."
+  },
+  {
+   "key": "e_1_3_1_73_2",
+   "first-page": "273",
+   "volume-title": "Artificial Intelligence and Security (ICAIS\u201919).",
+   "unstructured": "L. Song, C. Ma, P. Wu, and Y. Zhang. 2019. PPD-DL: Privacy-preserving decentralized deep learning. In Artificial Intelligence and Security (ICAIS\u201919).273\u2013282."
+  },
+  {
+   "key": "e_1_3_1_74_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/978-3-540-79228-4_1"
+  },
+  {
+   "key": "e_1_3_1_75_2",
+   "first-page": "133",
+   "volume-title": "Machine Learning in Medical Imaging (MLMI\u201919).",
+   "unstructured": "W. Li, F. Milletar\u00ed, D. Xu, N. Rieke, J. Hancox, W. Zhu, M. Baust, Y. Cheng, S. Ourselin, M. J. Cardoso, and A. Feng. 2019. Privacy-preserving federated brain tumour segmentation. In Machine Learning in Medical Imaging (MLMI\u201919).133\u2013141."
+  },
+  {
+   "key": "e_1_3_1_76_2",
+   "unstructured": "S. R. Pfohl A. M. Dai and K. Heller. 2019. Federated and differentially private learning for electronic health records. https://arxiv.org/abs/1911.05861. arXiv:1911.05861."
+  },
+  {
+   "key": "e_1_3_1_77_2",
+   "first-page": "1",
+   "volume-title": "12th ACM Workshop on Artificial Intelligence and Security (AISec\u201919).",
+   "unstructured": "S. Truex, N. Baracaldo, A. Anwar, T. Steinke, H. Ludwig, R. Zhang, and Y. Zhou. 2019. A hybrid approach to privacy-preserving federated learning. In 12th ACM Workshop on Artificial Intelligence and Security (AISec\u201919).1\u201311."
+  },
+  {
+   "key": "e_1_3_1_78_2",
+   "first-page": "538",
+   "volume-title": "Machine Learning and Intelligent Communications (MLICOM\u201919).",
+   "unstructured": "J. Zhang, J. Wang, Y. Zhao, and B. Chen. 2019. An efficient federated learning scheme with differential privacy in mobile edge computing. In Machine Learning and Intelligent Communications (MLICOM\u201919).538\u2013550."
+  },
+  {
+   "key": "e_1_3_1_79_2",
+   "first-page": "1291",
+   "volume-title": "28th ACM International Conference on Information and Knowledge Management (CIKM\u201919).",
+   "unstructured": "J. Ma, Q. Zhang, J. Lou, J. C. Ho, L. Xiong, and X. Jiang. 2019. Privacy-preserving tensor factorization for collaborative health data analysis. In 28th ACM International Conference on Information and Knowledge Management (CIKM\u201919).1291\u20131300."
+  },
+  {
+   "key": "e_1_3_1_80_2",
+   "first-page": "2587",
+   "article-title": "Federated learning with Bayesian differential privacy",
+   "unstructured": "A. Triastcyn and B. Faltings. 2019. Federated learning with Bayesian differential privacy. In IEEE International Conference on Big Data (Big Data\u201919).2587\u20132596.",
+   "journal-title": "IEEE International Conference on Big Data (Big Data\u201919)."
+  },
+  {
+   "key": "e_1_3_1_81_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.media.2020.101765"
+  },
+  {
+   "key": "e_1_3_1_82_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.neunet.2020.02.001"
+  },
+  {
+   "key": "e_1_3_1_83_2",
+   "first-page": "1",
+   "article-title": "Efficient and privacy-enhanced federated learning for industrial artificial intelligence",
+   "year": "2019",
+   "unstructured": "M. Hao, H. Li, X. Luo, G. Xu, H. Yang, and S. Liu. 2019. Efficient and privacy-enhanced federated learning for industrial artificial intelligence. IEEE Transactions on Industrial Informatics (2019), 1\u201311.",
+   "journal-title": "IEEE Transactions on Industrial Informatics"
+  },
+  {
+   "key": "e_1_3_1_84_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.cose.2020.101824"
+  },
+  {
+   "key": "e_1_3_1_85_2",
+   "unstructured": "J. Cui and D. Liu. 2019. Federated machine learning with anonymous random hybridization (FeARH) on medical records. https://arxiv.org/abs/2001.09751. arXiv:2001.09751."
+  },
+  {
+   "key": "e_1_3_1_86_2",
+   "unstructured": "R. Shao H. He H. Liu and D. Liu. 2019. Stochastic channel-based federated learning for medical data privacy preserving. https://arxiv.org/abs/1910.11160. arXiv:1910.11160."
+  },
+  {
+   "key": "e_1_3_1_87_2",
+   "unstructured": "S. Ge F. Wu C. Wu T. Qi Y. Huang and X. Xie. 2020. FedNER: Privacy-preserving medical named entity recognition with federated learning. https://arxiv.org/abs/2003.09288. arXiv:2003.09288."
+  },
+  {
+   "key": "e_1_3_1_88_2",
+   "first-page": "7",
+   "volume-title": "International Conference on Information Networking (ICOIN\u201920)",
+   "unstructured": "J. Jeon and J. Kim. 2020. Privacy-sensitive parallel split learning. In International Conference on Information Networking (ICOIN\u201920). 7\u20139."
+  },
+  {
+   "key": "e_1_3_1_89_2",
+   "volume-title": "CryptoNets: Applying Neural Networks to Encrypted Data with High Throughput and Accuracy",
+   "unstructured": "N. Dowlin, R. Gilad-Bachrach, K. Laine, K. Lauter, M. Naehrig, and J. Wernsing. 2016. CryptoNets: Applying Neural Networks to Encrypted Data with High Throughput and Accuracy. Technical Report, Microsoft Research."
+  },
+  {
+   "key": "e_1_3_1_90_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2976749.2978318"
+  },
+  {
+   "key": "e_1_3_1_91_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.2196/medinform.7744"
+  },
+  {
+   "key": "e_1_3_1_92_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.jbi.2019.103291"
+  },
+  {
+   "key": "e_1_3_1_93_2",
+   "first-page": "638",
+   "volume-title": "18th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS\u201919).",
+   "unstructured": "F. Fioretto and P. Van Hentenryck. 2019. Privacy-preserving federated data sharing. In 18th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS\u201919).638\u2013646."
+  },
+  {
+   "key": "e_1_3_1_94_2",
+   "unstructured": "D. Liu T. A. Miller and K. D. Mandl. 2019. Confederated machine learning on horizontally and vertically separated medical data for large-scale health system intelligence. https://arxiv.org/abs/1910.02109. arXiv:1910.02109."
+  },
+  {
+   "key": "e_1_3_1_95_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/OJEMB.2020.2981258"
+  },
+  {
+   "key": "e_1_3_1_96_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/s41591-018-0320-3"
+  },
+  {
+   "key": "e_1_3_1_97_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/sdata.2016.35"
+  },
+  {
+   "key": "e_1_3_1_98_2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/sdata.2018.178"
+  },
+  {
+   "key": "e_1_3_1_99_2",
+   "doi-asserted-by": "crossref",
+   "unstructured": "ACM Computing Surveys 2021 54 When machine learning meets privacy: A survey and outlook",
+   "DOI": "10.1145/3436755"
+  }
+ ],
+ "container-title": [
+  "ACM Transactions on Intelligent Systems and Technology"
+ ],
+ "original-title": [],
+ "language": "en",
+ "link": [
+  {
+   "URL": "https://dl.acm.org/doi/10.1145/3501813",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "text-mining"
+  },
+  {
+   "URL": "https://dl.acm.org/doi/pdf/10.1145/3501813",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "similarity-checking"
+  }
+ ],
+ "deposited": {
+  "date-parts": [
+   [
+    2025,
+    6,
+    17
+   ]
+  ],
+  "date-time": "2025-06-17T14:09:48Z",
+  "timestamp": 1750169388000
+ },
+ "score": 1,
+ "resource": {
+  "primary": {
+   "URL": "https://dl.acm.org/doi/10.1145/3501813"
+  }
+ },
+ "subtitle": [],
+ "short-title": [],
+ "issued": {
+  "date-parts": [
+   [
+    2022,
+    5,
+    3
+   ]
+  ]
+ },
+ "references-count": 98,
+ "journal-issue": {
+  "issue": "4",
+  "published-print": {
+   "date-parts": [
+    [
+     2022,
+     8,
+     31
+    ]
+   ]
+  }
+ },
+ "alternative-id": [
+  "10.1145/3501813"
+ ],
+ "URL": "https://doi.org/10.1145/3501813",
+ "relation": {},
+ "ISSN": [
+  "2157-6904",
+  "2157-6912"
+ ],
+ "issn-type": [
+  {
+   "value": "2157-6904",
+   "type": "print"
+  },
+  {
+   "value": "2157-6912",
+   "type": "electronic"
+  }
+ ],
+ "subject": [],
+ "published": {
+  "date-parts": [
+   [
+    2022,
+    5,
+    3
+   ]
+  ]
+ },
+ "assertion": [
+  {
+   "value": "2021-03-01",
+   "order": 0,
+   "name": "received",
+   "label": "Received",
+   "group": {
+    "name": "publication_history",
+    "label": "Publication History"
+   }
+  },
+  {
+   "value": "2021-11-01",
+   "order": 1,
+   "name": "accepted",
+   "label": "Accepted",
+   "group": {
+    "name": "publication_history",
+    "label": "Publication History"
+   }
+  },
+  {
+   "value": "2022-05-03",
+   "order": 2,
+   "name": "published",
+   "label": "Published",
+   "group": {
+    "name": "publication_history",
+    "label": "Publication History"
+   }
+  }
+ ]
+}

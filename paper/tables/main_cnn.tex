@@ -1,0 +1,15 @@
+\begin{tabular}{lcccc}
+\toprule
+Method & CIFAR-10, $\alpha_{\mathrm{Dir}}=0.1$ & CIFAR-10, $\alpha_{\mathrm{Dir}}=0.5$ & CIFAR-10, 2 shards & CIFAR-100, $\alpha_{\mathrm{Dir}}=0.1$ \\
+\midrule
+FedAvg & 68.07$\pm$0.95 & 63.39$\pm$23.41 & 35.50$\pm$20.88 & 30.19$\pm$14.61 \\
+FedProx & 66.84$\pm$0.84 & 61.48$\pm$25.75 & 54.24$\pm$1.87 & 36.75$\pm$0.42 \\
+SCAFFOLD & 64.39$\pm$0.71 & 74.89$\pm$0.38 & 54.34$\pm$0.62 & 38.91$\pm$0.33 \\
+FedDyn & \underline{73.15$\pm$0.63} & \underline{78.72$\pm$0.39} & \textbf{66.72$\pm$0.43} & \underline{41.30$\pm$0.41} \\
+FedDC & 68.42$\pm$0.84 & 74.76$\pm$0.44 & 62.76$\pm$1.00 & 38.13$\pm$0.62 \\
+GHBM & 69.96$\pm$0.99 & 76.34$\pm$0.56 & 52.82$\pm$7.15 & 35.20$\pm$5.86 \\
+FedExP & 51.82$\pm$1.81 & 58.39$\pm$1.83 & 45.25$\pm$1.42 & 23.02$\pm$0.23 \\
+FedSAM & 67.15$\pm$0.71 & 75.91$\pm$0.46 & 48.89$\pm$2.43 & 16.43$\pm$18.90 \\
+FedSID & \textbf{74.63$\pm$0.57} & \textbf{80.16$\pm$0.30} & \underline{66.20$\pm$0.97} & \textbf{42.78$\pm$0.24} \\
+\bottomrule
+\end{tabular}

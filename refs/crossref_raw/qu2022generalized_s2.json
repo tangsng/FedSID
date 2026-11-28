@@ -1,0 +1,51 @@
+{
+ "paperId": "1c032413f8c26ff693aca0d941ceba48a4711b6e",
+ "externalIds": {
+  "DBLP": "journals/corr/abs-2206-02618",
+  "ArXiv": "2206.02618",
+  "DOI": "10.48550/arXiv.2206.02618",
+  "CorpusId": 249395531
+ },
+ "publicationVenue": {
+  "id": "fc0a208c-acb7-47dc-a0d4-af8190e21d29",
+  "name": "International Conference on Machine Learning",
+  "type": "conference",
+  "alternate_names": [
+   "ICML",
+   "Int Conf Mach Learn"
+  ],
+  "url": "https://icml.cc/"
+ },
+ "title": "Generalized Federated Learning via Sharpness Aware Minimization",
+ "venue": "International Conference on Machine Learning",
+ "year": 2022,
+ "journal": {
+  "pages": "18250-18280"
+ },
+ "authors": [
+  {
+   "authorId": "48500635",
+   "name": "Zhe Qu"
+  },
+  {
+   "authorId": "2155444806",
+   "name": "Xingyu Li"
+  },
+  {
+   "authorId": "2114202651",
+   "name": "Rui Duan"
+  },
+  {
+   "authorId": "2108923846",
+   "name": "Yaojiang Liu"
+  },
+  {
+   "authorId": "2065094541",
+   "name": "Bo Tang"
+  },
+  {
+   "authorId": "2140095415",
+   "name": "Zhuo Lu"
+  }
+ ]
+}

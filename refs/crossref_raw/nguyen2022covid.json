@@ -1,0 +1,500 @@
+{
+ "indexed": {
+  "date-parts": [
+   [
+    2026,
+    11,
+    24
+   ]
+  ],
+  "date-time": "2026-11-24T05:20:08Z",
+  "timestamp": 1795497608260,
+  "version": "4.11.0"
+ },
+ "reference-count": 40,
+ "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+ "issue": "12",
+ "license": [
+  {
+   "start": {
+    "date-parts": [
+     [
+      2022,
+      6,
+      15
+     ]
+    ],
+    "date-time": "2022-06-15T00:00:00Z",
+    "timestamp": 1655251200000
+   },
+   "content-version": "vor",
+   "delay-in-days": 0,
+   "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+  },
+  {
+   "start": {
+    "date-parts": [
+     [
+      2022,
+      6,
+      15
+     ]
+    ],
+    "date-time": "2022-06-15T00:00:00Z",
+    "timestamp": 1655251200000
+   },
+   "content-version": "stm-asf",
+   "delay-in-days": 0,
+   "URL": "https://doi.org/10.15223/policy-029"
+  },
+  {
+   "start": {
+    "date-parts": [
+     [
+      2022,
+      6,
+      15
+     ]
+    ],
+    "date-time": "2022-06-15T00:00:00Z",
+    "timestamp": 1655251200000
+   },
+   "content-version": "stm-asf",
+   "delay-in-days": 0,
+   "URL": "https://doi.org/10.15223/policy-037"
+  }
+ ],
+ "funder": [
+  {
+   "name": "CSIRO Data61, Australia"
+  },
+  {
+   "DOI": "10.13039/501100000923",
+   "name": "Australian Research Council Discovery",
+   "doi-asserted-by": "publisher",
+   "award": [
+    "DP190103710"
+   ],
+   "award-info": [
+    {
+     "award-number": [
+      "DP190103710"
+     ]
+    }
+   ],
+   "id": [
+    {
+     "id": "10.13039/501100000923",
+     "id-type": "DOI",
+     "asserted-by": "publisher"
+    }
+   ]
+  }
+ ],
+ "content-domain": {
+  "domain": [],
+  "crossmark-restriction": false
+ },
+ "short-container-title": [
+  "IEEE Internet Things J."
+ ],
+ "published-print": {
+  "date-parts": [
+   [
+    2022,
+    6,
+    15
+   ]
+  ]
+ },
+ "DOI": "10.1109/jiot.2021.3120998",
+ "type": "journal-article",
+ "created": {
+  "date-parts": [
+   [
+    2021,
+    10,
+    20
+   ]
+  ],
+  "date-time": "2021-10-20T18:47:04Z",
+  "timestamp": 1634755624000
+ },
+ "page": "10257-10271",
+ "source": "Crossref",
+ "is-referenced-by-count": 146,
+ "title": [
+  "Federated Learning for COVID-19 Detection With Generative Adversarial Networks in Edge Cloud Computing"
+ ],
+ "prefix": "10.1109",
+ "volume": "9",
+ "author": [
+  {
+   "ORCID": "https://orcid.org/0000-0002-8092-6756",
+   "authenticated-orcid": false,
+   "given": "Dinh C.",
+   "family": "Nguyen",
+   "sequence": "first",
+   "affiliation": [
+    {
+     "name": "School of Engineering, Deakin University (Geelong Waurn Ponds Campus), Waurn Ponds, VIC, Australia"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-3690-0321",
+   "authenticated-orcid": false,
+   "given": "Ming",
+   "family": "Ding",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Data61, CSIRO, Sydney, NSW, Australia"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0001-8014-7798",
+   "authenticated-orcid": false,
+   "given": "Pubudu N.",
+   "family": "Pathirana",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "School of Engineering, Deakin University (Geelong Waurn Ponds Campus), Waurn Ponds, VIC, Australia"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0001-6894-7987",
+   "authenticated-orcid": false,
+   "given": "Aruna",
+   "family": "Seneviratne",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "School of Electrical Engineering and Telecommunications, University of New South Wales, Sydney, NSW, Australia"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-3090-1059",
+   "authenticated-orcid": false,
+   "given": "Albert Y.",
+   "family": "Zomaya",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "School of Computer Science, The University of Sydney, Camperdown, NSW, Australia"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "member": "263",
+ "reference": [
+  {
+   "key": "ref1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3051844"
+  },
+  {
+   "key": "ref2",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.5555/2685048.2685095"
+  },
+  {
+   "key": "ref3",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2020.3009328"
+  },
+  {
+   "key": "ref4",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TCBB.2021.3065361"
+  },
+  {
+   "key": "ref5",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3050775"
+  },
+  {
+   "key": "ref6",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3055804"
+  },
+  {
+   "key": "ref7",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.compbiomed.2020.103792"
+  },
+  {
+   "key": "ref8",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2905015"
+  },
+  {
+   "key": "ref9",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.matpr.2020.10.053"
+  },
+  {
+   "key": "ref10",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1093/jamia/ocaa258"
+  },
+  {
+   "key": "ref11",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MWC.001.2100102"
+  },
+  {
+   "key": "ref12",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/COMST.2021.3075439"
+  },
+  {
+   "key": "ref13",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.26599/TST.2021.9010026"
+  },
+  {
+   "key": "ref14",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3058953"
+  },
+  {
+   "key": "ref15",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/s41598-021-87994-2"
+  },
+  {
+   "key": "ref16",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/978-3-031-20601-6_22"
+  },
+  {
+   "key": "ref17",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JBHI.2020.3042523"
+  },
+  {
+   "key": "ref18",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2020.2994762"
+  },
+  {
+   "key": "ref19",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.3390/sym12040651"
+  },
+  {
+   "key": "ref20",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3397536.3422261"
+  },
+  {
+   "key": "ref21",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3056185"
+  },
+  {
+   "key": "ref22",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.media.2021.101992"
+  },
+  {
+   "key": "ref23",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1038/s41746-021-00431-6"
+  },
+  {
+   "key": "ref24",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.asoc.2021.107330"
+  },
+  {
+   "key": "ref25",
+   "volume-title": "Experiments of federated learning for COVID-19 chest X-ray images",
+   "author": "Liu",
+   "year": "2020"
+  },
+  {
+   "key": "ref26",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JSEN.2021.3076767"
+  },
+  {
+   "key": "ref27",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/MNET.011.2000628"
+  },
+  {
+   "key": "ref28",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/Blockchain50366.2020.00080"
+  },
+  {
+   "key": "ref29",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TII.2020.3007817"
+  },
+  {
+   "key": "ref30",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2020.3037474"
+  },
+  {
+   "key": "ref31",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TC.2021.3072033"
+  },
+  {
+   "key": "ref32",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2020.3028110"
+  },
+  {
+   "key": "ref33",
+   "first-page": "2672",
+   "article-title": "Generative adversarial nets",
+   "volume-title": "Proc. Adv. Neural Inf. Process. Syst.",
+   "volume": "27",
+   "author": "Goodfellow"
+  },
+  {
+   "key": "ref34",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2021.3093633"
+  },
+  {
+   "key": "ref35",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/JIOT.2021.3072611"
+  },
+  {
+   "key": "ref36",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ACCESS.2019.2906637"
+  },
+  {
+   "key": "ref37",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/s13246-020-00865-4"
+  },
+  {
+   "key": "ref38",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/TVT.2019.2894944"
+  },
+  {
+   "key": "ref39",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.patrec.2020.09.010"
+  },
+  {
+   "key": "ref40",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/CVPR.2015.7298965"
+  }
+ ],
+ "container-title": [
+  "IEEE Internet of Things Journal"
+ ],
+ "original-title": [],
+ "link": [
+  {
+   "URL": "http://xplorestaging.ieee.org/ielx7/6488907/9789736/09580478.pdf?arnumber=9580478",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "similarity-checking"
+  }
+ ],
+ "deposited": {
+  "date-parts": [
+   [
+    2024,
+    1,
+    11
+   ]
+  ],
+  "date-time": "2024-01-11T22:57:26Z",
+  "timestamp": 1705013846000
+ },
+ "score": 1,
+ "resource": {
+  "primary": {
+   "URL": "https://ieeexplore.ieee.org/document/9580478/"
+  }
+ },
+ "subtitle": [],
+ "short-title": [],
+ "issued": {
+  "date-parts": [
+   [
+    2022,
+    6,
+    15
+   ]
+  ]
+ },
+ "references-count": 40,
+ "journal-issue": {
+  "issue": "12"
+ },
+ "URL": "https://doi.org/10.1109/jiot.2021.3120998",
+ "relation": {},
+ "ISSN": [
+  "2327-4662",
+  "2372-2541"
+ ],
+ "issn-type": [
+  {
+   "value": "2327-4662",
+   "type": "electronic"
+  },
+  {
+   "value": "2372-2541",
+   "type": "electronic"
+  }
+ ],
+ "subject": [],
+ "published": {
+  "date-parts": [
+   [
+    2022,
+    6,
+    15
+   ]
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "paperId": "b8989afff14fb630ca58b6afa917fb42574228ee",
+ "externalIds": {
+  "MAG": "2792287754",
+  "ArXiv": "1803.05407",
+  "DBLP": "journals/corr/abs-1803-05407",
+  "DOI": "10.48550/arXiv.1803.05407",
+  "CorpusId": 3833416
+ },
+ "publicationVenue": {
+  "id": "f9af8000-42f8-410d-a622-e8811e41660a",
+  "name": "Conference on Uncertainty in Artificial Intelligence",
+  "type": "conference",
+  "alternate_names": [
+   "Uncertainty in Artificial Intelligence",
+   "UAI",
+   "Conf Uncertain Artif Intell",
+   "Uncertain Artif Intell"
+  ],
+  "url": "http://www.auai.org/"
+ },
+ "title": "Averaging Weights Leads to Wider Optima and Better Generalization",
+ "venue": "Conference on Uncertainty in Artificial Intelligence",
+ "year": 2018,
+ "journal": {
+  "name": "ArXiv",
+  "volume": "abs/1803.05407"
+ },
+ "authors": [
+  {
+   "authorId": "7991830",
+   "name": "Pavel Izmailov"
+  },
+  {
+   "authorId": "2666983",
+   "name": "Dmitry Podoprikhin"
+  },
+  {
+   "authorId": "4936329",
+   "name": "T. Garipov"
+  },
+  {
+   "authorId": "2492721",
+   "name": "D. Vetrov"
+  },
+  {
+   "authorId": "145771261",
+   "name": "A. Wilson"
+  }
+ ]
+}

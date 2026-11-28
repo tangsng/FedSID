@@ -1,0 +1,12 @@
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc}
+\toprule
+Variant & CIFAR-10 & CIFAR-100 \\
+\midrule
+\ours{} (full) & 74.22$\pm$0.31 & 42.61$\pm$0.12 \\
+\qquad w/o drift steering ($\lambda=0$) & 73.87$\pm$0.33 & 43.48$\pm$0.17 \\
+\qquad w/o dynamic regulariser (steered SAM + \fedavg{}) & 67.23$\pm$0.77 & 26.23$\pm$17.84 \\
+\qquad consensus instead of idiosyncratic direction & 73.82$\pm$0.19 & 42.97$\pm$0.39 \\
+\qquad 1-bit quantised direction & 73.88$\pm$0.20 & 42.86$\pm$0.23 \\
+\qquad anisotropic penalty instead of SAM ($\omega{=}1$, $\rho{=}0$) & 73.14$\pm$0.29 & -- \\
+\bottomrule
+\end{tabular*}

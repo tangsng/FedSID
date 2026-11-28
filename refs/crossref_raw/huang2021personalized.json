@@ -1,0 +1,118 @@
+{
+ "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+ "issue": "9",
+ "DOI": "10.1609/aaai.v35i9.16960",
+ "type": "journal-article",
+ "page": "7865-7873",
+ "title": [
+  "Personalized Cross-Silo Federated Learning on Non-IID Data"
+ ],
+ "volume": "35",
+ "author": [
+  {
+   "given": "Yutao",
+   "family": "Huang",
+   "sequence": "first",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Lingyang",
+   "family": "Chu",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Zirui",
+   "family": "Zhou",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Lanjun",
+   "family": "Wang",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Jiangchuan",
+   "family": "Liu",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Jian",
+   "family": "Pei",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Yong",
+   "family": "Zhang",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "published-online": {
+  "date-parts": [
+   [
+    2021,
+    5,
+    18
+   ]
+  ]
+ },
+ "container-title": [
+  "Proceedings of the AAAI Conference on Artificial Intelligence"
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2021,
+    5,
+    18
+   ]
+  ]
+ }
+}

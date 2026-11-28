@@ -1,0 +1,102 @@
+{
+ "publisher": "Elsevier BV",
+ "published-print": {
+  "date-parts": [
+   [
+    2026,
+    3
+   ]
+  ]
+ },
+ "DOI": "10.1016/j.eswa.2025.129949",
+ "type": "journal-article",
+ "page": "129949",
+ "title": [
+  "TGFed: Transferability-guided federated learning for unseen client adaptation"
+ ],
+ "volume": "299",
+ "author": [
+  {
+   "ORCID": "https://orcid.org/0000-0003-1004-3613",
+   "authenticated-orcid": false,
+   "given": "Ke",
+   "family": "Niu",
+   "sequence": "first",
+   "affiliation": [],
+   "role": [
+    {
+     "role": "author",
+     "vocabulary": "crossref"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0009-0009-9746-5202",
+   "authenticated-orcid": false,
+   "given": "Jiuyun",
+   "family": "Cai",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "role": "author",
+     "vocabulary": "crossref"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0009-0002-1079-1195",
+   "authenticated-orcid": false,
+   "given": "Wenjuan",
+   "family": "Tai",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "role": "author",
+     "vocabulary": "crossref"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-0968-2269",
+   "authenticated-orcid": false,
+   "given": "Yijie",
+   "family": "Pan",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "role": "author",
+     "vocabulary": "crossref"
+    }
+   ]
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0003-3561-3627",
+   "authenticated-orcid": false,
+   "given": "Kaize",
+   "family": "Shi",
+   "sequence": "additional",
+   "affiliation": [],
+   "role": [
+    {
+     "role": "author",
+     "vocabulary": "crossref"
+    }
+   ]
+  }
+ ],
+ "container-title": [
+  "Expert Systems with Applications"
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2026,
+    3
+   ]
+  ]
+ },
+ "article-number": "129949"
+}
