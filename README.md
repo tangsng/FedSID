@@ -1,4 +1,4 @@
-# FedSID — code for the manuscript "Steering local training against idiosyncratic client drift in federated learning"
+# FedSID — federated learning with drift-direction feedback
 
 Python + PyTorch implementation of the federated learning algorithms compared in the paper
 (FedAvg, FedProx, SCAFFOLD, FedDyn, FedDC, GHBM, FedExP, FedSAM, MoFedSAM and the proposed \ours{}), together
@@ -27,9 +27,7 @@ scripts/model_viz.py    post-hoc visualisations from real saved models: filter-n
                         test features, label-count matrices of the partitions (-> results/viz_*.npz)
 scripts/fill_placeholders.py   fills the %%KEY%% placeholders of the manuscript with values computed from results/
 scripts/check_paper.py  final consistency check: every number quoted in the manuscript is recomputed from results/
-scripts/verify_refs.py   on-line verification of every reference (CrossRef + Semantic Scholar) -> paper/refs.bib
-scripts/eswa_survey.py  turns the ScienceDirect dumps in refs/eswa_survey/ into a readable survey (summary.md)
-refs/eswa_survey/       five ESWA federated-learning full texts (outline, captions, text) and the style guide
+scripts/verify_refs.py   on-line verification of every reference (CrossRef + Semantic Scholar)
 ```
 
 ## Reproduce
