@@ -22,6 +22,9 @@ paper/title_page.pdf
 # downloaded datasets (fetched automatically by torchvision into ./data)
 data/
 
+# sync-script temp dirs
+.results.rn-tmp.*/
+
 # paper-related materials (kept out of the public repo until the paper is published)
 paper/
 refs/
